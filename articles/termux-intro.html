@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقدمة Termux من الهاتف: لينكس كامل في جيبك — NexoraVario</title>
+<meta name="description" content="ما هو Termux، كيف تثبته بالطريقة الصحيحة، وأول أوامر لينكس تجربها على هاتفك.">
+<meta property="og:title" content="مقدمة Termux من الهاتف: لينكس كامل في جيبك — NexoraVario">
+<meta property="og:description" content="ما هو Termux، كيف تثبته بالطريقة الصحيحة، وأول أوامر لينكس تجربها على هاتفك.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://adalblida-arch.github.io/nexoravario-site/articles/termux-intro.html">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo.svg" alt="NexoraVario">
+      <span class="en">NexoraVario</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#products">المنتجات</a></li>
+      <li><a href="../index.html#services">الخدمات</a></li>
+      <li><a href="../articles.html">المقالات</a></li>
+      <li><a href="../index.html#links">روابط</a></li>
+      <li><a href="../index.html#contact">اتصال</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <article class="article-body">
+    <h1>مقدمة Termux من الهاتف: لينكس كامل في جيبك</h1>
+    <p class="article-meta">NexoraVario — مواضيع Termux وLinux</p>
+
+    <p>كثير من الناس يظنون أن تعلم لينكس والبرمجة يحتاج حاسوبا قويا ومكتبا ووقتا طويلا. الحقيقة أن هاتفك الأندرويد نفسه قادر على تشغيل بيئة لينكس حقيقية، والتطبيق الذي يفتح لك هذا الباب هو Termux: طرفية (Terminal) كاملة مع مدير حزم، تثبت بها أدوات ولغات برمجة وتخدم بها كما يخدم المبرمجون على الحاسوب.</p>
+
+    <h2>ما هو Termux فعلا؟</h2>
+    <p>Termux ليس محاكاة ولا لعبة أوامر. هو بيئة لينكس حقيقية تعمل فوق أندرويد: فيه صدفة Bash، ومدير حزم اسمه <code>pkg</code> يثبت لك آلاف الأدوات الجاهزة، من محررات النصوص إلى لغات البرمجة مثل Python وNode.js إلى أدوات الشبكة والخوادم المحلية. كل ما تتعلمه فيه من أوامر هو نفسه ما يستعمل في خوادم لينكس الحقيقية، فالمهارة التي تبنيها على هاتفك تنتقل معك إلى أي حاسوب أو خادم لاحقا.</p>
+
+    <h2>التثبيت الصحيح: أهم خطوة</h2>
+    <p>أكبر خطأ يقع فيه المبتدئون هو تثبيت Termux من متجر Play، لأن نسخة المتجر قديمة ومتوقفة عن التحديث وستقابلك أخطاء غريبة من أول يوم. الطريقة الصحيحة هي تحميل النسخة الحديثة من مستودع F-Droid أو من صفحة إصدارات المشروع الرسمية على GitHub. بعد التثبيت، أول شيء تفعله هو تحديث الحزم كاملة قبل تثبيت أي أداة:</p>
+    <pre><code>pkg update &amp;&amp; pkg upgrade</code></pre>
+    <p>ثم امنح Termux صلاحية الوصول إلى ملفات الهاتف حتى تستطيع العمل على ملفاتك من داخل الطرفية:</p>
+    <pre><code>termux-setup-storage</code></pre>
+
+    <h2>أول أوامر تجربها</h2>
+    <p>ابدأ بهذه الأوامر البسيطة لتتعود على المنطق: اعرض موقعك الحالي بـ <code>pwd</code>، واسرد الملفات بـ <code>ls</code>، وادخل مجلدا بـ <code>cd</code>، وأنشئ ملفا بـ <code>touch</code> ومجلدا بـ <code>mkdir</code>. ثم ثبت أول لغة برمجة وجرّبها فورا:</p>
+    <pre><code>pkg install python
+python -c "print('hello from my phone')"</code></pre>
+    <p>إذا ظهرت لك الجملة على الشاشة، فقد شغلت أول برنامج لك من هاتفك. من هنا تستطيع تثبيت محرر نصوص، وكتابة سكربتات أتمتة صغيرة، وحتى تشغيل خادم ويب محلي تجرب عليه مواقعك قبل نشرها.</p>
+
+    <h2>أخطاء البداية الشائعة</h2>
+    <ul>
+      <li>نسخ أوامر طويلة من مصادر عشوائية بلا فهم: نفّذ فقط ما تفهم وظيفته، خاصة الأوامر التي تطلب صلاحيات واسعة.</li>
+      <li>إهمال التحديث: حزم قديمة تعني أخطاء لا علاقة لها بما تتعلمه.</li>
+      <li>تثبيت عشرات الأدوات دفعة واحدة: تعلم أداة واحدة جيدا خير من مئة أداة لا تتقن منها شيئا.</li>
+      <li>تجربة أدوات الشبكة على شبكات غيرك: طبّق دائما على أجهزتك وشبكتك أنت فقط، فهذا هو الاستعمال القانوني والآمن.</li>
+    </ul>
+
+    <h2>الخلاصة</h2>
+    <p>Termux يحول هاتفك إلى مختبر لينكس محمول: تتعلم الأوامر، تبني سكربتات، وتشغل خوادم وأدوات حقيقية. ابدأ بالتثبيت الصحيح والتحديث، أتقن الأوامر الأساسية، ثم انتقل إلى المشاريع العملية خطوة بخطوة.</p>
+
+    <div class="cta-box">
+      <h2>حاب الدليل الكامل؟</h2>
+      <p>دليل Termux من الهاتف ودليلك الثاني في Termux — مشاريع عملية يأخذانك من التثبيت إلى المشاريع الحقيقية خطوة بخطوة، بسعر 500 دج لكل دليل.</p>
+      <p style="margin-top:14px;"><a class="btn btn-gold" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></p>
+    </div>
+
+    <a class="back-link" href="../articles.html">→ العودة إلى كل المقالات</a>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand"><span class="en">NexoraVario</span></div>
+    <p>صانع محتوى تقني وخدمات رقمية من الهاتف</p>
+    <div class="foot-links">
+      <a href="https://t.me/nexoravario1" target="_blank" rel="noopener">تيليجرام</a>
+      <a href="https://www.youtube.com/@NexoraVario" target="_blank" rel="noopener">يوتيوب</a>
+      <a href="https://www.facebook.com/profile.php?id=61596931025117" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.instagram.com/nexoravario" target="_blank" rel="noopener">إنستغرام</a>
+      <a href="../index.html">الرئيسية</a>
+    </div>
+    <p>الهاتف: <span class="phone">0551209693</span></p>
+    <p>البليدة، الجزائر</p>
+    <p>© <span id="year">2026</span> NexoraVario — كل الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

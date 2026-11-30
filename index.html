@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoraVario — صانع محتوى تقني وخدمات رقمية من الهاتف</title>
+<meta name="description" content="NexoraVario — دروس Termux والذكاء الاصطناعي من الهاتف، منتجات رقمية عملية، وفريق وكلاء ذكاء اصطناعي للمحلات والعيادات والمشاريع. البليدة، الجزائر.">
+<meta property="og:title" content="NexoraVario — صانع محتوى تقني وخدمات رقمية من الهاتف">
+<meta property="og:description" content="NexoraVario — دروس Termux والذكاء الاصطناعي من الهاتف، منتجات رقمية عملية، وفريق وكلاء ذكاء اصطناعي للمحلات والعيادات والمشاريع. البليدة، الجزائر.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adalblida-arch.github.io/nexoravario-site/">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="NexoraVario">
+      <span class="en">NexoraVario</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#products">المنتجات</a></li>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="articles.html">المقالات</a></li>
+      <li><a href="apps.html">التطبيقات والأدوات</a></li>
+      <li><a href="#links">روابط</a></li>
+      <li><a href="#contact">اتصال</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <img class="avatar" src="assets/logo.svg" alt="NexoraVario — صانع محتوى تقني">
+    <h1><span class="en">NexoraVario</span></h1>
+    <p class="tagline">صانع محتوى تقني وخدمات رقمية من الهاتف — دروس Termux والذكاء الاصطناعي والأمن السيبراني، منتجات رقمية عملية، وحلول ذكاء اصطناعي للمحلات والعيادات والمشاريع، كل شيء من الهاتف فقط.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://t.me/nexoravario1" target="_blank" rel="noopener">قناة تيليجرام</a>
+      <a class="btn btn-outline" href="#products">تصفح المنتجات</a>
+    </div>
+  </div>
+</section>
+
+<section class="news-strip" aria-label="جديد">
+  <div class="wrap news-inner">
+    <span class="news-label">جديد</span>
+    <a href="https://www.youtube.com/shorts/QGF96vZuhaY" target="_blank" rel="noopener">🎵 حلقة سونو وصلت: أغنية كاملة من جملة واحدة — شاهدها على يوتيوب</a>
+    <a href="#services">🤝 فيديو فريق وكلاء الذكاء الاصطناعي: خدمة جديدة للمحلات والعيادات</a>
+    <span class="news-item">🌐 إطلاق موقع NexoraVario الرسمي — أنت تتصفحه الآن</span>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- ================= المنتجات الرقمية ================= -->
+  <section class="block" id="products">
+    <div class="section-head">
+      <h2>المنتجات الرقمية</h2>
+      <p>أدلة وكتيبات عملية بالعربية، مبنية على تجربة حقيقية ومصممة لتستعملها من هاتفك مباشرة. السعر موحد: 500 دج للمنتج الواحد. للطلب راسلنا على تيليجرام وسنرسل لك المنتج مباشرة.</p>
+    </div>
+    <div class="filter-bar">
+      <input type="search" id="productSearch" class="filter-input" placeholder="ابحث في المنتجات…" aria-label="ابحث في المنتجات">
+      <div class="chips" id="productChips" role="group" aria-label="تصنيفات المنتجات">
+        <button type="button" class="chip active" data-cat="all">الكل</button>
+        <button type="button" class="chip" data-cat="termux">تيرموكس ولينكس</button>
+        <button type="button" class="chip" data-cat="ai">ذكاء اصطناعي</button>
+        <button type="button" class="chip" data-cat="freelance">عمل حر وبيع</button>
+        <button type="button" class="chip" data-cat="design">تصميم ومحتوى</button>
+        <button type="button" class="chip" data-cat="security">أمان</button>
+      </div>
+    </div>
+    <p class="no-results" id="noResults" hidden>لا توجد منتجات مطابقة لبحثك — جرّب كلمة أخرى أو اختر «الكل».</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">📱</div>
+        <h3>دليل Termux من الهاتف</h3>
+        <p>مدخلك العملي إلى Termux: التثبيت الصحيح، الأوامر الأساسية، إدارة الحزم، وبناء بيئة لينكس حقيقية على هاتفك خطوة بخطوة وبلا حاسوب.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🤖</div>
+        <h3>حزمة برومبتات الذكاء الاصطناعي</h3>
+        <p>مجموعة برومبتات جاهزة ومجربة لصناعة المحتوى والتسويق والدراسة والعمل الحر، تنسخها وتستعملها مباشرة لتحصل على نتائج احترافية من أدوات الذكاء الاصطناعي.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🚀</div>
+        <h3>حزمة بداية العمل الحر</h3>
+        <p>كل ما تحتاجه للانطلاق في العمل الحر من الهاتف: اختيار الخدمة المناسبة، فتح حسابات المنصات، كتابة أول عرض، والوصول إلى أول زبون بلا تخبط.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">💼</div>
+        <h3>بيع خدمات الذكاء الاصطناعي من هاتفك</h3>
+        <p>12 خدمة مطلوبة فعلا في السوق، وكيف تسلم كل واحدة خطوة بخطوة من هاتفك، وبكم تسعرها، مع قوالب رسائل جاهزة وخطة انطلاق من 14 يوما.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🛒</div>
+        <h3>البيع في الإنترنت في الجزائر — دليل التاجر من الهاتف</h3>
+        <p>إعلانات تتحول إلى طلبات، حساب ربح صحيح يشمل التوصيل والمرتجعات، حماية من النصب والطلبات الوهمية، وقوالب رد سريع على الزبائن.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🎬</div>
+        <h3>صناعة المحتوى بالهاتف — من الفكرة إلى النشر</h3>
+        <p>نظام كامل من اختيار الموضوع والخطاف في أول 3 ثوان إلى التصوير والمونتاج والنشر، مع إعادة تدوير فكرة واحدة على كل المنصات وقراءة بسيطة للأرقام.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🔒</div>
+        <h3>احمِ هاتفك وحساباتك — دليل الأمان العملي</h3>
+        <p>اقفل كل أبواب السرقة المعروفة: كلمات سر قوية، تحقق بخطوتين، كشف التصيد وحيلة كود واتساب، مع خطة مرتبة لاسترجاع حسابك إذا اخترق وقائمة أمان نهائية.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🛠️</div>
+        <h3>دليلك الثاني في Termux — مشاريع عملية من الهاتف</h3>
+        <p>مشاريع حقيقية خطوة بخطوة: سيرفر ويب محلي، سكربتات أتمتة للمهام المتكررة، أدوات شبكة على أجهزتك أنت فقط، ومشروع متكامل يجمع كل شيء.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🌍</div>
+        <h3>الربح من الترجمة من الهاتف — دليل المترجم المبتدئ</h3>
+        <p>كيف تقدم خدمة ترجمة احترافية بمساعدة الذكاء الاصطناعي مع مراجعة بشرية صادقة، وحدود الترجمة الرسمية المعتمدة، وأسعار السوق المحلي بالصفحة والكلمة.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🎨</div>
+        <h3>التصميم بـ Canva من الهاتف — من الصفر إلى خدمة تباع</h3>
+        <p>اخرج قادرا على تصميم منشورات وكاروسيلات وشعارات بسيطة بمستوى يباع، مع قواعد الألوان والخطوط والتوازن البصري وأخطاء الهواة التي يجب تجنبها.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">📣</div>
+        <h3>مسيّر صفحات التواصل — دليل إدارة صفحات المتاجر</h3>
+        <p>نظام إدارة صفحة كامل: تقويم محتوى أسبوعي، قوالب ردود سريعة، تحويل الرسائل إلى طلبات مؤكدة، وتقارير شهرية بسيطة تقنع التاجر بالتجديد كل شهر.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🎓</div>
+        <h3>الذكاء الاصطناعي للدراسة والامتحانات — تعلم أسرع بصدق</h3>
+        <p>طرق عملية لاستعمال أدوات الذكاء الاصطناعي في التلخيص والفهم وبناء أسئلة تدريب وخطط مراجعة، مع حدود واضحة: الأداة تعلمك ولا تدرس مكانك.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">📸</div>
+        <h3>كاروسيلات إنستغرام التي تنتشر — دليل عملي</h3>
+        <p>صيغة كاروسيل كاملة: غلاف يوقف التمرير، شرائح تبقي القارئ حتى النهاية، وخاتمة تحول المتابع إلى زبون، مع أخطاء التصميم التي تخفض الوصول.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🏆</div>
+        <h3>عروض تربح في خمسات وبريكورام — كتاب اللعب الكامل</h3>
+        <p>كيف يختار الزبون بين العروض فعلا، بنية العرض الفائز في أسطر قليلة، العينة المجانية الصغيرة كسلاح، وإدارة نقاط بريكورام والمتابعة بعد الصمت بلا هدر.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">📄</div>
+        <h3>سيرة ذاتية وملف أعمال يفتحان الأبواب</h3>
+        <p>ابنِ سيرة ذاتية نظيفة من صفحة واحدة وملف أعمال بسيطا من هاتفك، بصيغ جاهزة وأمثلة قبل وبعد، وحوّل مهامك العادية إلى إنجازات مكتوبة تقنع القارئ.</p>
+        <div class="meta"><span class="price">500 دج</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= الخدمات ================= -->
+  <section class="block" id="services">
+    <div class="section-head">
+      <h2>الخدمات</h2>
+      <p>خدمات رقمية للمحلات والعيادات والمشاريع وصناع المحتوى، تسلم باحترافية ومن الهاتف.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card service-card">
+        <div class="icon">🎥</div>
+        <h3>فيديوهات إعلانية بالذكاء الاصطناعي</h3>
+        <p>فيديو إعلاني احترافي لمنتجك أو محلك، جاهز للنشر على صفحاتك ومنصاتك.</p>
+        <ul>
+          <li>سيناريو وتعليق صوتي ومونتاج كامل</li>
+          <li>صيغة عمودية مناسبة للريلز والتيك توك</li>
+          <li>تسليم سريع ومراجعة قبل النشر</li>
+        </ul>
+        <div class="meta"><span class="price">1800 دج للفيديو</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+      <article class="card service-card">
+        <div class="icon">🤝</div>
+        <h3>فريق وكلاء ذكاء اصطناعي للمحلات والعيادات والمشاريع</h3>
+        <p>فريق ذكاء اصطناعي مُدار يعمل لمحلك أو عيادتك أو مشروعك، ينسق عمله نائب المدير وأنت تبقى صاحب القرار في كل شيء.</p>
+        <ul>
+          <li>رد فوري على الزبائن في الرسائل على مدار الساعة</li>
+          <li>إجابة على الأسئلة المتكررة وتوجيه الطلبات وحجز المواعيد</li>
+          <li>صناعة المحتوى ونشره ومتابعة الطلبات</li>
+          <li>مناسب للمطاعم والعيادات والمتاجر والمشاريع</li>
+        </ul>
+        <div class="meta"><span class="price">2500 دج أول شهر</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اسأل عن التفاصيل</a></div>
+      </article>
+
+      <article class="card service-card">
+        <div class="icon">✒️</div>
+        <h3>ترجمة وتصميم</h3>
+        <p>ترجمة وثائق ومحتوى بين العربية والفرنسية والإنجليزية ولغات أخرى، وتصميم منشورات وصور منتجات وهويات بسيطة.</p>
+        <ul>
+          <li>ترجمة عادية دقيقة بتنسيق نظيف</li>
+          <li>تصميم منشورات وكاروسيلات وصور منتجات</li>
+          <li>عينة قصيرة قبل بدء العمل الكبير</li>
+        </ul>
+        <div class="meta"><span class="badge">حسب الطلب</span><a class="btn btn-gold btn-sm" href="https://t.me/nexoravario1" target="_blank" rel="noopener">اطلب عبر تيليجرام</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= مقالات ومواضيع ================= -->
+  <section class="block" id="articles">
+    <div class="section-head">
+      <h2>مقالات ومواضيع</h2>
+      <p>مواضيع عملية في التكنولوجيا والذكاء الاصطناعي والأمن السيبراني وTermux والبرمجة، مكتوبة لتفيدك فعلا.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="icon">🐧</div>
+        <h3>مقدمة Termux من الهاتف: لينكس كامل في جيبك</h3>
+        <p>ما هو Termux فعلا، كيف تثبته بالطريقة الصحيحة، وأول أوامر تجربها لتفهم قوة بيئة لينكس على هاتفك.</p>
+        <div class="meta"><span class="badge">Termux</span><a class="btn btn-outline btn-sm" href="articles/termux-intro.html">اقرأ المقال</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">✨</div>
+        <h3>أدوات ذكاء اصطناعي تصنع المحتوى من الهاتف</h3>
+        <p>كيف تصنع نصا وصورة وصوتا وفيديو بأدوات ذكاء اصطناعي من هاتفك فقط، وسير عمل عملي من الفكرة إلى المنشور الجاهز.</p>
+        <div class="meta"><span class="badge">ذكاء اصطناعي</span><a class="btn btn-outline btn-sm" href="articles/ai-content-phone.html">اقرأ المقال</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🛡️</div>
+        <h3>احمِ هاتفك وحساباتك: خطوات عملية قبل فوات الأوان</h3>
+        <p>كلمات السر والتحقق بخطوتين وكشف التصيد وحيلة كود واتساب: أهم خطوات الأمان التي تحمي حساباتك اليوم قبل الغد.</p>
+        <div class="meta"><span class="badge">أمن سيبراني</span><a class="btn btn-outline btn-sm" href="articles/protect-phone-accounts.html">اقرأ المقال</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🎬</div>
+        <h3>سلسلة أداة اليوم: Ideogram وSuno</h3>
+        <p>ملخص أول حلقتين من سلسلة أداة اليوم: Ideogram لتصميم الصور والشعارات من وصف نصي، وSuno لصناعة أغنية كاملة من جملة واحدة، وكيف تستفيد من كل أداة.</p>
+        <div class="meta"><span class="badge">سلسلة أداة اليوم</span><a class="btn btn-outline btn-sm" href="articles/ai-tools-series.html">اقرأ المقال</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">💼</div>
+        <h3>كيفاش تبيع خدماتك من هاتفك في الجزائر</h3>
+        <p>دليل صادق للعمل الحر من الهاتف: منصات خمسات وبريكورام، بناء ثقة الزبون، التسعير بالدينار، الدفع عبر CCP وBaridiMob وEdahabia، وقوة العينة الأولى.</p>
+        <div class="meta"><span class="badge">عمل حر</span><a class="btn btn-outline btn-sm" href="articles/sell-services-phone.html">اقرأ المقال</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🧪</div>
+        <h3>تيرموكس والمختبر القانوني</h3>
+        <p>كيف تستعمل Termux كمختبر لتعلم الأمن السيبراني على هاتفك وشبكتك أنت فقط: ماذا يقدر عليه فعلا، ماذا لا يقدر، وقواعد الأمان والقانون.</p>
+        <div class="meta"><span class="badge">أمن سيبراني</span><a class="btn btn-outline btn-sm" href="articles/termux-cyber-lab.html">اقرأ المقال</a></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">📦</div>
+        <h3>ابنِ أول منتج رقمي وبيعو</h3>
+        <p>من الفكرة إلى ملف PDF نظيف إلى النشر على تيليجرام وMarketplace والتسليم بعد الدفع: خمس خطوات عملية لبناء أول منتج رقمي لك وبيعه.</p>
+        <div class="meta"><span class="badge">منتجات رقمية</span><a class="btn btn-outline btn-sm" href="articles/digital-product-first.html">اقرأ المقال</a></div>
+      </article>
+
+    </div>
+    <p style="text-align:center; margin-top:22px;"><a class="btn btn-outline" href="articles.html">كل المقالات</a></p>
+  </section>
+
+  <!-- ================= أسئلة شائعة ================= -->
+  <section class="block" id="faq">
+    <div class="section-head">
+      <h2>أسئلة شائعة</h2>
+      <p>أجوبة قصيرة وصادقة عن أكثر ما يسأله الزبائن قبل الشراء أو طلب خدمة.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>كيفاش نشري منتج؟</summary>
+        <p>راسلنا على تيليجرام باسم المنتج الذي تريده، نرسل لك تفاصيل الدفع، وبعد تأكيد الدفع يصلك ملف المنتج مباشرة. كل المنتجات الرقمية بسعر موحد: 500 دج للمنتج الواحد.</p>
+      </details>
+      <details class="faq-item">
+        <summary>كيفاش يوصلني المنتج بعد الدفع؟</summary>
+        <p>بعد تأكيد استلام الدفع نرسل لك ملف PDF مباشرة في محادثة تيليجرام، مع شرح قصير لطريقة الاستفادة منه. التسليم يكون في نفس اليوم غالبا، وغالبا خلال دقائق من التأكيد.</p>
+      </details>
+      <details class="faq-item">
+        <summary>واش هي طرق الدفع؟</summary>
+        <p>نوفر الطرق العملية داخل الجزائر: التحويل عبر CCP، والدفع بـ BaridiMob، وبطاقة Edahabia حيث تتوفر. اتفق معنا على الطريقة قبل الدفع وسنرسل لك المعلومات اللازمة.</p>
+      </details>
+      <details class="faq-item">
+        <summary>الفيديو الإعلاني بشحال وشنو يحتاج مني؟</summary>
+        <p>سعر الفيديو الإعلاني الواحد 1800 دج. منك نحتاج فقط: صور منتجك (أو محلك) ووصفا قصيرا لما تريد إبرازه، وإذا عندك شعار أو ألوان مفضلة ابعثها أيضا. نحن نتكفل بالسيناريو والتعليق الصوتي والمونتاج، ويراجع الفيديو معك قبل النشر.</p>
+      </details>
+      <details class="faq-item">
+        <summary>فريق الوكلاء واش يدير بالضبط؟</summary>
+        <p>فريق وكلاء ذكاء اصطناعي مُدار يعمل لمحلك أو عيادتك أو مشروعك، وينسق عمله نائب المدير وأنت تبقى صاحب القرار. الفريق يرد على رسائل الزبائن في الحين على مدار الساعة، يجيب عن الأسئلة المتكررة، يوجه الطلبات ويحجز المواعيد، ويصنع المحتوى وينشره ويتابع الطلبات — لتركز أنت على خدمة زبائنك.</p>
+      </details>
+    </div>
+    <p style="text-align:center; margin-top:20px;"><a class="btn btn-gold" href="https://t.me/nexoravario1" target="_blank" rel="noopener">عندك سؤال آخر؟ راسلنا على تيليجرام</a></p>
+  </section>
+
+  <!-- ================= روابطنا ================= -->
+  <section class="block" id="links">
+    <div class="section-head">
+      <h2>روابطنا</h2>
+      <p>تابعنا على كل المنصات واطلب منتجاتك وخدماتك من هنا — كل حساباتنا الرسمية في مكان واحد.</p>
+    </div>
+    <div class="links-grid">
+      <a class="link-card" href="https://t.me/nexoravario1" target="_blank" rel="noopener">
+        <div class="icon">✈️</div>
+        <h3>تيليجرام</h3>
+        <p>t.me/nexoravario1</p>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/@NexoraVario" target="_blank" rel="noopener">
+        <div class="icon">▶️</div>
+        <h3>يوتيوب</h3>
+        <p>@NexoraVario</p>
+      </a>
+      <a class="link-card" href="https://www.facebook.com/61596931025117" target="_blank" rel="noopener">
+        <div class="icon">📘</div>
+        <h3>صفحة فيسبوك</h3>
+        <p>NexoraVario خدمات رقمية</p>
+      </a>
+      <a class="link-card" href="https://www.instagram.com/nexoravario" target="_blank" rel="noopener">
+        <div class="icon">📷</div>
+        <h3>إنستغرام</h3>
+        <p>@nexoravario</p>
+      </a>
+      <a class="link-card" href="https://www.threads.com/@nexoravario" target="_blank" rel="noopener">
+        <div class="icon">🧵</div>
+        <h3>ثريدز</h3>
+        <p>@nexoravario</p>
+      </a>
+      <a class="link-card" href="https://www.tiktok.com/@amigou24" target="_blank" rel="noopener">
+        <div class="icon">🎵</div>
+        <h3>تيك توك</h3>
+        <p>@amigou24</p>
+      </a>
+      <a class="link-card" href="https://x.com/Nexoravario" target="_blank" rel="noopener">
+        <div class="icon">✖️</div>
+        <h3>إكس (تويتر)</h3>
+        <p>@Nexoravario</p>
+      </a>
+      <a class="link-card" href="https://www.fiverr.com/adnan_graini" target="_blank" rel="noopener">
+        <div class="icon">💼</div>
+        <h3>فايفر</h3>
+        <p>adnan_graini</p>
+      </a>
+      <a class="link-card" href="https://khamsat.com/user/Adnan248" target="_blank" rel="noopener">
+        <div class="icon">⭐</div>
+        <h3>خمسات</h3>
+        <p>Adnan248</p>
+      </a>
+      <a class="link-card" href="https://bricoram.com/p/195009" target="_blank" rel="noopener">
+        <div class="icon">🔧</div>
+        <h3>بريكورام</h3>
+        <p>Graini Adnan</p>
+      </a>
+      <a class="link-card" href="apps.html">
+        <div class="icon">🧰</div>
+        <h3>تطبيقات وأدوات</h3>
+        <p>منصات موثوقة مجانية</p>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="foot-brand"><span class="en">NexoraVario</span></div>
+    <p>صانع محتوى تقني وخدمات رقمية من الهاتف</p>
+    <div class="foot-links">
+      <a href="https://t.me/nexoravario1" target="_blank" rel="noopener">تيليجرام</a>
+      <a href="https://www.youtube.com/@NexoraVario" target="_blank" rel="noopener">يوتيوب</a>
+      <a href="https://www.facebook.com/61596931025117" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.instagram.com/nexoravario" target="_blank" rel="noopener">إنستغرام</a>
+      <a href="https://www.threads.com/@nexoravario" target="_blank" rel="noopener">ثريدز</a>
+      <a href="https://www.tiktok.com/@amigou24" target="_blank" rel="noopener">تيك توك</a>
+      <a href="https://x.com/Nexoravario" target="_blank" rel="noopener">إكس</a>
+      <a href="https://www.fiverr.com/adnan_graini" target="_blank" rel="noopener">فايفر</a>
+      <a href="https://khamsat.com/user/Adnan248" target="_blank" rel="noopener">خمسات</a>
+      <a href="https://bricoram.com/p/195009" target="_blank" rel="noopener">بريكورام</a>
+      <a href="articles.html">المقالات</a>
+    </div>
+    <p>الهاتف: <span class="phone">0551209693</span></p>
+    <p>البليدة، الجزائر</p>
+    <p>© <span id="year">2026</span> NexoraVario — كل الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
