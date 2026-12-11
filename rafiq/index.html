@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<meta name="description" content="رفيق: نموذج تجريبي للتبني والإنقاذ وجمع الأكل والعلاج والتطوع للحيوانات في الجزائر">
+<title>رفيق | التبني والإنقاذ والتطوع</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --green:#14532d;--green2:#1f7a45;--mint:#dff3e4;--cream:#fffaf0;--paper:#fff;
+  --orange:#f59e0b;--orange2:#fff1d6;--ink:#17231b;--muted:#68766d;--line:#e4e9e2;
+  --red:#b42318;--redbg:#fff0ed;--blue:#176b87;--bluebg:#e2f2f7;--violet:#6941c6;--violetbg:#efe9ff;
+  --shadow:0 14px 38px rgba(20,83,45,.11);--radius:24px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,250,240,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;border:0;background:none;padding:0;text-align:right}
+.logo{width:48px;height:48px;border-radius:16px;background:var(--green);display:grid;place-items:center;box-shadow:0 8px 20px rgba(20,83,45,.22)}
+.logo svg{width:31px;height:31px;fill:#fff}
+.brand strong{display:block;font-size:24px;line-height:1;color:var(--green)}
+.brand small{color:var(--muted);font-weight:700}
+.demo-chip{margin-inline-start:auto;background:var(--orange2);color:#8a5200;border:1px solid #f3d39a;padding:6px 12px;border-radius:999px;font-weight:900;font-size:13px}
+.requests-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:900;color:var(--green)}
+main{max-width:1180px;margin:auto;padding:22px 18px 112px}
+.view{display:none;animation:in .25s ease}
+.view.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:center;background:linear-gradient(135deg,#123f27,#1f7a45);color:#fff;border-radius:34px;padding:42px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:54px solid rgba(255,255,255,.06);border-radius:50%;inset-inline-end:-130px;top:-170px}
+.eyebrow{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-weight:900;font-size:14px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.12;margin:18px 0 14px;letter-spacing:-1px}
+.hero h1 span{color:#ffd166}
+.hero p{font-size:19px;color:#dff3e4;max-width:620px;margin:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
+.btn{border:0;border-radius:16px;padding:13px 20px;font-weight:950;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--orange);color:#2b1a00}
+.btn-green{background:var(--green);color:#fff}
+.btn-light{background:#fff;color:var(--green)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-soft{background:var(--mint);color:var(--green)}
+.hero-art{min-height:350px;border-radius:28px;background:linear-gradient(180deg,#bfe8f5 0 58%,#8fcf9a 58%);position:relative;overflow:hidden;z-index:1}
+.sun{position:absolute;width:82px;height:82px;background:#ffd166;border-radius:50%;top:34px;inset-inline-start:38px;box-shadow:0 0 0 18px rgba(255,209,102,.22)}
+.cloud{position:absolute;background:#fff;border-radius:999px;width:130px;height:38px;top:58px;inset-inline-end:38px;opacity:.92}
+.cloud:before{content:"";position:absolute;width:62px;height:62px;background:#fff;border-radius:50%;top:-30px;inset-inline-start:28px}
+.hill{position:absolute;width:430px;height:210px;background:#58a96b;border-radius:50%;bottom:-105px;inset-inline-start:-90px}
+.hill.two{background:#2f7d4a;inset-inline-start:auto;inset-inline-end:-130px;bottom:-125px}
+.hero-animals{position:absolute;inset:auto 24px 24px;display:flex;align-items:end;justify-content:center;gap:8px}
+.hero-animals svg{width:47%;filter:drop-shadow(0 12px 12px rgba(0,0,0,.13))}
+.notice{display:flex;gap:12px;align-items:flex-start;background:#fff7e6;border:1px solid #f0d5a0;border-radius:20px;padding:16px 18px;margin:18px 0}
+.notice b{color:#7a4b00}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 16px}
+.section-head h2,.page-title{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0;color:var(--green)}
+.section-head p,.lead{color:var(--muted);margin:6px 0 0;font-size:17px}
+.actions{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.action{border:1px solid var(--line);background:#fff;border-radius:24px;padding:20px;text-align:right;box-shadow:0 8px 24px rgba(20,83,45,.05)}
+.action:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.action .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px;margin-bottom:14px}
+.action h3{margin:0 0 5px;font-size:20px}
+.action p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.mint{background:var(--mint)}.peach{background:var(--orange2)}.rose{background:var(--redbg)}.sky{background:var(--bluebg)}.violet{background:var(--violetbg)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:950}
+.step h3{margin:14px 0 5px}.step p{margin:0;color:var(--muted)}
+.page-head{padding:12px 0 8px}
+.kicker{color:var(--green2);font-weight:950}
+.toolbar{display:grid;grid-template-columns:1fr 190px 190px;gap:10px;background:#fff;border:1px solid var(--line);padding:12px;border-radius:22px;margin:20px 0;box-shadow:0 8px 24px rgba(20,83,45,.05)}
+input,select,textarea{width:100%;border:1px solid #d8dfd7;background:#fff;border-radius:15px;padding:13px 14px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(31,122,69,.12)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 10px 28px rgba(20,83,45,.06)}
+.animal-art{height:205px;display:grid;place-items:end center;position:relative;overflow:hidden}
+.animal-art svg{width:205px;height:190px}
+.badge{position:absolute;top:14px;inset-inline-start:14px;background:#fff;color:#8a5200;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:950;box-shadow:0 5px 16px rgba(0,0,0,.08)}
+.card-body{padding:18px}
+.card h3{margin:0;font-size:22px}
+.meta{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.tag{background:#f1f5ef;color:#435249;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800}
+.card .btn{width:100%}
+.empty{background:#fff;border:1px dashed #cbd5ca;border-radius:24px;padding:34px;text-align:center;color:var(--muted)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start;margin-top:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 10px 28px rgba(20,83,45,.05)}
+.panel h3{margin-top:0;font-size:24px}
+.panel p{color:var(--muted)}
+.checks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:10px}
+.checks li:before{content:"✓";flex:0 0 27px;height:27px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:950}
+form{display:grid;gap:14px}
+label{font-weight:900;font-size:14px}
+label span{display:block;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea{min-height:105px;resize:vertical}
+.form-note{font-size:13px;color:var(--muted);margin:0}
+.urgent{background:linear-gradient(135deg,#7a271a,#b42318);color:#fff}
+.urgent p{color:#ffe2dd}.urgent .checks li:before{background:rgba(255,255,255,.16);color:#fff}
+.point-icon{font-size:34px;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--orange2)}
+.request{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px}
+.request h3{margin:0}.request p{margin:3px 0;color:var(--muted)}
+.status{margin-inline-start:auto;background:var(--mint);color:var(--green);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:950;white-space:nowrap}
+.bottom-nav{position:fixed;z-index:40;bottom:12px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 20px));background:rgba(255,255,255,.97);border:1px solid var(--line);box-shadow:0 18px 45px rgba(20,83,45,.18);border-radius:26px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr)}
+.bottom-nav button{border:0;background:transparent;border-radius:19px;padding:8px 3px;color:var(--muted);font-weight:900;font-size:12px}
+.bottom-nav button span{display:block;font-size:21px;line-height:1.15}
+.bottom-nav button.active{background:var(--green);color:#fff}
+dialog{border:0;border-radius:28px;padding:0;width:min(560px,calc(100% - 28px));box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,25,16,.58);backdrop-filter:blur(4px)}
+.modal{padding:26px}
+.modal-head{display:flex;align-items:start;gap:14px;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:26px}.modal-head p{margin:3px 0;color:var(--muted)}
+.close{margin-inline-start:auto;border:0;background:#f1f5ef;width:40px;height:40px;border-radius:50%;font-size:20px}
+.toast{position:fixed;z-index:60;bottom:104px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#fff;padding:13px 19px;border-radius:999px;font-weight:950;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);width:max-content;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1180px;margin:auto;padding:0 18px 110px;color:var(--muted);font-size:14px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding:30px}.hero-art{min-height:300px}
+ .actions{grid-template-columns:repeat(2,1fr)}.actions .action:last-child{grid-column:span 2}
+ .grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.how{grid-template-columns:1fr}
+ .toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:span 2}
+}
+@media(max-width:580px){
+ main{padding:14px 12px 108px}.topbar-in{padding:10px 12px}.brand small{display:none}.demo-chip{font-size:11px;padding:5px 8px}.requests-btn{padding:8px 11px}
+ .hero{padding:26px 20px;border-radius:28px}.hero p{font-size:17px}.hero-actions .btn{flex:1}.hero-art{min-height:260px}
+ .grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.actions{gap:10px}.action{padding:17px}
+ .section-head{align-items:start}.panel{padding:20px}.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" onclick="showView('home')" aria-label="رفيق، الرئيسية">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse cx="17" cy="18" rx="7" ry="10" transform="rotate(-18 17 18)"/><ellipse cx="32" cy="12" rx="7" ry="11"/><ellipse cx="47" cy="18" rx="7" ry="10" transform="rotate(18 47 18)"/><path d="M32 28c10 0 20 9 20 18 0 7-6 11-13 9-5-1-9-1-14 0-7 2-13-2-13-9 0-9 10-18 20-18z"/></svg></span>
+      <span><strong>رفيق</strong><small>للحيوانات في الجزائر</small></span>
+    </button>
+    <span class="demo-chip">نسخة تجريبية</span>
+    <button class="requests-btn" onclick="showView('requests')">طلباتي</button>
+  </div>
+</header>
+
+<main>
+<section id="view-home" class="view active">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">تبنّي • إنقاذ • أكل • علاج • تطوع</span>
+      <h1>كل حيوان يستاهل <span>فرصة آمنة</span></h1>
+      <p>مكان واحد يربط من يجد قطاً أو كلباً محتاجاً بمن يستطيع التبني أو المساعدة أو توفير الأكل أو النقل، مع إشراف بشري وحماية للموقع والاتصال.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="showView('adoption')">شوف الحيوانات</button>
+        <button class="btn btn-ghost" onclick="showView('rescue')">بلّغ على حالة</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div><div class="cloud"></div><div class="hill"></div><div class="hill two"></div>
+      <div class="hero-animals" id="heroAnimals"></div>
+    </div>
+  </div>
+
+  <div class="notice"><span aria-hidden="true">⚠️</span><div><b>هذي نسخة تجريبية.</b> البطاقات ونقاط الأكل تجريبية، والنماذج تحفظ في جهازك فقط. ما كاش تبرعات مالية ولا بلاغات عامة حتى يتوفر الإشراف والجهة القانونية المناسبة.</div></div>
+
+  <div class="section-head"><div><h2>واش تقدر تدير؟</h2><p>اختر المسار المناسب، وكل خطوة تبقى واضحة وآمنة.</p></div></div>
+  <div class="actions">
+    <button class="action" onclick="showView('adoption')"><span class="ic mint">🏠</span><h3>التبني</h3><p>تصفح بطاقات تجريبية وجرّب طلب الاهتمام.</p></button>
+    <button class="action" onclick="showView('rescue')"><span class="ic rose">🚨</span><h3>الإنقاذ</h3><p>بلاغ منظم بموقع تقريبي ودرجة استعجال.</p></button>
+    <button class="action" onclick="showView('food')"><span class="ic peach">🥣</span><h3>جمع الأكل</h3><p>عروض أكل ونقاط تجميع تتوثق قبل النشر.</p></button>
+    <button class="action" onclick="showView('treatment')"><span class="ic sky">🩺</span><h3>العلاج</h3><p>نقل وحاضن ومساعدة عينية، بلا جمع أموال.</p></button>
+    <button class="action" onclick="showView('volunteers')"><span class="ic violet">🤝</span><h3>التطوع</h3><p>سجّل منطقتك وقدراتك ووقت توفرك.</p></button>
+  </div>
+
+  <div class="section-head"><div><h2>كيفاش يخدم؟</h2><p>لا نشر عشوائي ولا كشف للعنوان الدقيق.</p></div></div>
+  <div class="how">
+    <article class="step"><span class="step-num">1</span><h3>طلب واضح</h3><p>المستخدم يملأ المعلومات الضرورية فقط، مع موقع تقريبي للعامة.</p></article>
+    <article class="step"><span class="step-num">2</span><h3>مراجعة بشرية</h3><p>المشرف يتحقق من الصورة والوصف والتكرار قبل أي ظهور عام.</p></article>
+    <article class="step"><span class="step-num">3</span><h3>متابعة حتى الإغلاق</h3><p>كل حالة عندها مسؤول وتحديثات ونتيجة موثقة، ماشي منشور وينسى.</p></article>
+  </div>
+</section>
+
+<section id="view-adoption" class="view">
+  <div class="page-head"><span class="kicker">التبني المسؤول</span><h2 class="page-title">حيوانات تبحث عن دار</h2><p class="lead">كل البطاقات الحالية تجريبية لعرض التجربة فقط.</p></div>
+  <div class="toolbar">
+    <input id="animalSearch" type="search" placeholder="ابحث بالاسم أو الوصف" aria-label="بحث الحيوانات">
+    <select id="animalType" aria-label="نوع الحيوان"><option value="">كل الأنواع</option><option value="قط">قطط</option><option value="كلب">كلاب</option></select>
+    <select id="animalWilaya" aria-label="الولاية"><option value="">كل الولايات</option><option>البليدة</option><option>الجزائر</option><option>تيبازة</option><option>وهران</option><option>قسنطينة</option></select>
+  </div>
+  <div id="animalGrid" class="grid"></div>
+</section>
+
+<section id="view-rescue" class="view">
+  <div class="page-head"><span class="kicker">بلاغ إنقاذ</span><h2 class="page-title">وصف دقيق، موقع آمن</h2><p class="lead">في النسخة العامة يراجع المشرف البلاغ قبل ظهوره، والعنوان الدقيق لا يظهر للعامة.</p></div>
+  <div class="split">
+    <aside class="panel urgent"><h3>قبل ما تقرب</h3><p>سلامتك وسلامة الحيوان أولاً.</p><ul class="checks"><li>ما تحاصرش حيواناً خائفاً وما تجريش وراه للطريق.</li><li>إذا كان مجروحاً بزاف، اتصل ببيطري أو جهة مختصة.</li><li>صوّر من بعيد إذا قدرت بلا ما تعرض روحك للخطر.</li><li>ما تعطيش دواء بشري وما تشخصش الحالة وحدك.</li></ul></aside>
+    <div class="panel"><h3>بلاغ جديد</h3>
+      <form data-save="بلاغ إنقاذ">
+        <div class="two"><label><span>نوع الحيوان</span><select name="النوع" required><option>قط</option><option>كلب</option><option>حيوان آخر</option></select></label>
+        <label><span>درجة الاستعجال</span><select name="الاستعجال" required><option>متوسطة</option><option>عالية</option><option>منخفضة</option></select></label></div>
+        <div class="two"><label><span>الولاية</span><input name="الولاية" required placeholder="مثال: البليدة"></label>
+        <label><span>البلدية أو الحي التقريبي</span><input name="المكان التقريبي" required placeholder="بلا عنوان دقيق"></label></div>
+        <label><span>واش شفت؟</span><textarea name="الوصف" required placeholder="الحالة الظاهرة، هل يتحرك، هل كاين خطر قريب"></textarea></label>
+        <label><span>صورة اختيارية</span><input type="file" accept="image/*"></label>
+        <p class="form-note">النموذج التجريبي لا يرفع الصورة ولا يرسل البلاغ؛ يحفظ ملخصاً في جهازك فقط.</p>
+        <button class="btn btn-green" type="submit">احفظ البلاغ التجريبي</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="view-food" class="view">
+  <div class="page-head"><span class="kicker">الأكل ونقاط التجميع</span><h2 class="page-title">الأكل يوصل لمن يحتاجه</h2><p class="lead">النقاط الحقيقية لا تنشر إلا بعد تحقق وموافقة صاحبها.</p></div>
+  <div id="foodGrid" class="grid" style="margin-top:22px"></div>
+  <div class="split">
+    <aside class="panel"><h3>قواعد الأكل</h3><ul class="checks"><li>أكل مخصص للحيوانات أو مكونات آمنة ومعروفة.</li><li>تاريخ وصلاحية وحالة تغليف واضحة.</li><li>لا عظام مطبوخة حادة ولا أكل فاسد.</li><li>الاستلام يتأكد من الطرفين قبل إغلاق العرض.</li></ul></aside>
+    <div class="panel"><h3>اعرض أكلاً</h3>
+      <form data-save="عرض أكل">
+        <div class="two"><label><span>نوع الأكل</span><select name="النوع"><option>أكل قطط جاف</option><option>أكل كلاب جاف</option><option>أكل معلب</option><option>رمل أو مستلزمات</option></select></label>
+        <label><span>الكمية</span><input name="الكمية" required placeholder="مثال: كيس واحد"></label></div>
+        <div class="two"><label><span>الولاية</span><input name="الولاية" required></label><label><span>وقت التوفر</span><input name="التوفر" required placeholder="مثال: نهاية الأسبوع"></label></div>
+        <label><span>ملاحظات</span><textarea name="ملاحظات" placeholder="الصلاحية، هل الكيس مفتوح، إمكانية التوصيل"></textarea></label>
+        <button class="btn btn-green" type="submit">احفظ العرض التجريبي</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="view-treatment" class="view">
+  <div class="page-head"><span class="kicker">حالات العلاج</span><h2 class="page-title">مساعدة عملية وموثقة</h2><p class="lead">لا جمع أموال في هذي المرحلة. الحاجات المعروضة نقل أو حاضن أو مستلزمات، وكلها تجريبية.</p></div>
+  <div id="treatmentGrid" class="grid" style="margin-top:22px"></div>
+  <div class="notice"><span>🩺</span><div><b>التطبيق لا يشخص.</b> أي حالة حقيقية مستقبلاً تحتاج بيطرياً ومشرفاً، ولا تنشر تفاصيل طبية غير مؤكدة.</div></div>
+</section>
+
+<section id="view-volunteers" class="view">
+  <div class="page-head"><span class="kicker">المتطوعون</span><h2 class="page-title">ساعد حسب قدرتك ومنطقتك</h2><p class="lead">التحقق البشري قبل أي مهمة، وبلا تتبع دائم لموقع المتطوع.</p></div>
+  <div class="split">
+    <aside class="panel"><h3>أدوار ممكنة</h3><ul class="checks"><li>نقل آمن إلى بيطري أو حاضن.</li><li>إطعام ومتابعة في منطقة محددة.</li><li>حضن مؤقت بعد تحقق واتفاق واضح.</li><li>تصوير وكتابة ومراجعة وترجمة.</li><li>تنسيق نقاط الأكل والشركاء.</li></ul></aside>
+    <div class="panel"><h3>تسجيل اهتمام</h3>
+      <form data-save="تسجيل متطوع">
+        <div class="two"><label><span>الاسم</span><input name="الاسم" required autocomplete="name"></label><label><span>الولاية</span><input name="الولاية" required></label></div>
+        <label><span>كيفاش تقدر تعاون؟</span><select name="القدرة"><option>نقل</option><option>إطعام ومتابعة</option><option>حضن مؤقت</option><option>تنسيق ومراجعة</option><option>تصوير ومحتوى</option></select></label>
+        <label><span>التوفر</span><input name="التوفر" required placeholder="مثال: الجمعة والسبت"></label>
+        <label><span>خبرة أو حدود لازم نعرفوها</span><textarea name="ملاحظات" placeholder="اكتب بصراحة، السلامة قبل الحماس"></textarea></label>
+        <p class="form-note">لا تدخل رقم هاتفك في النموذج التجريبي.</p>
+        <button class="btn btn-green" type="submit">احفظ التسجيل التجريبي</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="view-requests" class="view">
+  <div class="page-head"><span class="kicker">في هذا الجهاز فقط</span><h2 class="page-title">طلباتي التجريبية</h2><p class="lead">هذي الطلبات لم ترسل إلى أي خادم.</p></div>
+  <div id="requestList" style="margin-top:22px"></div>
+  <button id="clearRequests" class="btn btn-soft" type="button">امسح طلبات هذا الجهاز</button>
+</section>
+</main>
+
+<footer>رفيق — مشروع Nexora قيد التطوير. النسخة الحالية نسخة تجريبية للعرض والاختبار، بلا حالات حقيقية وبلا تبرعات مالية.</footer>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <button data-nav="home" class="active" onclick="showView('home')"><span>⌂</span>الرئيسية</button>
+  <button data-nav="adoption" onclick="showView('adoption')"><span>♡</span>التبني</button>
+  <button data-nav="rescue" onclick="showView('rescue')"><span>＋</span>الإنقاذ</button>
+  <button data-nav="food" onclick="showView('food')"><span>🥣</span>الأكل</button>
+  <button data-nav="volunteers" onclick="showView('volunteers')"><span>🤝</span>التطوع</button>
+</nav>
+
+<dialog id="actionDialog">
+  <div class="modal">
+    <div class="modal-head"><div><h3 id="dialogTitle">طلب</h3><p id="dialogText"></p></div><button class="close" onclick="actionDialog.close()" aria-label="إغلاق">×</button></div>
+    <form id="dialogForm">
+      <label><span>الاسم</span><input name="الاسم" required autocomplete="name"></label>
+      <label><span>الولاية</span><input name="الولاية" required></label>
+      <label><span>رسالة قصيرة</span><textarea name="الرسالة" required placeholder="علاش تقدر تعاون، وواش هي حدودك؟"></textarea></label>
+      <p class="form-note">تجريبي ويحفظ في جهازك فقط. لا تدخل رقم هاتف أو عنواناً دقيقاً.</p>
+      <button class="btn btn-green" type="submit">احفظ الطلب</button>
+    </form>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const animals=[
+ {name:'لونا',type:'قط',wilaya:'البليدة',age:'حوالي سنة',sex:'أنثى',desc:'هادئة وتحب الأماكن الدافئة',tags:['داخل الدار','هادئة'],bg:'#dff3e4',fur:'#f2b36d',dark:'#b96f2d'},
+ {name:'سيمبا',type:'قط',wilaya:'الجزائر',age:'6 أشهر',sex:'ذكر',desc:'فضولي ويلعب بزاف',tags:['نشيط','يحب اللعب'],bg:'#fff1d6',fur:'#d9d3ca',dark:'#776f65'},
+ {name:'ريكس',type:'كلب',wilaya:'تيبازة',age:'سنتان',sex:'ذكر',desc:'اجتماعي ويحتاج مشياً يومياً',tags:['يحب المشي','اجتماعي'],bg:'#e2f2f7',fur:'#b9794f',dark:'#704322'},
+ {name:'نور',type:'قط',wilaya:'وهران',age:'3 سنوات',sex:'أنثى',desc:'مستقلة ومناسبة لدار هادئة',tags:['هادئة','مستقلة'],bg:'#efe9ff',fur:'#514b55',dark:'#28242d'},
+ {name:'بيلا',type:'كلب',wilaya:'قسنطينة',age:'سنة ونصف',sex:'أنثى',desc:'لطيفة وتتعلم بسرعة',tags:['لطيفة','قابلة للتدريب'],bg:'#ffe8df',fur:'#e8c39a',dark:'#a66a3f'},
+ {name:'ميشو',type:'قط',wilaya:'البليدة',age:'4 أشهر',sex:'ذكر',desc:'صغير ويحتاج متابعة وصبر',tags:['صغير','يحتاج صبر'],bg:'#e7f4dc',fur:'#ffffff',dark:'#8b8b8b'}
+];
+const foodPoints=[
+ {place:'نقطة تجميع تجريبية — البليدة',need:'أكل قطط جاف ورمل',time:'الوقت يحدد بعد التوثيق'},
+ {place:'نقطة تجميع تجريبية — الجزائر',need:'أكل كلاب ومستلزمات تنظيف',time:'الوقت يحدد بعد التوثيق'},
+ {place:'نقطة تجميع تجريبية — تيبازة',need:'أكل معلب وبطانيات نظيفة',time:'الوقت يحدد بعد التوثيق'}
+];
+const treatments=[
+ {title:'حالة علاج تجريبية 1',place:'البليدة',need:'نقل آمن إلى موعد بيطري',desc:'مثال لعرض حاجة عملية بلا تفاصيل طبية مخترعة.'},
+ {title:'حالة علاج تجريبية 2',place:'الجزائر',need:'حاضن مؤقت هادئ',desc:'مثال لمسار حضن بعد تحقق المشرف والبيطري.'},
+ {title:'حالة علاج تجريبية 3',place:'تيبازة',need:'قفص نقل وبطانية نظيفة',desc:'مثال لمساعدة عينية موثقة، بلا دفع أو تبرع مالي.'}
+];
+function animalSVG(a){
+ const ears=a.type==='قط'
+  ? `<path d="M48 72 38 18l48 30zM152 72l10-54-48 30z" fill="${a.fur}"/><path d="M50 62l-5-30 27 17zM150 62l5-30-27 17z" fill="#f4a7a7"/>`
+  : `<ellipse cx="39" cy="83" rx="24" ry="55" fill="${a.dark}" transform="rotate(14 39 83)"/><ellipse cx="161" cy="83" rx="24" ry="55" fill="${a.dark}" transform="rotate(-14 161 83)"/>`;
+ return `<svg viewBox="0 0 200 190" role="img" aria-label="رسم ${a.type} تجريبي">${ears}<ellipse cx="100" cy="105" rx="68" ry="63" fill="${a.fur}"/><ellipse cx="100" cy="132" rx="38" ry="29" fill="#fff7ec"/><circle cx="74" cy="99" r="7" fill="#17231b"/><circle cx="126" cy="99" r="7" fill="#17231b"/><circle cx="76" cy="96" r="2" fill="#fff"/><circle cx="128" cy="96" r="2" fill="#fff"/><path d="M91 122q9-7 18 0-3 10-9 10t-9-10z" fill="#8f4b4b"/><path d="M100 132v9m0 0q-8 8-17 3m17-3q8 8 17 3" stroke="#6b4a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M38 122h34M42 137l31-5M162 122h-34M158 137l-31-5" stroke="rgba(60,50,45,.35)" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+$('#heroAnimals').innerHTML=animalSVG(animals[0])+animalSVG(animals[2]);
+function showView(id){
+ $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));
+ $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));
+ if(id==='requests') renderRequests();
+ window.scrollTo({top:0,behavior:'smooth'});
+ history.replaceState(null,'','#'+id);
+}
+function renderAnimals(){
+ const q=$('#animalSearch').value.trim(), t=$('#animalType').value, w=$('#animalWilaya').value;
+ const list=animals.filter(a=>(!t||a.type===t)&&(!w||a.wilaya===w)&&(!q||`${a.name} ${a.desc} ${a.wilaya}`.includes(q)));
+ $('#animalGrid').innerHTML=list.length?list.map(a=>`
+  <article class="card">
+   <div class="animal-art" style="background:${a.bg}"><span class="badge">بطاقة تجريبية</span>${animalSVG(a)}</div>
+   <div class="card-body"><h3>${a.name}</h3><p class="meta">${a.type} • ${a.sex} • ${a.age} • ${a.wilaya}</p><p>${a.desc}</p>
+   <div class="tags">${a.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+   <button class="btn btn-green" onclick="openAction('طلب تبنّي','${a.name} — بطاقة تجريبية من ${a.wilaya}')">جرّب طلب التبني</button></div>
+  </article>`).join(''):'<div class="empty">ما لقينا حتى بطاقة تجريبية بهذي المرشحات.</div>';
+}
+['animalSearch','animalType','animalWilaya'].forEach(id=>$('#'+id).addEventListener('input',renderAnimals));
+renderAnimals();
+$('#foodGrid').innerHTML=foodPoints.map(p=>`<article class="card"><div class="card-body"><span class="point-icon">🥣</span><h3 style="margin-top:16px">${p.place}</h3><p class="meta">${p.time}</p><p><b>الحاجة المعروضة:</b> ${p.need}</p><span class="tag">غير موثقة — للعرض فقط</span></div></article>`).join('');
+$('#treatmentGrid').innerHTML=treatments.map(c=>`<article class="card"><div class="card-body"><span class="point-icon" style="background:var(--bluebg)">🩺</span><h3 style="margin-top:16px">${c.title}</h3><p class="meta">${c.place} • بلا عنوان دقيق</p><p><b>الحاجة:</b> ${c.need}</p><p>${c.desc}</p><button class="btn btn-soft" onclick="openAction('عرض مساعدة علاج','${c.title} — ${c.need}')">جرّب عرض المساعدة</button></div></article>`).join('');
+
+let dialogType='',dialogSubject='';
+function openAction(type,subject){
+ dialogType=type;dialogSubject=subject;
+ $('#dialogTitle').textContent=type;$('#dialogText').textContent=subject;
+ $('#dialogForm').reset();$('#actionDialog').showModal();
+}
+function getRequests(){try{return JSON.parse(localStorage.getItem('rafiq-demo-requests')||'[]')}catch{return[]}}
+function saveRequest(type,subject,form){
+ const data=Object.fromEntries([...new FormData(form).entries()].filter(([,v])=>typeof v==='string'&&v.trim()));
+ const items=getRequests();
+ items.unshift({type,subject:subject||Object.values(data).slice(0,3).join(' • '),data,at:new Date().toLocaleString('ar-DZ')});
+ localStorage.setItem('rafiq-demo-requests',JSON.stringify(items));
+ toast('تحفظ الطلب في جهازك فقط');
+}
+$$('form[data-save]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();saveRequest(form.dataset.save,'',form);form.reset();}));
+$('#dialogForm').addEventListener('submit',e=>{e.preventDefault();saveRequest(dialogType,dialogSubject,e.target);$('#actionDialog').close();});
+function renderRequests(){
+ const items=getRequests();
+ $('#requestList').innerHTML=items.length?items.map(x=>`<article class="request"><span class="point-icon">✓</span><div><h3>${x.type}</h3><p>${x.subject}</p><small>${x.at}</small></div><span class="status">تجريبي في الجهاز</span></article>`).join(''):'<div class="empty">ما كاش طلبات في هذا الجهاز بعد. جرّب التبني أو الإنقاذ أو التطوع.</div>';
+ $('#clearRequests').style.display=items.length?'inline-flex':'none';
+}
+$('#clearRequests').addEventListener('click',()=>{localStorage.removeItem('rafiq-demo-requests');renderRequests();toast('تمسحت طلبات هذا الجهاز');});
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+const start=location.hash.slice(1);
+if(document.getElementById('view-'+start)) showView(start);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
