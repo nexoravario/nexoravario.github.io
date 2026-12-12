@@ -499,3 +499,8 @@ footer.site .foot-links { margin: 12px 0; display: flex; gap: 18px; justify-cont
 .safety-box li:last-child { border-bottom: none; }
 .safety-box li::before { content: "⚠ "; }
 .safety-box li strong { color: var(--gold-soft); }
+
+/* articles tutorials news */
+.article-tools{display:grid;gap:12px;margin:22px 0}.article-tools input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font:inherit}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700}.filter-btn.active{background:var(--gold);color:#060d1f}
+.card-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.article-date{color:var(--muted);font-size:.9rem}.article-hero{width:100%;border-radius:16px;margin:18px 0}.article-kicker{color:var(--gold);font-weight:800}.toc{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:16px 20px;margin:20px 0}.toc h2{margin-top:0}
