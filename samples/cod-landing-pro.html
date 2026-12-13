@@ -130,7 +130,7 @@ const get=n=>document.querySelector(`input[name=${n}]:checked`);
 function calc(){let p=+get('offer').value,s=+get('ship').value;sp.textContent=f(p);ss.textContent=f(s);st.textContent=f(p+s);sticky.textContent=f(p)}
 document.querySelectorAll('input[type=radio]').forEach(e=>e.onchange=calc);calc();
 function send(){
- let n=name.value.trim(),ph=phone.value.trim(),w=wilaya.value,c=commune.value.trim();
+ let n=document.getElementById('name').value.trim(),ph=phone.value.trim(),w=wilaya.value,c=commune.value.trim();
  if(!n||ph.replace(/\D/g,'').length<9||!w||!c){alert('عمر الاسم والهاتف والولاية والبلدية');return}
  let o=get('offer'),s=get('ship'),t=+o.value+ +s.value;
  let m=`طلب من نموذج صفحة الهبوط\nالمنتج: كوفرطة الشتاء\nالعرض: ${o.dataset.name}\nالاسم: ${n}\nالهاتف: ${ph}\nالولاية: ${w}\nالبلدية: ${c}\nالتوصيل: ${s.dataset.name}\nالمجموع كمثال: ${f(t)}`;
