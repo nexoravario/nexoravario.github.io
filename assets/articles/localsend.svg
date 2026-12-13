@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="نقل الملفات بلا إنترنت مع LocalSend">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062a2a"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<rect x="110" y="180" width="170" height="320" rx="28" fill="none" stroke="#ffffff" stroke-width="10"/>
+<rect x="150" y="240" width="90" height="150" rx="12" fill="#35d0ba"/>
+<circle cx="195" cy="455" r="14" fill="#ffffff"/>
+<rect x="350" y="230" width="260" height="200" rx="18" fill="none" stroke="#ffffff" stroke-width="10"/>
+<path d="M320 470 H640 L595 430 H365 Z" fill="#f2b63c"/>
+<path d="M285 300 Q335 260 385 300" fill="none" stroke="#35d0ba" stroke-width="10" stroke-linecap="round"/>
+<path d="M385 360 Q335 400 285 360" fill="none" stroke="#f2b63c" stroke-width="10" stroke-linecap="round"/>
+<rect x="790" y="70" width="310" height="62" rx="31" fill="#0e7c6b"/>
+<text x="945" y="112" text-anchor="middle" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#ffffff">أداة مجانية</text>
+<text x="1100" y="285" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="62" font-weight="800" fill="#ffffff">انقل ملفاتك</text>
+<text x="1100" y="380" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="62" font-weight="800" fill="#35d0ba">بلا إنترنت</text>
+<text x="1100" y="470" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="34" font-weight="700" fill="#c9d6f2">بين الهاتف والحاسوب بأمان</text>
+<text x="1100" y="600" text-anchor="end" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#f2b63c">NexoraVario</text>
+</svg>
