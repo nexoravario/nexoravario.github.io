@@ -4,6 +4,6 @@
 <circle cx="105" cy="545" r="78" fill="none" stroke="#d4af37" stroke-width="10"/><path d="M65 545h80M105 505v80" stroke="#d4af37" stroke-width="10" stroke-linecap="round"/>
 <rect x="760" y="70" width="340" height="62" rx="31" fill="#d4af37"/>
 <text x="930" y="112" text-anchor="middle" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#060d1f">شرح عملي</text>
-<text x="1100" y="285" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="72" font-weight="800" fill="#ffffff">نظامنا الخاص</text>
-<text x="1100" y="390" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="64" font-weight="800" fill="#d4af37">11 دورا ليوتيوب</text>
+<text x="1100" y="285" text-anchor="start" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="72" font-weight="800" fill="#ffffff">نظامنا الخاص</text>
+<text x="1100" y="390" text-anchor="start" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="64" font-weight="800" fill="#d4af37">11 دورا ليوتيوب</text>
 <text x="1100" y="585" text-anchor="end" font-family="Arial" font-size="30" font-weight="700" fill="#d4af37">NexoraVario</text></svg>

@@ -30,7 +30,7 @@ body {
   direction: rtl;
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--gold-soft); text-decoration: none; }
 a:hover { color: var(--gold); }
@@ -503,4 +503,16 @@ footer.site .foot-links { margin: 12px 0; display: flex; gap: 18px; justify-cont
 /* articles tutorials news */
 .article-tools{display:grid;gap:12px;margin:22px 0}.article-tools input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font:inherit}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700}.filter-btn.active{background:var(--gold);color:#060d1f}
-.card-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.article-date{color:var(--muted);font-size:.9rem}.article-hero{width:100%;border-radius:16px;margin:18px 0}.article-kicker{color:var(--gold);font-weight:800}.toc{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:16px 20px;margin:20px 0}.toc h2{margin-top:0}
+.card-img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.article-date{color:var(--muted);font-size:.9rem}.article-hero{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:16px;margin:14px 0 18px}.article-kicker{color:var(--gold);font-weight:800}.toc{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;padding:16px 20px;margin:20px 0}.toc h2{margin-top:0}
+
+/* mobile template fix 2026-12-13: no fixed hero height, no overflow */
+html,body{overflow-x:hidden}
+.article-body a{overflow-wrap:anywhere}
+@media (max-width:620px){
+  .article-body{padding:24px 16px 6px}
+  .article-body h1{font-size:1.55rem;line-height:1.55}
+  .article-body .article-meta{margin-bottom:12px}
+  .article-hero{border-radius:12px;margin:10px 0 16px}
+  .toc{padding:14px 16px;margin:16px 0}
+  .hero{padding:36px 0 32px}
+}
