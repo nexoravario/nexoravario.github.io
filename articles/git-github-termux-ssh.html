@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح Git وGitHub من Termux: أول مشروع ومفتاح SSH بأمان — NexoraVario</title><meta name="description" content="خطوات عملية من الهاتف: تثبيت Git في Termux، ضبط الاسم والبريد، إنشاء مفتاح SSH وربطه بـGitHub، وأول commit وpush بلا مشاركة المفتاح الخاص."><link rel="canonical" href="https://nexoravario.github.io/articles/git-github-termux-ssh.html">
+<meta property="og:title" content="شرح Git وGitHub من Termux: أول مشروع ومفتاح SSH بأمان"><meta property="og:description" content="خطوات عملية من الهاتف: تثبيت Git في Termux، ضبط الاسم والبريد، إنشاء مفتاح SSH وربطه بـGitHub، وأول commit وpush بلا مشاركة المفتاح الخاص."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/git-github-termux-ssh.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/git-termux.svg">
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · Termux وGitHub</p><h1>شرح Git وGitHub من Termux: أول مشروع ومفتاح SSH بأمان</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-13">13 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/git-termux.svg" alt="Git وGitHub من Termux على الهاتف" width="1200" height="675">
+<p>أكبر خوف عند بداية البرمجة من الهاتف هو ضياع المشروع: ملف يتحذف، أو تعديل يفسد ما كان يشتغل، ولا نسخة ترجع لها. Git يحل هذا محليا بتسجيل تاريخ التعديلات، وGitHub يحفظ نسخة بعيدة تقدر ترجع لها من أي جهاز. هذا الشرح يمشي معك من التثبيت في Termux إلى أول رفع، بقاعدة واحدة لا تتغير: المفتاح الخاص لا يشارك مع أي شخص أبدا.</p>
+<nav class="toc" aria-label="في هذه المقالة"><h2>في هذه المقالة</h2><ol><li><a href="#install">التثبيت والضبط الأول</a></li><li><a href="#ssh">مفتاح SSH وربطه بـGitHub</a></li><li><a href="#first">أول مشروع وأول commit</a></li><li><a href="#push">الرفع إلى GitHub</a></li><li><a href="#safety">قواعد أمان لا تتفاوض</a></li><li><a href="#sources">المصادر</a></li></ol></nav>
+<h2 id="install">التثبيت والضبط الأول</h2>
+<p>في Termux حدّث الحزم ثم ثبّت Git وOpenSSH:</p>
+<pre dir="ltr"><code>pkg update
+pkg install git openssh
+git --version</code></pre>
+<p>بعدها عرّف بنفسك مرة واحدة. وثائق Git الرسمية تنبه أن الاسم والبريد يدخلان في كل commit تكتبه، لذا استعمل بريد حسابك في GitHub نفسه حتى ترتبط تعديلاتك بملفك:</p>
+<pre dir="ltr"><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+git config --global --list</code></pre>
+<p>الأمر الأخير يعرض إعداداتك للتأكد. إذا ظهر البريد خطأ، أعد أمر البريد بالقيمة الصحيحة قبل أي commit.</p>
+<h2 id="ssh">مفتاح SSH وربطه بـGitHub</h2>
+<p>مفتاح SSH زوج من الملفات: خاص يبقى في هاتفك، وعام تلصقه في GitHub. وثائق GitHub الرسمية توصي بنوع Ed25519، وتطلب عبارة مرور قوية للمفتاح. أنشئه هكذا مع تبديل البريد ببريدك:</p>
+<pre dir="ltr"><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
+<ol>
+<li>اضغط Enter لقبول المكان الافتراضي، ثم اكتب عبارة مرور قوية واحفظها في مدير كلمات سر، لا في ملاحظة مكشوفة.</li>
+<li>اعرض المفتاح <strong>العام فقط</strong> وانسخه كاملا:</li>
+</ol>
+<pre dir="ltr"><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+<ol start="3">
+<li>في GitHub افتح Settings ثم SSH and GPG keys ثم New SSH key، سمِّ المفتاح باسم هاتفك، الصق المفتاح العام، واحفظ.</li>
+<li>اختبر الاتصال:</li>
+</ol>
+<pre dir="ltr"><code>ssh -T git@github.com</code></pre>
+<p>إذا رد عليك GitHub بترحيب فيه اسم حسابك، الربط نجح. تنبيه مهم: الملف الذي ينتهي بـ <code dir="ltr">.pub</code> هو العام وحده القابل للمشاركة؛ الملف بلا هذه اللاحقة هو الخاص، لا ترسله ولا تصوره ولا ترفعه في أي مشروع.</p>
+<h2 id="first">أول مشروع وأول commit</h2>
+<pre dir="ltr"><code>mkdir my-first-project
+cd my-first-project
+git init
+echo "# My first project" &gt; README.md
+git status
+git add README.md
+git commit -m "First commit"</code></pre>
+<p>افهم الدورة قبل حفظها: <code dir="ltr">git status</code> يقولك واش تبدل، <code dir="ltr">git add</code> يختار واش يدخل في اللقطة، و<code dir="ltr">git commit</code> يحفظ اللقطة برسالة تصفها. كرر الدورة مع كل تعديل صغير مكتمل بدل commit واحد ضخم بعد أيام، هكذا الرجوع لأي نقطة يولي سهلا.</p>
+<h2 id="push">الرفع إلى GitHub</h2>
+<p>أنشئ مستودعا فارغا بنفس اسم المشروع من موقع GitHub، بلا ملف README جاهز حتى لا يتعارض مع ملفك، ثم اربط وارفع. بدّل اسم الحساب واسم المشروع بقيمك:</p>
+<pre dir="ltr"><code>git remote add origin git@github.com:USERNAME/my-first-project.git
+git push -u origin main</code></pre>
+<p>بعد أول رفع ناجح، كل رفع لاحق يولي <code dir="ltr">git push</code> فقط. ولجلب تعديلات عملتها من جهاز آخر استعمل <code dir="ltr">git pull</code> قبل ما تبدأ التعديل، حتى لا تتصادم النسخ.</p>
+<h2 id="safety">قواعد أمان لا تتفاوض</h2>
+<ul>
+<li>لا ترفع أبدا ملفات الأسرار: مفاتيح API، كلمات سر، أو ملف <code dir="ltr">.env</code>. ضع أسماءها في ملف <code dir="ltr">.gitignore</code> من أول يوم.</li>
+<li>قبل كل commit اقرأ ناتج <code dir="ltr">git status</code> و<code dir="ltr">git diff</code>؛ ثانية مراجعة توفر عليك تسريب مفتاح يبقى في التاريخ حتى بعد حذفه.</li>
+<li>إذا تسرب مفتاح رغم ذلك، ألغه من الخدمة فورا وأنشئ غيره؛ حذف الملف من المشروع وحده لا يكفي.</li>
+<li>عبارة مرور مفتاح SSH وكلمة سر GitHub مختلفتان، ولا تشارك أي واحدة منهما مع أي شخص يطلبها باسم الدعم.</li>
+</ul>
+<p>كمل من هنا: اقرأ <a href="termux-intro.html">مقدمة Termux من الهاتف</a> إذا كنت جديدا على البيئة، و<a href="free-github-tools-scrcpy-syncthing-keepassxc.html">ثلاث أدوات GitHub مجانية عملية</a>، و<a href="protect-phone-accounts.html">احمِ هاتفك وحساباتك</a>.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup.html" target="_blank" rel="noopener">وثائق Git الرسمية — الضبط الأول</a></li>
+<li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent?platform=linux" target="_blank" rel="noopener">GitHub Docs — إنشاء مفتاح SSH وإضافته</a></li>
+</ul>
+<div class="cta-box"><h2>حاب موقعك يتبنى وينشر بهذه الطريقة؟</h2><p>نبني صفحات ومواقع عربية سريعة ونسلمك روابط حية تقدر تتحقق منها بنفسك.</p><p><a class="btn btn-gold" href="../index.html#services">شوف الخدمات</a> <a class="btn btn-outline" href="../articles.html">كل الشروحات والمقالات والأخبار</a></p></div>
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script></body></html>

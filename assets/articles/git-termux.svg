@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Git وGitHub من Termux">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10234a"/><stop offset="1" stop-color="#060d1f"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<g stroke="#35d0ba" stroke-width="12" fill="none" stroke-linecap="round">
+<path d="M210 140 V500"/><path d="M210 330 C210 430 330 400 330 500"/>
+</g>
+<circle cx="210" cy="140" r="34" fill="#f2b63c"/><circle cx="210" cy="330" r="34" fill="#ffffff"/><circle cx="330" cy="500" r="34" fill="#35d0ba"/>
+<rect x="770" y="70" width="330" height="62" rx="31" fill="#f2b63c"/>
+<text x="935" y="112" text-anchor="middle" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#060d1f">شروحات Termux</text>
+<text x="1100" y="285" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="64" font-weight="800" fill="#ffffff">Git وGitHub</text>
+<text x="1100" y="380" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="64" font-weight="800" fill="#f2b63c">من هاتفك بأمان</text>
+<text x="1100" y="470" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="34" font-weight="700" fill="#c9d6f2">أول مشروع ومفتاح SSH خطوة بخطوة</text>
+<text x="1100" y="600" text-anchor="end" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#35d0ba">NexoraVario</text>
+</svg>
