@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="تأكيد طلبات الدفع عند الاستلام قبل الشحن">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1a06"/><stop offset="1" stop-color="#0b1020"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<rect x="120" y="220" width="300" height="220" rx="18" fill="none" stroke="#ffffff" stroke-width="10"/>
+<path d="M120 280 H420 M270 220 V440" stroke="#f2b63c" stroke-width="10"/>
+<circle cx="470" cy="200" r="62" fill="#0e7c6b"/>
+<path d="M438 200 L462 226 L506 172" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="790" y="70" width="310" height="62" rx="31" fill="#b97a12"/>
+<text x="945" y="112" text-anchor="middle" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#ffffff">طريقة عملية</text>
+<text x="1100" y="285" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="62" font-weight="800" fill="#ffffff">أكد الطلب</text>
+<text x="1100" y="380" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="62" font-weight="800" fill="#f2b63c">قبل الشحن</text>
+<text x="1100" y="470" text-anchor="end" direction="rtl" font-family="Cairo,Tajawal,Arial" font-size="34" font-weight="700" fill="#e8dcc4">وقلل روتور الدفع عند الاستلام</text>
+<text x="1100" y="600" text-anchor="end" font-family="Cairo,Tajawal,Arial" font-size="30" font-weight="800" fill="#f2b63c">NexoraVario</text>
+</svg>
