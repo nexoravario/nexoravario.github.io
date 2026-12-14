@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أداة GitHub مجانية: احفظ فيديوهاتك الخاصة من Termux بلا مواقع مشبوهة — NexoraVario</title><meta name="description" content="شرح تثبيت yt-dlp الرسمي في Termux على الهاتف لحفظ فيديوهاتك الخاصة أو المسموح بتنزيلها، مع اختيار الجودة والصوت والترجمة وحل المشاكل، بلا مواقع تحميل مليئة بالإعلانات."><link rel="canonical" href="https://nexoravario.github.io/articles/yt-dlp-termux-save-own-videos.html">
+<meta property="og:title" content="أداة GitHub مجانية: احفظ فيديوهاتك الخاصة من Termux بلا مواقع مشبوهة"><meta property="og:description" content="شرح تثبيت yt-dlp الرسمي في Termux على الهاتف لحفظ فيديوهاتك الخاصة أو المسموح بتنزيلها، مع اختيار الجودة والصوت والترجمة وحل المشاكل، بلا مواقع تحميل مليئة بالإعلانات."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/yt-dlp-termux-save-own-videos.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/yt-dlp-termux.svg">
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · أداة GitHub مجانية وTermux</p><h1>أداة GitHub مجانية: احفظ فيديوهاتك الخاصة من Termux بلا مواقع مشبوهة</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-14">14 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/yt-dlp-termux.svg" alt="حفظ الفيديوهات الخاصة من الهاتف بلا مواقع مشبوهة" width="1200" height="675">
+<p>ضاع لك فيديو من قناتك، ولا تحب تحتفظ بنسخة من درس مسموح بتنزيله قبل ما يتحذف، وكل موقع تحميل تلقاه مليئا بالإعلانات والروابط الخادعة؟ الحل النظيف موجود في هاتفك: أداة yt-dlp المفتوحة المصدر على GitHub، تخدم من Termux بلا حساب وبلا إعلانات. في هذا الشرح نثبتها من المصدر الرسمي، نحفظ بها فيديو مسموحا، نختار الجودة، ونحل المشاكل الشائعة.</p>
+<nav class="toc" aria-label="في هذه المقالة"><h2>في هذه المقالة</h2><ol><li><a href="#legal">قبل ما تبدأ: واش مسموح تحفظ</a></li><li><a href="#install">التثبيت في Termux خطوة بخطوة</a></li><li><a href="#save">حفظ أول فيديو</a></li><li><a href="#quality">اختيار الجودة والصوت والترجمة</a></li><li><a href="#fix">حل المشاكل الشائعة</a></li><li><a href="#sources">المصادر</a></li></ol></nav>
+<h2 id="legal">قبل ما تبدأ: واش مسموح تحفظ</h2>
+<p>الأداة نفسها قانونية ومفتوحة المصدر، بصح الاستعمال مسؤوليتك. استعملها غير مع فيديوهاتك أنت، ولا محتوى عندك إذن صاحبه، ولا ترخيص يسمح بالتنزيل كيما المشاع الإبداعي. ما تحفظش أفلاما ولا أغاني ولا دورات مدفوعة تاع غيرك، وما تعاودش تنشر واش حفظتو كأنه خدمتك. وإذا المنصة تعطيك زر تنزيل رسميا داخل التطبيق، هو الطريق الأول.</p>
+<h2 id="install">التثبيت في Termux خطوة بخطوة</h2>
+<p>الطريقة هذي هي نفسها اللي في صفحة التثبيت الرسمية للمشروع على GitHub لقسم أندرويد. افتح Termux واكتب الأوامر واحدا واحدا:</p>
+<ol>
+<li>اسمح لـ Termux يوصل لتخزين الهاتف باش تلقى الملفات في مجلد التنزيلات: <code dir="ltr">termux-setup-storage</code> ووافق على الإذن في النافذة.</li>
+<li>حدث الحزم: <code dir="ltr">pkg update &amp;&amp; pkg upgrade</code></li>
+<li>ثبت بايثون ورفاقه وffmpeg اللي يجمع الصورة والصوت: <code dir="ltr">pkg install libexpat openssl python ffmpeg</code></li>
+<li>ثبت الأداة من مدير حزم بايثون: <code dir="ltr">pip install -U yt-dlp</code></li>
+<li>تأكد بلي تثبتت: <code dir="ltr">yt-dlp --version</code> لازم يخرج لك رقم إصدار.</li>
+</ol>
+<h2 id="save">حفظ أول فيديو</h2>
+<ol>
+<li>روح لمجلد التنزيلات تاع الهاتف: <code dir="ltr">cd ~/storage/downloads</code></li>
+<li>انسخ رابط فيديوك ولا الفيديو المسموح، وشغل: <code dir="ltr">yt-dlp "الرابط هنا"</code> مع علامتي الاقتباس باش الرابط ما يتكسرش.</li>
+<li>خلي التحميل يكمل حتى ترجع لك سطر الأوامر، ثم افتح مدير الملفات في مجلد التنزيلات وتلقى الفيديو بعنوانه.</li>
+</ol>
+<p>الأداة تدعم مواقع كثيرة، بصح الدعم يتبدل مع تحديثات المواقع، على هذي التحديث الدوري مهم: عاود <code dir="ltr">pip install -U yt-dlp</code> كل مدة، خاصة إذا بدات الأخطاء.</p>
+<h2 id="quality">اختيار الجودة والصوت والترجمة</h2>
+<ul>
+<li>شوف الصيغ المتوفرة قبل ما تحفظ: <code dir="ltr">yt-dlp -F "الرابط"</code> يعرض الجودات والأحجام، مفيد إذا مساحة الهاتف ضيقة ولا الإنترنت ضعيفة.</li>
+<li>اختر صيغة برقمها من القائمة: <code dir="ltr">yt-dlp -f الرقم "الرابط"</code></li>
+<li>الصوت فقط، مثلا تسجيلك الصوتي أنت: <code dir="ltr">yt-dlp -x --audio-format mp3 "الرابط"</code> وهنا ffmpeg ضروري.</li>
+<li>الترجمة المرافقة إذا متوفرة ومسموحة: زيد <code dir="ltr">--write-subs</code> للأمر، وتنزل ملف ترجمة بجنب الفيديو.</li>
+</ul>
+<h2 id="fix">حل المشاكل الشائعة</h2>
+<ul>
+<li>الملف ما بانش في التنزيلات: غالبا ما درتش <code dir="ltr">cd ~/storage/downloads</code>، الملف راهو في المجلد اللي كنت فيه وقت التحميل.</li>
+<li>الصورة بلا صوت ولا العكس: ffmpeg ناقص ولا قديم، عاود تثبيته بالأمر في خطوة التثبيت.</li>
+<li>خطأ مفاجئ مع موقع كان يخدم: حدث الأداة أولا قبل أي حاجة، المواقع تبدل طريقتها والأداة تصلح في الإصدارات الجديدة.</li>
+<li>التحميل بطيء بزاف: اختر جودة أقل من قائمة الصيغ، الفرق في الحجم يقدر يكون كبيرا.</li>
+<li>رابط فيه علامة استفهام ولا رموز: دايما حط الرابط بين علامتي اقتباس.</li>
+</ul>
+<p>كمل من هنا: اقرأ <a href="git-github-termux-ssh.html">شرح Git وGitHub من Termux بمفتاح SSH آمن</a>، و<a href="localsend-free-file-transfer-no-internet.html">انقل ملفاتك بين الهاتف والحاسوب بلا إنترنت</a>، و<a href="termux-intro.html">مقدمة Termux من الهاتف</a>.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">المستودع الرسمي للمشروع على GitHub</a></li>
+<li><a href="https://github.com/yt-dlp/yt-dlp/wiki/Installation" target="_blank" rel="noopener">صفحة التثبيت الرسمية، قسم أندرويد وTermux</a></li>
+<li><a href="https://ffmpeg.org/" target="_blank" rel="noopener">الموقع الرسمي لـ ffmpeg</a></li>
+</ul>
+<div class="cta-box"><h2>تحب شروحات عملية من الهاتف بلا تعقيد؟</h2><p>تصفح كل الشروحات والمقالات والأخبار في موقعنا، وكل أداة نشرحوها من مصدرها الرسمي وبحدودها القانونية.</p><p><a class="btn btn-gold" href="../articles.html">كل الشروحات والمقالات والأخبار</a> <a class="btn btn-outline" href="../index.html#services">شوف الخدمات</a></p></div>
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script></body></html>
