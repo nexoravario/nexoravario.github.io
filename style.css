@@ -183,11 +183,13 @@ section.block { padding: 48px 0 8px; }
 
 .section-head { text-align: center; margin-bottom: 26px; }
 
+.section-head h1,
 .section-head h2 {
   font-size: 1.7rem;
   margin-bottom: 6px;
 }
 
+.section-head h1::after,
 .section-head h2::after {
   content: "";
   display: block;
