@@ -516,3 +516,34 @@ html,body{overflow-x:hidden}
   .toc{padding:14px 16px;margin:16px 0}
   .hero{padding:36px 0 32px}
 }
+
+/* mobile RTL overflow fix 2026-12-15 (website team)
+   Root cause measured in Chromium: .grid "1fr" = minmax(auto,1fr), so a card
+   could not shrink below its min-content; .card .meta was a no-wrap flex row
+   holding a nowrap price + two buttons (~444px). In RTL the extra width spilled
+   to the LEFT and html,body overflow-x:hidden clipped the Arabic text there. */
+.grid,.links-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:620px){.grid,.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.links-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card,.link-card,.faq-item,.safety-box,.article-body{min-width:0;max-width:100%}
+.card .meta{flex-wrap:wrap;row-gap:10px}
+.card .meta .price{white-space:normal;overflow-wrap:anywhere}
+.card h3,.card p,.card li,.link-card p,.faq-item p,.hero h1,.section-head h2{overflow-wrap:anywhere}
+img,svg,video,iframe{max-width:100%}
+.article-body code,.card code{max-width:100%;overflow-wrap:anywhere}
+.article-body pre{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto}
+.btn{max-width:100%;text-align:center}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.filter-input:focus{outline:3px solid var(--gold);outline-offset:1px}
+@media (max-width:620px){
+  .wrap{padding:0 14px}
+  .card{padding:18px 16px}
+  .card .meta .btn{flex:1 1 auto}
+  .hero h1{font-size:1.75rem}
+  .brand{font-size:1.1rem;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
