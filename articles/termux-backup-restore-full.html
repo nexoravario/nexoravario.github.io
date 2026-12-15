@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح Termux: نسخة احتياطية كاملة واسترجاعها قبل ما تضيع خدمتك — NexoraVario</title><meta name="description" content="انسخ Termux كاملا من الهاتف بأمر tar واحد: ملفاتك والحزم المثبتة معا، وافهم علاش termux-backup وحدو ما يكفيش، وكيفاش تسترجع بلا ما تخسر، ووين تخزن النسخة بأمان."><link rel="canonical" href="https://nexoravario.github.io/articles/termux-backup-restore-full.html">
+<meta property="og:title" content="شرح Termux: نسخة احتياطية كاملة واسترجاعها قبل ما تضيع خدمتك"><meta property="og:description" content="انسخ Termux كاملا من الهاتف بأمر tar واحد: ملفاتك والحزم المثبتة معا، وافهم علاش termux-backup وحدو ما يكفيش، وكيفاش تسترجع بلا ما تخسر، ووين تخزن النسخة بأمان."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/termux-backup-restore-full.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/termux-backup.svg">
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · Termux</p><h1>شرح Termux: نسخة احتياطية كاملة واسترجاعها قبل ما تضيع خدمتك</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-15">15 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/termux-backup.svg" alt="نسخة احتياطية كاملة لبيئة Termux" width="1200" height="675">
+<p>أسابيع من التثبيت والإعدادات والسكربتات في Termux تقدر تروح في ثانية وحدة: مسح بيانات التطبيق بالغلط، هاتف جديد، ولا تحديث خرب البيئة. الحل الرسمي من فريق Termux نفسو بسيط وما يحتاج حتى أداة خارجية: أرشيف واحد فيه مجلد ملفاتك ومجلد النظام معا. بصح كاين فخ يطيح فيه بزاف ناس: الأمر الجاهز termux-backup ما ينسخش ملفاتك الشخصية أصلا. هذا الشرح يوريك الطريقة الكاملة والصحيحة.</p>
+<nav class="toc" aria-label="في هذه المقالة"><h2>في هذه المقالة</h2><ol><li><a href="#trap">الفخ: واش ينسخ termux-backup وواش يخلي</a></li><li><a href="#backup">النسخة الكاملة خطوة بخطوة</a></li><li><a href="#where">وين تخزن النسخة ووين ممنوع</a></li><li><a href="#restore">الاسترجاع بلا ما تخسر</a></li><li><a href="#check">تحقق من النسخة قبل ما تعتمد عليها</a></li><li><a href="#sources">المصادر</a></li></ol></nav>
+<h2 id="trap">الفخ: واش ينسخ termux-backup وواش يخلي</h2>
+<p>حزمة termux-tools تجيب معها سكربتين جاهزين: termux-backup للنسخ وtermux-restore للاسترجاع. بصح التوثيق الرسمي واضح: هذو السكربتين ينسخو مجلد النظام usr وين ساكنة الحزم المثبتة برك، وما يمسوش مجلد home وين ساكنة ملفاتك وسكربتاتك ومفاتيح SSH تاعك. يعني لو اعتمدت عليهم وحدهم ومسحت التطبيق، ترجع الحزم وتروح خدمتك. على هذي النسخة الكاملة لازم تجمع الاثنين في أرشيف واحد بأمر tar، كيما يشرح التوثيق الرسمي.</p>
+<h2 id="backup">النسخة الكاملة خطوة بخطوة</h2>
+<ol>
+<li>أعط Termux صلاحية التخزين مرة وحدة بهذا الأمر ووافق على الطلب اللي يظهر:
+<pre><code>termux-setup-storage</code></pre></li>
+<li>أنشئ الأرشيف الكامل في التخزين المشترك، ملفاتك والنظام معا:
+<pre><code>tar -zcf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr</code></pre></li>
+<li>استنى حتى يكمل الأمر بلا أخطاء. تحذيرات صغيرة على ملفات socket عادية وتتجاهل، بصح رفض صلاحيات معناه كاين مشكل لازم يتحل قبل ما تعتمد على النسخة.</li>
+<li>بدل الاسم بتاريخ اليوم في كل مرة، مثلا termux-backup-2026-12-15.tar.gz، باش ما تمسحش النسخة القديمة السليمة بنسخة جديدة خربانة.</li>
+</ol>
+<h2 id="where">وين تخزن النسخة ووين ممنوع</h2>
+<p>التوثيق الرسمي يحذر صراحة: ما تخزنش النسخة داخل مجلدات Termux الخاصة، لا في ‎/data/data/com.termux‎ ولا في ‎/sdcard/Android/data/com.termux‎، خاطر مسح بيانات التطبيق من الإعدادات يمسحهم معها وتروح النسخة مع الأصل. خزنها في بلاصة عامة في التخزين المشترك كيما مجلد Download، والأحسن تنقل نسخة ثانية برا الهاتف: حاسوبك ولا قرص خارجي، خاطر نسخة وحدة في نفس الهاتف ما تحميكش إذا ضاع الهاتف ولا تخرب.</p>
+<h2 id="restore">الاسترجاع بلا ما تخسر</h2>
+<p>الاسترجاع يعوض كلش: الملفات الموجودة تتكتب فوقها. على هذي استرجع غير في تثبيت جديد ولا بيئة خربانة، ماشي فوق خدمة سليمة.</p>
+<ol>
+<li>في التثبيت الجديد أعط صلاحية التخزين:
+<pre><code>termux-setup-storage</code></pre></li>
+<li>فك الأرشيف فوق مجلد ملفات Termux مع خيارين مهمين: ‎--recursive-unlink‎ يمسح البقايا الزايدة، و‎--preserve-permissions‎ يرجع الصلاحيات كيما كانت في الأرشيف:
+<pre><code>tar -zxf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions</code></pre></li>
+<li>سد Termux من زر الخروج في الإشعار وعاود افتحو، باش يقرأ البيئة المسترجعة من الأول.</li>
+</ol>
+<p>إذا كنت نسخت بـ termux-backup وحده، الاسترجاع يكون بـ termux-restore مع اسم الملف، بصح انتبه: هو يدمر محتوى مجلد النظام الحالي كاملا ويرجعو لحالة النسخة، وإذا تقطع في الوسط البيئة تخرب. وزيد ملفات home ما ترجعش بيه أصلا.</p>
+<h2 id="check">تحقق من النسخة قبل ما تعتمد عليها</h2>
+<ul>
+<li>شوف حجم الملف: نسخة كاملة فيها الحزم تكون كبيرة عادة، ملف صغير بزاف علامة بلي الأرشيف ناقص.</li>
+<li>اعرض محتوى الأرشيف بلا ما تفكو، وتأكد بلي تشوف home وusr في القائمة:
+<pre><code>tar -tzf /sdcard/termux-backup.tar.gz | head</code></pre></li>
+<li>عاود النسخة بعد كل تغيير كبير: حزم جديدة، سكربتات مهمة، ولا قبل تحديث النظام ولا تبديل الهاتف.</li>
+</ul>
+<p>كمل من هنا: اقرأ <a href="git-github-termux-ssh.html">شرح Git وGitHub من Termux: أول مشروع ومفتاح SSH بأمان</a>، و<a href="localsend-free-file-transfer-no-internet.html">انقل ملفاتك بين الهاتف والحاسوب بلا إنترنت مع LocalSend</a> باش تنقل نسختك الاحتياطية لحاسوبك، و<a href="termux-intro.html">مدخل إلى Termux</a>.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://wiki.termux.com/wiki/Backing_up_Termux" target="_blank" rel="noopener">ويكي Termux الرسمي: النسخ الاحتياطي والاسترجاع</a></li>
+</ul>
+<div class="cta-box"><h2>خدمتك في Termux تستاهل نسخة تحميها</h2><p>تصفح كل الشروحات والمقالات والأخبار في موقعنا، طرق عملية من الهاتف بمصادر رسمية وبلا وعود وهمية.</p><p><a class="btn btn-gold" href="../articles.html">كل الشروحات والمقالات والأخبار</a> <a class="btn btn-outline" href="../index.html#services">شوف الخدمات</a></p></div>
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script></body></html>
