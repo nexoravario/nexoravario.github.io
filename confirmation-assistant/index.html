@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مساعد تأكيد طلبات الدفع عند الاستلام | NexoraVario</title>
+<meta name="description" content="نسخة تجريبية محلية لتنظيم طابور تأكيد طلبات الدفع عند الاستلام والمواعيد في الجزائر: مكالمات يدوية، نص مكالمة، تنبيه الأرقام المكررة، حفظ في المتصفح ونسخة احتياطية، بلا خادم وبلا إرسال تلقائي.">
+<link rel="canonical" href="https://nexoravario.github.io/confirmation-assistant/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:site_name" content="NexoraVario">
+<meta property="og:title" content="مساعد تأكيد طلبات الدفع عند الاستلام">
+<meta property="og:description" content="طابور تأكيد يدوي ومحلي في متصفحك: المستحق الآن، نص المكالمة، الأرقام المكررة والنسخة الاحتياطية. نسخة تجريبية بلا خادم وبلا إرسال تلقائي.">
+<meta property="og:url" content="https://nexoravario.github.io/confirmation-assistant/">
+<meta property="og:image" content="https://nexoravario.github.io/confirmation-assistant/cover.svg">
+<meta property="og:image:alt" content="مساعد التأكيد والمتابعة لطلبات الدفع عند الاستلام، نسخة تجريبية محلية">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مساعد تأكيد طلبات الدفع عند الاستلام">
+<meta name="twitter:description" content="طابور تأكيد يدوي ومحلي في متصفحك، بلا خادم وبلا إرسال تلقائي.">
+<meta name="twitter:image" content="https://nexoravario.github.io/confirmation-assistant/cover.svg">
+<meta name="theme-color" content="#0b3d2e">
+<style>
+  :root{color-scheme:light dark;--line:#8886;--accent:#0a7d4f;--warn:#b3261e;--ink:#14231c;--paper:#f6f8f6;--card:#ffffff;--soft:#e8f3ec;--deep:#0b3d2e;--gold:#f2c14e}
+  @media(prefers-color-scheme:dark){:root{--warn:#ff8a80;--ink:#eef6f1;--paper:#0c1712;--card:#14231c;--soft:#1a2f25;--line:#ffffff33}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0;line-height:1.7;background:var(--paper);color:var(--ink)}
+  main{max-width:880px;margin:auto;padding:0 14px 36px}
+  a{color:inherit}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 2px}
+  .brand{font-weight:800;text-decoration:none;font-size:1.05rem}
+  .topbar a.jump{font-weight:700;text-underline-offset:4px}
+  .hero{background:var(--deep);color:#fff;border-radius:22px;padding:26px 20px 20px;overflow:hidden}
+  .eyebrow{display:inline-block;background:var(--gold);color:#231a02;font-weight:800;border-radius:999px;padding:2px 14px;font-size:.92rem}
+  h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.35;margin:14px 0 8px}
+  h2{font-size:1.25rem;margin:26px 0 8px}
+  h3{font-size:1.05rem;margin:0 0 4px}
+  .lead{font-size:1.08rem;margin:0 0 16px;max-width:42em}
+  .hero img{display:block;width:100%;height:auto;border-radius:14px;margin-top:18px;background:#fff}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .actions .btn{flex:1 1 200px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere}
+  .feature p{margin:0}
+  .feature .mark{font-weight:800;color:var(--accent)}
+  @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .note,.warn{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+  .warn{color:var(--warn);border-color:var(--warn)}
+  .privacy{background:var(--soft)}
+  .muted{opacity:.78;margin:2px 0}
+  #tool{scroll-margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 14px;margin-top:26px}
+  #tool>h2{margin-top:0}
+  #stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;min-width:0}
+  .stat span{display:block;font-size:.85rem;opacity:.8}
+  .stat strong{font-size:1.2rem}
+  form,.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+  label{display:block;margin:8px 0;font-size:.95rem}
+  input,select{width:100%;min-height:48px;font-size:1rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+  .row{display:flex;gap:8px;margin:8px 0}
+  .row.wrap{flex-wrap:wrap}
+  .row.wrap .btn{flex:1 1 30%}
+  @media(max-width:400px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{flex-wrap:wrap}.row .btn{flex:1 1 118px}}
+  .btn{min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;text-align:center;font-weight:650}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .hero .btn{border-color:#ffffff88;color:#fff}
+  .hero .btn.primary{background:var(--gold);border-color:var(--gold);color:#231a02}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .hero a:focus-visible{outline-color:var(--gold)}
+  .sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  #importFile:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+  .card header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  details.script summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+  details.script ol{margin:4px 0 8px;padding-inline-start:24px}
+  details.script .btn{width:100%}
+  .badge{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  #msg{min-height:1.6em;font-weight:600}
+  ol.steps{padding-inline-start:24px}
+  ol.steps li{margin:8px 0}
+  .cta{background:var(--deep);color:#fff;border-radius:18px;padding:20px;margin-top:28px}
+  .cta h2{margin-top:0}
+  .cta .btn{border-color:#ffffff88;color:#fff}
+  .cta .btn.primary{background:var(--gold);border-color:var(--gold);color:#231a02}
+  footer{margin-top:24px}
+  [dir="ltr"]{unicode-bidi:isolate}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"مساعد التأكيد والمتابعة","url":"https://nexoravario.github.io/confirmation-assistant/","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","inLanguage":"ar-DZ","description":"نسخة تجريبية محلية لتنظيم طابور تأكيد طلبات الدفع عند الاستلام والمواعيد يدويا في متصفح المستعمل، بلا خادم وبلا إرسال تلقائي."}
+</script>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <a class="brand" href="https://nexoravario.github.io/">NexoraVario</a>
+    <a class="jump" href="#tool">افتح طابور التأكيد</a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">نسخة تجريبية محلية</span>
+    <h1>مساعد التأكيد والمتابعة لطلبات الدفع عند الاستلام</h1>
+    <p class="lead">طابور واحد يوريك شكون مستحق مكالمة الآن، واش تقول في المكالمة، ووين وصلت كل محاولة. الأداة تخدم يدويا في متصفحك: انت تتصل، انت تقرر، وانت تسجل النتيجة.</p>
+    <div class="actions">
+      <a class="btn primary" href="#tool">جرّب الطابور الآن</a>
+      <a class="btn" href="#limits">اقرا الحدود والخصوصية</a>
+    </div>
+    <img src="cover.svg" width="1200" height="675" alt="مساعد التأكيد والمتابعة: مستحق الآن، نص المكالمة، أرقام مكررة ونسخة احتياطية">
+  </section>
+
+  <h2>واش تدير الأداة</h2>
+  <div class="grid">
+    <article class="feature"><h3><span class="mark">01</span> المستحق الآن أولا</h3><p>طلبات الدفع عند الاستلام ومواعيد الخدمات يترتبو حسب وقت الاتصال، مع محاولات ووقت رجوع كي الزبون ما يردش.</p></article>
+    <article class="feature"><h3><span class="mark">02</span> نص مكالمة واجد</h3><p>المنتج أو الخدمة، المجموع الكامل مع التوصيل إذا دخلتو، العنوان وسؤال مكتب الاستلام، ووقت تقديري تقولو انت بلا وعد ثابت. اللي ناقص يبان كتعليمة، ما يتخترعش.</p></article>
+    <article class="feature"><h3><span class="mark">03</span> تنبيه الأرقام المكررة</h3><p>إذا نفس الرقم تعاود، الأداة تنبهك باش تتحقق قبل الشحن. النسب اللي تبان تتحسب من بياناتك اللي دخلتها انت برك.</p></article>
+    <article class="feature"><h3><span class="mark">04</span> نسخة احتياطية بيدك</h3><p>صدّر ملف النسخة الاحتياطية واحفظو في بلاصة آمنة، واستوردو كي تحتاجو. الاستيراد الغالط يترفض كامل وما يمسش بياناتك الحالية.</p></article>
+  </div>
+
+  <section id="limits">
+    <h2>قبل ما تدخل أي بيانات: الحدود والخصوصية</h2>
+    <p class="note privacy"><strong>يدوي ومحلي برك.</strong> ما كاش خادم، ما كاش حساب ولا مزامنة، والأداة ما تتصلش وحدها، ما تبعثش رسائل واتساب تلقائيا، وما تربط حتى شركة توصيل ولا واجهة توصيل. أزرار الاتصال وواتساب في كل بطاقة يدوية: تضغط انت، وتراجع الرقم والنص، وتقرر تكمل ولا لا.</p>
+    <p class="note"><strong>وين تتسجل البيانات؟</strong> في التخزين المحلي <span dir="ltr">localStorage</span> متاع هذا المتصفح على هذا الجهاز برك، وتبقى بعد تحديث الصفحة. الصفحة تبدا فارغة إذا ما عندكش حفظ محلي من قبل، وزر التجربة يزيد بيانات خيالية برك. مسح بيانات المتصفح، تبديل المتصفح أو تبديل الهاتف يقدر يمسح الحفظ.</p>
+    <p class="warn"><strong>جهاز مشترك؟ انتبه.</strong> أي واحد يقدر يفتح نفس المتصفح على نفس الجهاز يقدر يشوف الأسماء والأرقام والتفاصيل اللي سجلتها. ما تدخلش بيانات زبائن حقيقية على هاتف أو حاسوب مشترك، وصدّر نسخة احتياطية بانتظام واحفظها في بلاصة آمنة، خاطر فيها أرقام زبائنك.</p>
+    <p class="muted">كي تضغط بنفسك على زر واتساب اليدوي، يفتح رابط واتساب فيه رقم الزبون ونص الرسالة الواجدة باش تراجعها قبل الإرسال. بلا هذي الضغطة، الأداة ما تبعث حتى بيانات.</p>
+  </section>
+
+  <section id="tool" aria-label="أداة مساعد التأكيد والمتابعة">
+    <h2>طابور التأكيد</h2>
+    <p class="note"><strong>يدوي ومحلي برك:</strong> ما يتصل، ما يبعث واتساب وحدو، ما يربط شركات توصيل، وما كاش خادم. انت تتصل وتقرر.
+    <strong>الحفظ:</strong> البيانات تتسجل في هذا المتصفح برك وتبقى بعد تحديث الصفحة — بصح مسح بيانات المتصفح ولا تبديل الهاتف يمسحها، لذا صدّر نسخة احتياطية بانتظام واحفظها في بلاصة آمنة.</p>
+
+    <section id="stats" aria-label="ملخص من بياناتك انت برك"></section>
+    <div id="dups"></div>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <!-- الطابور قبل نموذج الإضافة: التاجر يفتح الصفحة باش يتصل بالمستحقين، ماشي باش يعمر نموذج -->
+    <div id="queue"></div>
+
+    <form id="addForm">
+      <h2>زيد طلب ولا موعد</h2>
+      <label>النوع
+        <select name="type"><option value="order">طلب COD</option><option value="appointment">موعد خدمة</option></select>
+      </label>
+      <label>الاسم<input name="name" required autocomplete="off"></label>
+      <label>الهاتف<input name="phone" dir="ltr" required inputmode="tel" placeholder="05xxxxxxxx" autocomplete="off"></label>
+      <label>المنتج ولا الخدمة<input name="title" required autocomplete="off"></label>
+      <label>المجموع الكامل مع التوصيل (دينار جزائري)<input name="total" type="number" min="0" step="1" value="0"></label>
+      <label>تفاصيل (العنوان، Stop desk، ملاحظة)<input name="details" autocomplete="off"></label>
+      <label>وقت الاتصال (اختياري — خليه فارغ للمستحق الآن)<input name="nextCallAt" type="datetime-local"></label>
+      <button class="btn primary" type="submit">زيد للطابور</button>
+    </form>
+
+    <div class="row">
+      <button class="btn" id="demo" type="button">بيانات خيالية للتجربة</button>
+      <button class="btn" id="clear" type="button">امسح الكل</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="export" type="button">صدّر نسخة احتياطية</button>
+      <input id="importFile" type="file" accept=".json,application/json" class="sr-only">
+      <label class="btn" for="importFile">استورد نسخة احتياطية</label>
+    </div>
+    <p class="muted">النسب تتحسب من بياناتك اللي دخلتها انت برك، ماشي أرقام سوق. رابط واتساب يفتح رسالة واجدة وانت تقرر تبعثها ولا لا.</p>
+  </section>
+
+  <h2>كيفاش تخدم بيها</h2>
+  <ol class="steps">
+    <li><strong>ابدأ بالتجربة الخيالية.</strong> اضغط «بيانات خيالية للتجربة» وشوف الطابور ونص المكالمة، ومن بعد امسحها قبل الخدمة الحقيقية.</li>
+    <li><strong>زيد الطلب أو الموعد.</strong> دخل الاسم والهاتف الجزائري والمنتج أو الخدمة، والمجموع الكامل مع التوصيل إذا كان معروف.</li>
+    <li><strong>اتصل بالمستحقين أولا.</strong> اقرا نص المكالمة، أكد العنوان وطريقة الاستلام، وما توعدش بوقت ثابت ما تقدرش عليه.</li>
+    <li><strong>سجل النتيجة في وقتها.</strong> مؤكد، ما ردش مع وقت رجوع، ملغي، مُسلّم أو راجع، مع السبب إذا كان معروف.</li>
+    <li><strong>صدّر النسخة الاحتياطية بانتظام.</strong> احفظ الملف بعيد على المتصفح وفي بلاصة آمنة، وتفكر بلي فيه أسماء وأرقام وتفاصيل زبائنك.</li>
+  </ol>
+
+  <h2>واش ما تديرش هذي النسخة</h2>
+  <p>هذي نسخة تجريبية محلية للتنظيم اليدوي، ماشي نظام حسابات ولا خدمة تأكيد بالنيابة عليك. ما فيها حتى اتصال تلقائي، حتى إرسال تلقائي، حتى تتبع شحنات، حتى ربط مع شركات التوصيل، وحتى مزامنة بين الهواتف. إذا تبدل الجهاز، النسخة الاحتياطية المصدّرة هي الطريق باش ترجع بياناتك.</p>
+
+  <section class="cta">
+    <h2>تحب صفحة طلبات ولا نظام يخدم مع خدمتك؟</h2>
+    <p>شوف خدمات NexoraVario في الموقع، ولا اهدر معانا في واتساب على <span dir="ltr">0551209693</span> وقولنا واش تبيع وكيفاش توصلك الطلبات ضرك.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://wa.me/213551209693" target="_blank" rel="noopener">واتساب <span dir="ltr">0551209693</span></a>
+      <a class="btn" href="https://nexoravario.github.io/">موقع NexoraVario</a>
+    </div>
+  </section>
+
+  <footer><p class="muted">NexoraVario — مساعد التأكيد والمتابعة، نسخة تجريبية محلية. بياناتك تبقى في متصفحك، والنسخة الاحتياطية مسؤوليتك.</p></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
