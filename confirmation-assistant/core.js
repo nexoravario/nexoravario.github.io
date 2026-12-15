@@ -35,8 +35,11 @@ export function dueQueue(items,now=new Date()){
  return items.filter(i=>["pending","unreachable"].includes(i.status)&&i.nextCallAt&&new Date(i.nextCallAt)<=now)
   .sort((a,b)=>new Date(a.nextCallAt)-new Date(b.nextCallAt)||a.createdAt.localeCompare(b.createdAt));
 }
+// تنبيه التكرار للعناصر النشطة برك (يستنى/ما ردش/مؤكد): طلب مُسلّم ولا ملغي
+// ولا راجع ما هوش خطر شحن مزدوج، وإلا زبون يعاود يطلب يبقى «مكرر» للأبد
+// والتاجر يولي يتجاهل التنبيه حتى كي يكون الخطر حقيقي.
 export function duplicatePhones(items){
- const m=new Map(); for(const i of items){if(!m.has(i.phone))m.set(i.phone,[]);m.get(i.phone).push(i.id)}
+ const m=new Map(); for(const i of items){if(!["pending","unreachable","confirmed"].includes(i.status))continue;if(!m.has(i.phone))m.set(i.phone,[]);m.get(i.phone).push(i.id)}
  return [...m].filter(([,ids])=>ids.length>1).map(([phone,ids])=>({phone,ids}));
 }
 export function metrics(items){
