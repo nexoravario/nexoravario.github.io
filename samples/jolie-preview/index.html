@@ -86,11 +86,17 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted)}
 }
 @media(max-width:380px){.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.lang-switch{display:flex;justify-content:center;align-items:center;gap:6px;padding:14px 16px 0}
+.lang-switch button{width:auto;min-height:48px;margin:0;padding:8px 22px;border-radius:999px;background:var(--white);color:var(--ink);border:1px solid var(--sand);font-weight:800}
+.lang-switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lang-switch .sep{font-weight:800;color:var(--muted)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">روحي للمحتوى</a>
 <div class="preview-bar"><span>معاينة</span> — الطلب غير مربوط وما يتبعث والو</div>
+<div class="lang-switch" role="group" aria-label="اللغة / Langue"><button type="button" id="lang-ar" aria-pressed="true">عربي</button><span class="sep" aria-hidden="true">|</span><button type="button" id="lang-fr" aria-pressed="false" lang="fr">Français</button></div>
 <main class="wrap" id="main">
 <header>
   <img class="logo" src="data:image/webp;base64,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" alt="JOLIE" width="640" height="296">
@@ -240,10 +246,19 @@ footer{text-align:center;padding:36px 0 0;color:var(--muted)}
 <footer>JOLIE — معاينة غير مربوطة</footer>
 </main>
 <script>
-const products={
- set:{title:"طقم تركي من 3 قطع",price:"9500 دينار جزائري",sizes:["M","L","XL"],delivery:"التوصيل لهذا الطقم إلى 69 ولاية، وسعر التوصيل ناقص"},
- vest:{title:"فيست بالكابيش بوجهين 2 en 1",price:"7500 دينار جزائري",sizes:["S","M","L","XL"],delivery:"معلومات توصيل الفيست وسعرو ناقصين"}
+let lang="ar";
+const PRODUCTS={
+ ar:{
+  set:{title:"طقم تركي من 3 قطع",price:"9500 دينار جزائري",sizes:["M","L","XL"],delivery:"التوصيل لهذا الطقم إلى 69 ولاية، وسعر التوصيل ناقص"},
+  vest:{title:"فيست بالكابيش بوجهين 2 en 1",price:"7500 دينار جزائري",sizes:["S","M","L","XL"],delivery:"معلومات توصيل الفيست وسعرو ناقصين"}
+ },
+ fr:{
+  set:{title:"Ensemble turc 3 pièces",price:"9 500 dinars algériens",sizes:["M","L","XL"],delivery:"Livraison de cet ensemble dans les 69 wilayas, frais de livraison pas encore confirmés"},
+  vest:{title:"Veste à capuche double face 2 en 1",price:"7 500 dinars algériens",sizes:["S","M","L","XL"],delivery:"Informations et frais de livraison de la veste pas encore confirmés"}
+ }
 };
+let products=PRODUCTS.ar;
+const COLOURS={ar:{"بيج":"بيج","مارون":"مارون"},fr:{"بيج":"beige","مارون":"marron"}};
 const sizeBox=document.getElementById("size-choices");
 const colourField=document.getElementById("colour-field");
 const status=document.getElementById("status");
@@ -262,9 +277,10 @@ function renderSizes(){
 function updateSummary(){
  const key=selectedProduct(),item=products[key];
  const size=document.querySelector('input[name="size"]:checked')?.value||"";
- const colour=key==="set" ? " — اللون "+document.querySelector('input[name="colour"]:checked').value : "";
+ const rawColour=document.querySelector('input[name="colour"]:checked').value;
+ const colour=key==="set" ? (lang==="fr" ? " — Couleur "+COLOURS.fr[rawColour] : " — اللون "+COLOURS.ar[rawColour]) : "";
  document.getElementById("summary-title").textContent=item.title+" — "+item.price;
- document.getElementById("summary-detail").textContent="المقاس "+size+colour+". "+item.delivery+".";
+ document.getElementById("summary-detail").textContent=(lang==="fr"?"Taille ":"المقاس ")+size+colour+". "+item.delivery+".";
  status.textContent="";
 }
 document.querySelectorAll('input[name="product"]').forEach(input=>input.addEventListener("change",renderSizes));
@@ -291,10 +307,104 @@ document.getElementById("check-preview").addEventListener("click",()=>{
   [commune,setError(commune,"commune-error",commune.value.trim().length>=2)]
  ];
  const first=checks.find(([,valid])=>!valid);
- if(first){status.textContent="كاين معلومة ناقصة ولا غالطة. صححي البلاصة المعلمة.";first[0].focus();return}
- status.textContent="المعاينة كاملة في هذا الجهاز برك. ما تبعث حتى طلب وما تسجل حتى معلومة.";
+ if(first){status.textContent=lang==="fr"?"Une information manque ou est incorrecte. Corrigez le champ indiqué.":"كاين معلومة ناقصة ولا غالطة. صححي البلاصة المعلمة.";first[0].focus();return}
+ status.textContent=lang==="fr"?"Aperçu complet sur cet appareil seulement. Aucune commande n'a été envoyée et aucune information n'a été enregistrée.":"المعاينة كاملة في هذا الجهاز برك. ما تبعث حتى طلب وما تسجل حتى معلومة.";
 });
 renderSizes();
+
+const FR=[
+[".skip","Aller au contenu"],
+[".preview-bar","<span>Aperçu</span> — la commande n'est pas connectée et rien n'est envoyé"],
+["nav a:nth-child(1)","L'ensemble"],
+["nav a:nth-child(2)","La veste"],
+["nav a:nth-child(3)","Aperçu de la commande"],
+[".hero .eyebrow","Le produit, le prix et la taille sont visibles dès le départ"],
+["#page-title","Regardez la pièce et choisissez avec des informations claires"],
+[".hero .lead","Ceci est un aperçu avec seulement deux produits et les informations confirmées à leur sujet. Les frais de livraison et la destination des commandes manquent encore, donc il n'y a ni total final ni envoi."],
+[".hero-grid figure:nth-child(1) figcaption","Ensemble 3 pièces — 9 500 dinars algériens"],
+[".hero-grid figure:nth-child(2) figcaption","Veste 2 en 1 — 7 500 dinars algériens"],
+["#set .eyebrow","Premier produit"],
+["#set-title","Ensemble turc 3 pièces"],
+["#set .price","9 500 dinars algériens"],
+["#set .facts li:nth-child(1)","Les couleurs : beige et marron"],
+["#set .facts li:nth-child(2)","Les tailles : M à XL"],
+["#set .facts li:nth-child(3)","Tailles réelles et confortables"],
+["#set .facts li:nth-child(4)","La livraison de cet ensemble dans les 69 wilayas"],
+["#set .missing","Les frais de livraison ne sont pas encore confirmés, donc aucun total final n'est affiché dans cet aperçu."],
+["#set .cta","Choisir l'ensemble dans l'aperçu"],
+["#set h3","Photos de l'ensemble"],
+["#vest .eyebrow","Deuxième produit"],
+["#vest-title","Veste à capuche double face 2 en 1"],
+["#vest .price","7 500 dinars algériens"],
+["#vest .facts li:nth-child(1)","Deux faces en une seule pièce"],
+["#vest .facts li:nth-child(2)","Avec capuche"],
+["#vest .facts li:nth-child(3)","Les tailles : S / M / L / XL"],
+["#vest .missing","Les informations de livraison de la veste et ses frais ne sont pas encore confirmés dans cet aperçu."],
+["#vest .cta","Choisir la veste dans l'aperçu"],
+["#vest h3","Photos des deux faces et de la capuche"],
+["#sizes-title","Les tailles, sans deviner"],
+["section[aria-labelledby='sizes-title'] p","L'ensemble est proposé en tailles M à XL, réelles et confortables, et la veste en tailles S, M, L et XL. Les mesures en centimètres manquent encore, donc aucun tableau de mesures inventé n'est affiché ici."],
+["#trust-title","Ce qui est confirmé et ce qui manque encore"],
+["section[aria-labelledby='trust-title'] .facts li:nth-child(1)","Les prix et les tailles sont visibles avant l'aperçu de la commande : l'ensemble 9 500 dinars algériens et la veste 7 500 dinars algériens"],
+["section[aria-labelledby='trust-title'] .facts li:nth-child(2)","La livraison dans les 69 wilayas est confirmée pour l'ensemble seulement dans cette version"],
+["section[aria-labelledby='trust-title'] .facts li:nth-child(3)","Aucune réduction, aucun stock et aucun total final ne sont affichés sans confirmation"],
+["section[aria-labelledby='trust-title'] .missing","Points à confirmer avant toute version active : l'accord sur le paiement à la livraison pour notre service, les frais de livraison, la destination des commandes et la politique d'échange avec ses conditions. Aucun de ces points n'est présenté ici comme un fait."],
+["section[aria-labelledby='cod-title'] .eyebrow","Parcours proposé pour l'aperçu seulement"],
+["#cod-title","Comment le parcours COD fonctionnera après confirmation"],
+["section[aria-labelledby='cod-title'] > p:not(.eyebrow)","Ceci est une présentation du parcours, pas un service actif pour le moment. Le paiement à la livraison ne sera ajouté à la page qu'après confirmation par Redouane pour notre service."],
+[".steps li:nth-child(1) span","<strong>Le choix :</strong> le produit, la couleur quand les couleurs sont confirmées, et la taille."],
+[".steps li:nth-child(2) span","<strong>Les informations :</strong> le nom, le téléphone, la wilaya et la commune, sans compte et sans paiement sur la page."],
+[".steps li:nth-child(3) span","<strong>Le résumé :</strong> le prix du produit est visible ; les frais de livraison et le total seront ajoutés seulement après confirmation des frais."],
+[".steps li:nth-child(4) span","<strong>L'envoi et la confirmation :</strong> ils seront reliés à la destination et à la méthode de confirmation choisies par Redouane ; dans cet aperçu, aucune commande n'est envoyée."],
+["#order .eyebrow","Essai local seulement"],
+["#order-title","Aperçu du parcours de commande non connecté"],
+["#order > p:nth-of-type(2)","Choisissez les options pour voir le résumé. Le bouton ci-dessous vérifie les champs sur cet appareil seulement ; il n'envoie aucune information et n'enregistre aucune commande."],
+["#order fieldset:nth-of-type(1) legend","Le produit"],
+["input[name='product'][value='set'] + span","Ensemble turc 3 pièces — 9 500 dinars algériens"],
+["input[name='product'][value='vest'] + span","Veste double face — 7 500 dinars algériens"],
+["#colour-field legend","Couleur de l'ensemble"],
+["input[name='colour'][value='بيج'] + span","<i class=\"swatch beige\" aria-hidden=\"true\"></i>Beige"],
+["input[name='colour'][value='مارون'] + span","<i class=\"swatch maroon\" aria-hidden=\"true\"></i>Marron"],
+["#order fieldset:nth-of-type(3) legend","La taille"],
+["label[for='customer-name']","Nom complet"],
+["#name-error","Écrivez le nom complet."],
+["label[for='customer-phone']","Numéro de téléphone"],
+["#phone-error","Écrivez un numéro de téléphone algérien correct commençant par 05, 06 ou 07."],
+["label[for='customer-wilaya']","Wilaya"],
+["#wilaya-error","Écrivez la wilaya."],
+["label[for='customer-commune']","Commune"],
+["#commune-error","Écrivez la commune."],
+[".summary > span:first-child","Résumé de l'aperçu"],
+[".summary .missing","Les frais de livraison et le total final ne sont pas affichés avant confirmation des frais de livraison."],
+["#check-preview","Vérifier l'aperçu sans envoyer"],
+["footer","JOLIE — aperçu non connecté"]
+];
+const AR_HTML=FR.map(([sel])=>{const el=document.querySelector(sel);return el?el.innerHTML:null});
+const FR_ALTS=["JOLIE","Ensemble turc trois pièces beige","Veste à capuche double face","L'ensemble beige","L'ensemble marron","Autre vue de l'ensemble","L'ensemble sous un autre angle","Vue rapprochée de l'ensemble","Une face de la veste","Capuche de la veste","Vue rapprochée de la veste","La veste de dos","Autre vue de la veste"];
+const AR_ALTS=[...document.images].map(i=>i.alt);
+const AR_TITLE=document.title;
+const metaDesc=document.querySelector("meta[name='description']");
+const AR_DESC=metaDesc.content;
+function setLang(next){
+ lang=(next==="fr")?"fr":"ar";
+ products=PRODUCTS[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="fr"?"ltr":"rtl";
+ document.getElementById("lang-ar").setAttribute("aria-pressed",String(lang==="ar"));
+ document.getElementById("lang-fr").setAttribute("aria-pressed",String(lang==="fr"));
+ FR.forEach(([sel,fr],i)=>{const el=document.querySelector(sel);if(el)el.innerHTML=lang==="fr"?fr:AR_HTML[i]});
+ [...document.images].forEach((img,i)=>{img.alt=lang==="fr"?(FR_ALTS[i]||img.alt):AR_ALTS[i]});
+ document.querySelector("nav").setAttribute("aria-label",lang==="fr"?"Sections de la page":"أقسام الصفحة");
+ document.title=lang==="fr"?"JOLIE | Ensemble turc 3 pièces et veste double face — aperçu":AR_TITLE;
+ metaDesc.content=lang==="fr"?"Aperçu non connecté de JOLIE : ensemble turc 3 pièces beige et marron, tailles M à XL, 9 500 dinars algériens, et veste à capuche double face, tailles S à XL, 7 500 dinars algériens":AR_DESC;
+ try{localStorage.setItem("jolie-preview-lang",lang)}catch(e){}
+ updateSummary();
+}
+document.getElementById("lang-ar").addEventListener("click",()=>setLang("ar"));
+document.getElementById("lang-fr").addEventListener("click",()=>setLang("fr"));
+const requested=new URLSearchParams(location.search).get("lang");
+let saved=null;try{saved=localStorage.getItem("jolie-preview-lang")}catch(e){}
+setLang(requested==="fr"||requested==="ar"?requested:(saved==="fr"?"fr":"ar"));
 </script>
 </body>
 </html>
