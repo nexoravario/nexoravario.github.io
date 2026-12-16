@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صانع فيديو المنتج المجاني — NexoraVario</title>
+<meta name="description" content="اصنع فيديو عمودي متحرك لمنتجك من صورك في هاتفك مجانا، بعلامة NexoraVario ظاهرة. الصور تبقى في جهازك ولا ترفع لأي خادم. الفيديو الاحترافي النظيف بالصوت خدمة مدفوعة.">
+<meta property="og:title" content="صانع فيديو المنتج المجاني — NexoraVario">
+<meta property="og:description" content="صور منتجك زائد السعر والنص يوليو فيديو عمودي متحرك جاهز للتنزيل من هاتفك، بعلامة NexoraVario.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexoravario.github.io/video-maker/">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="canonical" href="https://nexoravario.github.io/video-maker/">
+<style>
+:root{--navy:#060d1f;--card:#0e1e40;--border:#22386b;--gold:#d4af37;--gold2:#e8c96a;--text:#eef1f8;--muted:#aab6d3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--navy);color:var(--text);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+header img{width:40px;height:40px}
+header a{color:var(--gold2);text-decoration:none;font-weight:800}
+h1{font-size:1.7rem;line-height:1.5;margin:14px 0 6px}
+h2{font-size:1.25rem;margin:0 0 8px;color:var(--gold2)}
+p{color:var(--muted);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:14px 0;min-width:0}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea,select{width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--border);background:#08142e;color:var(--text);font:inherit;font-size:1rem}
+textarea{min-height:92px;resize:vertical}
+.hint{font-size:.9rem;color:var(--muted)}
+button,.btn{display:inline-block;width:100%;text-align:center;padding:14px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;text-decoration:none;margin-top:12px}
+.gold{background:var(--gold);color:#141000}
+.outline{background:transparent;color:var(--gold2);border:2px solid var(--gold)}
+button:disabled{opacity:.45;cursor:not-allowed}
+canvas{display:block;width:min(100%,420px);height:auto;margin:10px auto;border-radius:14px;border:1px solid var(--border);background:#000}
+#status{min-height:1.8em;font-weight:700;color:var(--gold2)}
+.price-line{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-top:1px solid var(--border);padding:10px 0}
+.price-line strong{color:var(--gold2);white-space:normal}
+footer{padding:20px 16px;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+footer a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<header><img src="../assets/logo.svg" alt="NexoraVario"><a href="../">NexoraVario</a></header>
+<main class="wrap">
+<h1>صانع فيديو المنتج المجاني</h1>
+<p>ارفع صور منتجك، اكتب الاسم والسعر وجمل قصيرة، ويخرج لك فيديو عمودي متحرك جاهز للتنزيل. الاستعمال المجاني فيه علامة NexoraVario ظاهرة في الفيديو.</p>
+<p class="hint">صورك تبقى في هاتفك: كل شيء يخدم داخل متصفحك، ولا صورة تترفع لأي خادم، وبلا حساب وبلا تتبع.</p>
+
+<section class="card" aria-label="بيانات الفيديو">
+<label for="photos">صور المنتج (من صورة حتى 6 صور)</label>
+<input id="photos" type="file" accept="image/*" multiple>
+<p class="hint" id="photoCount">ما اخترت حتى صورة بعد.</p>
+
+<label for="sector">القطاع</label>
+<select id="sector">
+<option value="shop">منتج تجارة إلكترونية</option>
+<option value="clothes">ملابس</option>
+<option value="store">محل</option>
+<option value="food">مطعم ولا أكل</option>
+<option value="app">تطبيق ولا خدمة</option>
+</select>
+<button id="suggest" class="outline" type="button">عمرلي جمل مقترحة للقطاع</button>
+<p class="hint">اقتراحات جاهزة تقدر تبدلها، ماشي توليد ذكاء اصطناعي حي.</p>
+
+<label for="name">اسم المنتج</label>
+<input id="name" type="text" maxlength="60" placeholder="مثال: حذاء رياضي مريح">
+
+<label for="price">السعر (رقم برك)</label>
+<input id="price" type="text" inputmode="numeric" maxlength="12" placeholder="مثال: 3500">
+<p class="hint">يبان في الفيديو مع «دينار جزائري».</p>
+
+<label for="lines">جمل البيع (جملة في كل سطر)</label>
+<textarea id="lines" maxlength="300" placeholder="جودة مليحة&#10;التوصيل حتى لباب الدار&#10;الدفع عند الاستلام"></textarea>
+
+<label for="badge">المقاسات ولا الألوان (اختياري)</label>
+<input id="badge" type="text" maxlength="50" placeholder="مثال: M حتى XL">
+
+<label for="cta">جملة الختام</label>
+<input id="cta" type="text" maxlength="60" value="اطلب الآن والدفع عند الاستلام">
+
+<label for="style">اللون</label>
+<select id="style">
+<option value="gold">كحلي وذهبي</option>
+<option value="green">أخضر غامق</option>
+<option value="red">أحمر غامق</option>
+<option value="black">أسود وأبيض</option>
+</select>
+
+<label for="size">مقاس الفيديو</label>
+<select id="size">
+<option value="720x1280">عمودي 9:16 للريلز</option>
+<option value="800x800">مربع 1:1</option>
+<option value="1280x720">عريض 16:9</option>
+</select>
+<p class="hint">الصورة الضعيفة ولا الصغيرة تبان أقل وضوح كي تكبر.</p>
+</section>
+
+<section class="card" aria-label="المعاينة والتصدير">
+<h2>المعاينة والتنزيل</h2>
+<canvas id="cv" width="720" height="1280"></canvas>
+<button id="play" class="outline" type="button">شوف المعاينة</button>
+<button id="export" class="gold" type="button">اصنع الفيديو ونزلو</button>
+<p id="status" role="status"></p>
+<p class="hint">الصيغة حسب متصفحك: بعض الهواتف تخرج MP4 وأخرى WebM. التصدير يخدم في الوقت الحقيقي، خلي الصفحة مفتوحة حتى يكمل. الفيديو المجاني بلا صوت وفيه علامة NexoraVario ظاهرة.</p>
+<a id="download" class="btn gold" hidden>نزل الفيديو</a>
+</section>
+
+<section class="card" aria-label="المسارات والأسعار">
+<h2>اختار المسار اللي يناسبك</h2>
+<p>المجاني للتجربة السريعة بعلامتنا وبلا صوت. المدفوع نخدموه لك حنا نظيف بلا علامة، بصوت واضح ولقطات مرتبة ونص يبيع.</p>
+<div class="price-line"><span>الصانع المجاني بعلامة NexoraVario</span><strong>مجاني</strong></div>
+<div class="price-line"><span>فيديو إعلاني احترافي بالصوت</span><strong>2500 دينار جزائري</strong></div>
+<a class="btn outline wa" data-msg="سلام حاب فيديو إعلاني احترافي بالصوت بـ2500 دينار جزائري" target="_blank" rel="noopener">اطلب الفيديو في واتساب</a>
+<div class="price-line"><span>صفحة هبوط مع فيديو</span><strong>3000 دينار جزائري</strong></div>
+<a class="btn outline wa" data-msg="سلام حاب صفحة هبوط مع فيديو بـ3000 دينار جزائري" target="_blank" rel="noopener">اطلب الصفحة والفيديو</a>
+<div class="price-line"><span>الباقة المطورة: صفحة مطورة وزوج فيديوهات وتنظيم التأكيد</span><strong>6000 دينار جزائري</strong></div>
+<a class="btn gold wa" data-msg="سلام حاب الباقة المطورة بـ6000 دينار جزائري" target="_blank" rel="noopener">اطلب الباقة المطورة</a>
+</section>
+
+<section class="card" aria-label="مساعد تأكيد الطلبات">
+<h2>كي يبداو الطلبات، نظم التأكيد</h2>
+<p>مساعد تأكيد طلبات الدفع عند الاستلام يخدم محليا في جهازك: بياناتك تبقى عندك، ما كاش خادم، لا اتصال أوتوماتيكي، لا واتساب أوتوماتيكي ولا ربط بشركة توصيل.</p>
+<a class="btn outline" href="../confirmation-assistant/">جرب مساعد التأكيد</a>
+</section>
+</main>
+<footer><a href="../">الموقع</a> · <a href="../#services">الخدمات</a> · <a href="../confirmation-assistant/">مساعد التأكيد</a><br>© 2026 NexoraVario</footer>
+
+<script>
+"use strict";
+let W=720,H=1280;const SCENE=2.4,FADE=.45,END=2;
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const $=id=>document.getElementById(id);
+let images=[],playing=false;
+const STYLES={gold:{bg:"#0a1730",accent:"#d4af37",soft:"#e8c96a"},green:{bg:"#06231a",accent:"#2fbf8f",soft:"#8fe6c8"},red:{bg:"#2a0810",accent:"#e5484d",soft:"#ffb3b8"},black:{bg:"#0b0b0d",accent:"#ffffff",soft:"#d8d8d8"}};
+function data(){return{name:$("name").value.trim()||"منتجك هنا",price:$("price").value.replace(/[^\d]/g,""),
+ lines:$("lines").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,6),
+ cta:$("cta").value.trim()||"اطلب الآن",badge:$("badge").value.trim(),st:STYLES[$("style").value]||STYLES.gold}}
+function duration(){return Math.max(1,images.length)*SCENE+END}
+function wrap(text,maxW){const words=text.split(/\s+/),out=[];let cur="";
+ for(const w of words){const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}
+ if(cur)out.push(cur);return out.slice(0,3)}
+function text(str,x,y,size,color,weight,maxW,lh){ctx.direction="rtl";ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.font=(weight||800)+" "+size+"px 'Segoe UI',Tahoma,Arial,sans-serif";ctx.fillStyle=color;
+ ctx.shadowColor="rgba(0,0,0,.75)";ctx.shadowBlur=14;const ls=wrap(str,maxW||640);
+ ls.forEach((l,i)=>ctx.fillText(l,x,y+(i-(ls.length-1)/2)*(lh||size*1.35)));ctx.shadowBlur=0;return ls.length}
+function cover(img,zoom,pan,alpha){if(!img)return;ctx.save();ctx.globalAlpha=alpha;
+ const s=Math.max(W/img.width,H/img.height)*zoom,w=img.width*s,h=img.height*s;
+ ctx.drawImage(img,(W-w)/2+pan*(w-W)*.18,(H-h)/2,w,h);ctx.restore()}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function ease(t){return t<0?0:t>1?1:t*t*(3-2*t)}
+function draw(t){const d=data(),n=Math.max(1,images.length),main=n*SCENE;
+ ctx.globalAlpha=1;ctx.fillStyle=d.st.bg;ctx.fillRect(0,0,W,H);
+ if(images.length){const tt=Math.min(t,main-.001),i=Math.floor(tt/SCENE),local=(tt-i*SCENE)/SCENE;
+  const zoom=1.04+.10*ease(local),pan=(i%2?1:-1)*(local-.5);
+  cover(images[i],zoom,pan,1);
+  const ft=tt-(i+1)*SCENE+FADE;
+  if(i+1<n&&ft>0)cover(images[i+1],1.04,0,ease(ft/FADE));
+  if(t>=main)cover(images[n-1],1.12,0,1);
+ }else{text("اختر صور منتجك",W/2,H/2-60,54,d.st.soft,800,620);text("الفيديو يبان هنا",W/2,H/2+30,36,"#ffffff",700,620)}
+ const g=ctx.createLinearGradient(0,H*.42,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.88)");
+ ctx.fillStyle=g;ctx.fillRect(0,H*.42,W,H*.58);
+ const gt=ctx.createLinearGradient(0,0,0,H*.19);gt.addColorStop(0,"rgba(0,0,0,.72)");gt.addColorStop(1,"rgba(0,0,0,0)");
+ ctx.fillStyle=gt;ctx.fillRect(0,0,W,H*.19);
+ const inT=ease(Math.min(1,t/.5));
+ ctx.save();ctx.globalAlpha=inT;ctx.translate(0,(1-inT)*-30);
+ text(d.name,W/2,H*.082,58,"#ffffff",800,W-60,76);ctx.restore();
+ if(d.badge){ctx.font="800 34px 'Segoe UI',Tahoma,Arial,sans-serif";const bw=Math.min(W-60,ctx.measureText(d.badge).width+52);
+  ctx.save();ctx.fillStyle="rgba(0,0,0,.72)";roundRect(W/2-bw/2,H*.082+52,bw,62,31);ctx.fill();
+  ctx.strokeStyle=d.st.accent;ctx.lineWidth=3;ctx.stroke();text(d.badge,W/2,H*.082+84,34,d.st.soft,800,W-90);ctx.restore()}
+ if(d.price){const label=d.price+" دينار جزائري";ctx.font="800 44px 'Segoe UI',Tahoma,Arial,sans-serif";
+  const w=Math.min(640,ctx.measureText(label).width+64),pop=1+.05*Math.sin(Math.min(1,Math.max(0,(t-.3)/.5))*Math.PI);
+  ctx.save();ctx.translate(W/2,H*.795);ctx.scale(pop,pop);ctx.fillStyle=d.st.accent;roundRect(-w/2,-44,w,88,44);ctx.fill();
+  text(label,0,2,44,d.st.bg==="#0b0b0d"?"#0b0b0d":"#141000",800,620);ctx.restore()}
+ if(t<main&&d.lines.length){const i=Math.min(d.lines.length-1,Math.floor(t/SCENE));
+  const local=(t-Math.floor(t/SCENE)*SCENE),a=ease(Math.min(1,local/.35));
+  ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-a)*36);text(d.lines[i],W/2,H*.685,50,"#ffffff",800,W-70,68);ctx.restore()}
+ if(t>=main){const a=ease((t-main)/.4);ctx.save();ctx.globalAlpha=a;
+  ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,H*.54,W,H*.20);
+  text(d.cta,W/2,H*.64,56,d.st.soft,800,W-60,74);ctx.restore()}
+ // Visible watermark on every free export frame
+ ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-.32);ctx.globalAlpha=.30;
+ ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.font="800 72px Arial,sans-serif";ctx.fillStyle="#ffffff";ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=10;
+ ctx.fillText("NexoraVario",0,0);ctx.restore();
+ ctx.save();ctx.globalAlpha=.92;ctx.fillStyle="rgba(0,0,0,.72)";roundRect(W/2-164,H-112,328,64,32);ctx.fill();
+ ctx.direction="ltr";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="800 34px Arial,sans-serif";
+ ctx.fillStyle=d.st.soft;ctx.fillText("NexoraVario",W/2,H-79);ctx.restore();
+}
+async function loadFiles(files){images=[];for(const f of[...files].slice(0,6)){
+  try{images.push(await createImageBitmap(f))}catch(e){const u=URL.createObjectURL(f);
+   images.push(await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}))}}
+ $("photoCount").textContent=images.length?("اخترت "+images.length+" صورة. تبقى في هاتفك برك."):"ما اخترت حتى صورة بعد.";draw(0)}
+$("photos").addEventListener("change",e=>loadFiles(e.target.files));
+["name","price","lines","cta","style","badge"].forEach(id=>$(id).addEventListener("input",()=>{if(!playing)draw(0)}));
+function animate(onDone){playing=true;const total=duration(),start=performance.now();
+ return new Promise(res=>{const iv=setInterval(()=>{const t=(performance.now()-start)/1000;
+   if(t>=total){clearInterval(iv);draw(total-.01);playing=false;if(onDone)onDone();res();return}
+   draw(t)},33)})}
+$("play").addEventListener("click",async()=>{if(playing)return;$("status").textContent="المعاينة تخدم…";
+ await animate();$("status").textContent="كملت المعاينة."});
+function pickMime(){const list=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+ return list.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||""}
+async function exportVideo(){if(!images.length){$("status").textContent="اختر صورة وحدة على الأقل قبل.";return null}
+ if(!cv.captureStream||!window.MediaRecorder){$("status").textContent="متصفحك ما يدعمش تصدير الفيديو. جرب متصفح محدث.";return null}
+ $("export").disabled=true;$("play").disabled=true;$("download").hidden=true;
+ const mime=pickMime(),stream=cv.captureStream(30),chunks=[];
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:{videoBitsPerSecond:6000000});
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ const stopped=new Promise(r=>rec.onstop=r);
+ $("status").textContent="الفيديو يتصنع دروك، خلي الصفحة مفتوحة…";
+ draw(0);rec.start(250);await animate();await new Promise(r=>setTimeout(r,250));rec.stop();await stopped;
+ const type=rec.mimeType||mime||"video/webm",ext=type.includes("mp4")?"mp4":"webm";
+ const blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),a=$("download");
+ a.href=url;a.download="nexoravario-product-video."+ext;a.hidden=false;
+ a.textContent="نزل الفيديو ("+ext.toUpperCase()+"، "+(blob.size/1048576).toFixed(1)+" MB)";
+ $("status").textContent="وجد الفيديو المجاني بعلامة NexoraVario.";
+ $("export").disabled=false;$("play").disabled=false;
+ return{size:blob.size,type,ext,seconds:duration()}}
+$("export").addEventListener("click",exportVideo);
+const SECTORS={shop:["شوف المنتج عن قرب","الجودة تبان في التفاصيل","التوصيل حتى لباب الدار"],clothes:["القماش والخياطة عن قرب","المقاسات الحقيقية باينة","الدفع عند الاستلام"],store:["مرحبا بيك في محلنا","منتجات مختارة بعناية","زورنا ولا اطلب من دارك"],food:["الطعم يبدا من اللقطة اللولة","يتحضر طازج كل يوم","اطلب وخلي الباقي علينا"],app:["خدمة ساهلة من هاتفك","بلا تعقيد وبلا تضييع وقت","ابدأ اليوم"]};
+$("suggest").addEventListener("click",()=>{$("lines").value=(SECTORS[$("sector").value]||SECTORS.shop).join("\n");draw(0)});
+$("size").addEventListener("change",()=>{const[a,b]=$("size").value.split("x").map(Number);W=a;H=b;cv.width=W;cv.height=H;draw(0)});
+document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/213551209693?text="+encodeURIComponent(a.dataset.msg)});
+window.NexoraVideoMaker={draw,duration,exportVideo,setImages:imgs=>{images=imgs;draw(0)},count:()=>images.length};
+draw(0);
+</script>
+</body>
+</html>
