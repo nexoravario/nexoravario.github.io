@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدمات المتاجر والفيديو وصفحة الطلب | NexoraVario</title>
+<meta name="description" content="فيديو إعلاني وصفحة دفع عند الاستلام وإدارة متاجر في الجزائر، بأسعار واضحة ومعاينة قبل التسليم وبلا كلمات سر.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="canonical" href="https://nexoravario.github.io/services.html">
+<meta property="og:title" content="خدمات NexoraVario للمتاجر الجزائرية">
+<meta property="og:description" content="الزبون يشوف المنتج، يفهم العرض، ويطلب من نفس الطريق.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexoravario.github.io/services.html">
+<meta name="theme-color" content="#0a1730">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1730;--navy2:#10234a;--ink:#14213d;--ivory:#f7f3ea;--paper:#fffdf7;--gold:#d4af37;--gold2:#a8842a;--green:#0e5a4a;--muted:#5c687f;--line:#ded5c2;--soft:#ece5d5;--r:24px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.75;overflow-x:hidden}
+h1,h2,h3,.price,.brand{font-family:Cairo,Tajawal,sans-serif}a{color:inherit}img{max-width:100%}.wrap{width:min(1160px,100%);margin:auto;padding-inline:18px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}.skip{position:absolute;inset-inline-start:16px;top:-60px;background:#fff;padding:8px 14px;z-index:99;border-radius:10px}.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:40;background:rgba(247,243,234,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;color:var(--navy)}.brand img{width:42px;height:42px;border-radius:12px}.brand small{display:block;font-family:Tajawal;font-weight:700;color:var(--muted);line-height:1.2}.brand b{color:var(--gold2)}
+.nav nav{display:flex;gap:18px;font-weight:700}.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--navy);font-weight:800;text-decoration:none;transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn-main{background:var(--green);border-color:var(--green);color:#fff}.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn-ghost{background:transparent;color:var(--navy)}.btn-small{min-height:44px;padding:7px 17px}
+.hero{position:relative;background:radial-gradient(560px 380px at 8% 12%,rgba(212,175,55,.28),transparent 65%),linear-gradient(145deg,#0a1730 0%,#10234a 62%,#0e3d3a 130%);color:#fff;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -10% -150px -10%;height:220px;background:var(--ivory);border-radius:50% 50% 0 0;transform:rotate(-1.5deg)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:38px;padding-block:58px 132px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#f0d47c;font-weight:800}.eyebrow:before{content:"";width:34px;height:2px;background:var(--gold)}
+h1{font-size:clamp(2.25rem,8vw,4.5rem);line-height:1.22;font-weight:900;margin:14px 0 18px}h1 .route-word{color:#f0d47c;box-shadow:inset 0 -.16em 0 rgba(212,175,55,.25)}
+.lead{font-size:1.16rem;color:#d9e1f2;max-width:620px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.proof{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}.proof span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 13px;color:#e8edf8;font-weight:700;font-size:.94rem}
+.phone-stage{display:flex;justify-content:center;perspective:1000px}.phone{width:min(310px,88vw);background:#07101f;border:1px solid rgba(255,255,255,.28);border-radius:42px;padding:12px;box-shadow:0 34px 80px rgba(0,0,0,.42);transform:rotate(-2deg)}
+.screen{background:var(--paper);color:var(--ink);border-radius:32px;overflow:hidden}.notch{width:92px;height:22px;background:#07101f;border-radius:0 0 14px 14px;margin:auto}
+.video{margin:14px;border-radius:22px;min-height:218px;background:linear-gradient(155deg,#17376e,#0e5a4a);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.video:before,.video:after{content:"";position:absolute;border:1.5px solid rgba(240,212,124,.55);border-radius:50%}.video:before{width:180px;height:180px;left:-70px;top:-55px}.video:after{width:120px;height:120px;right:-45px;bottom:-35px}
+.play{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px;position:relative;z-index:1}.video strong{font-family:Cairo;font-size:1.35rem;line-height:1.4;position:relative;z-index:1}.video small{color:#dbe7e2;position:relative;z-index:1}
+.order{padding:2px 18px 20px}.order h2{font-size:1.08rem}.field{height:42px;border:1px solid var(--line);border-radius:12px;margin-top:9px;padding:7px 12px;color:var(--muted);background:#fff}.order-btn{margin-top:12px;background:var(--green);color:#fff;text-align:center;border-radius:12px;padding:9px;font-weight:800}
+section{padding:64px 0}.section-head{max-width:760px;margin-bottom:30px}.section-head h2{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.3;color:var(--navy)}.section-head p{color:var(--muted);font-size:1.08rem;margin-top:8px}.tag{color:var(--green);font-weight:800}
+.path{display:grid;gap:0;border-block:1px solid var(--line)}.path div{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:20px 4px;border-bottom:1px solid var(--line)}.path div:last-child{border:0}.num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#f0d47c;font-family:Cairo;font-weight:900}.path h3{color:var(--navy)}.path p{color:var(--muted)}
+.offers{background:#fff;border-block:1px solid var(--line)}.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;min-width:0}
+.card.featured{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 24px 55px rgba(10,23,48,.2)}.badge{position:absolute;top:-14px;inset-inline-start:22px;background:var(--gold);color:var(--navy);font-weight:900;border-radius:999px;padding:3px 14px}
+.card h3{font-size:1.35rem;line-height:1.4}.for{color:var(--muted);margin:6px 0 16px}.featured .for{color:#c7d2e8}.price{font-size:2rem;font-weight:900;color:var(--navy);line-height:1.3}.featured .price{color:#f0d47c}.price small{font-family:Tajawal;font-size:.95rem;font-weight:700}
+.card ul{list-style:none;margin:18px 0 24px;display:grid;gap:9px}.card li{padding-inline-start:28px;position:relative}.card li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--green);font-weight:900}.featured li:before{color:#f0d47c}.card .btn{margin-top:auto;width:100%}
+.note{margin-top:20px;background:var(--soft);border-radius:16px;padding:16px 20px;color:#46536b}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:start}.deliver{display:grid;gap:14px}.deliver article{display:grid;grid-template-columns:48px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.icon{width:46px;height:46px;border-radius:14px;background:#e5eee9;color:var(--green);display:grid;place-items:center;font-family:Cairo;font-weight:900}.deliver p{color:var(--muted)}
+.panel{background:var(--navy);color:#fff;border-radius:30px;padding:30px;position:relative;overflow:hidden}.panel:after{content:"N";position:absolute;left:-8px;bottom:-72px;font-family:Georgia,serif;font-size:220px;color:rgba(212,175,55,.1);line-height:1}.panel h2{font-size:2rem;line-height:1.35}.panel p{color:#cbd6ec;margin:12px 0 20px;position:relative;z-index:1}.panel .btn{position:relative;z-index:1}
+.manage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.manage article{border-top:3px solid var(--gold);background:#fff;padding:24px;border-radius:0 0 20px 20px}.manage p{color:var(--muted)}.manage .price{font-size:1.55rem;margin:12px 0}
+.tools{background:linear-gradient(135deg,#0e5a4a,#0a3f35);color:#fff}.tools .section-head h2{color:#fff}.tools .section-head p{color:#cfe2da}.tool-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.tool{border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:24px;background:rgba(255,255,255,.06)}.tool p{color:#d5e5de;margin:8px 0 18px}.tool a{color:#f0d47c;font-weight:800}
+.trust{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.trust article{padding:20px 0;border-bottom:1px solid var(--line)}.trust h3{color:var(--navy)}.trust p{color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:12px}summary{cursor:pointer;font-weight:800;color:var(--navy)}details p{color:var(--muted);margin-top:8px}
+.final{padding-bottom:86px}.final-box{text-align:center;background:var(--gold);border-radius:34px;padding:46px 22px;color:var(--navy)}.final-box h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.3}.final-box p{max-width:620px;margin:12px auto 24px}
+footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}footer a{color:#f0d47c}
+.sticky-cta{position:fixed;z-index:50;inset-inline:14px;bottom:12px;display:flex;gap:10px;padding:9px;background:rgba(10,23,48,.94);border:1px solid rgba(255,255,255,.2);border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.25)}.sticky-cta a{flex:1}.sticky-cta .btn{min-height:48px;padding-inline:12px}.sticky-cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+@media(min-width:760px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;padding-top:82px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.split{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)}.manage,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust{grid-template-columns:repeat(3,minmax(0,1fr))}.path{grid-template-columns:repeat(3,minmax(0,1fr))}.path div{border-bottom:0;border-inline-end:1px solid var(--line);padding:24px}.path div:last-child{border:0}.sticky-cta{display:none}footer{padding-bottom:34px}}
+@media(max-width:759px){.nav nav{display:none}.brand small{display:none}section{padding:52px 0}.hero-grid{padding-top:44px}.card.featured{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hero-grid>*,.split>*,.cards>*,.manage>*,.tool-grid>*,.trust>*{min-width:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#offers">روح للعروض</a>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>Nexora<b>Vario</b><small>خدمات المتاجر الجزائرية</small></span></a>
+<nav aria-label="أقسام الصفحة"><a href="#offers">العروض</a><a href="#process">طريقة الخدمة</a><a href="#management">الإدارة</a><a href="#faq">الأسئلة</a></nav>
+<a class="btn btn-main btn-small" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8">واتساب</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">فيديو وصفحة طلب وإدارة</p>
+<h1>منتجك ما يحتاجش زخرفة أكثر. يحتاج <span class="route-word">طريق طلب واضح.</span></h1>
+<p class="lead">نبنيو العرض حول منتجك الحقيقي: فيديو يشرح في ثوان، صفحة تجاوب على السومة والمقاسات والتوصيل، واستمارة توصلك الطلب منظم. السعر معروف من الأول، وتشوف المعاينة قبل النسخة النهائية.</p>
+<div class="cta"><a class="btn btn-gold" href="#offers">شوف العروض والأسعار</a><a class="btn btn-ghost" href="video-maker/">جرّب صانع الفيديو المجاني</a></div>
+<div class="proof" aria-label="قواعد الخدمة"><span>بلا كلمة سر</span><span>معاينة قبل التسليم</span><span>بلا وعود مبيعات وهمية</span></div>
+</div>
+<div class="phone-stage" aria-label="مثال توضيحي لطريق الطلب في الهاتف"><div class="phone"><div class="screen"><div class="notch"></div>
+<div class="video"><small>الفيديو يشرح المنتج</small><span class="play" aria-hidden="true">▶</span><strong>شوف التفاصيل<br>قبل ما تطلب</strong></div>
+<div class="order"><h2>صفحة الطلب</h2><div class="field">الاسم ورقم الهاتف</div><div class="field">الولاية والبلدية</div><div class="field">المقاس أو اللون</div><div class="order-btn">أكّد الطلب</div></div>
+</div></div></div>
+</div></div>
+
+<section><div class="wrap">
+<div class="section-head"><p class="tag">طريق واحد</p><h2>من أول ثانية حتى الطلب</h2><p>كل جزء عندو خدمة واضحة، بلا صفحات معمرة وبلا كلام يعاود نفسو.</p></div>
+<div class="path">
+<div><span class="num">1</span><span><h3>يشوف</h3><p>بداية قوية بصور أو مقاطع منتجك، والتفاصيل اللي تهم الزبون تبان عن قرب.</p></span></div>
+<div><span class="num">2</span><span><h3>يفهم</h3><p>السومة والمقاسات والألوان والتوصيل مكتوبين بلا ما يبقى يسقسي على كلش.</p></span></div>
+<div><span class="num">3</span><span><h3>يطلب</h3><p>استمارة قصيرة للهاتف، والطلب يروح للوجهة اللي تتفقو عليها.</p></span></div>
+</div></div></section>
+
+<section class="offers" id="offers"><div class="wrap">
+<div class="section-head"><p class="tag">أسعار واضحة</p><h2>اختار على حساب واش عندك ضرك</h2><p>ميزانية الإعلان الممول ما تدخلش في هاذ الأسعار، وتخلصها أنت مباشرة للمنصة.</p></div>
+<div class="cards">
+<article class="card"><h3>فيديو إعلاني</h3><p class="for">عندك صفحة أو تبيع من الرسائل وخاصك فيديو يقنع.</p><p class="price">2500 <small>دينار جزائري</small></p><ul><li>نص مبني على منتجك وزبونك</li><li>تعليق صوتي ومونتاج عمودي للهاتف</li><li>السعر والمقاسات أو الألوان كي تكون مؤكدة</li><li>معاينة قبل التسليم النهائي</li></ul><a class="btn btn-ghost" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AD%D8%A7%D8%A8%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A">اطلب الفيديو</a></article>
+<article class="card featured"><span class="badge">البداية الكاملة</span><h3>صفحة طلب وفيديو</h3><p class="for">منتج واحد حاب تطلقو بطريق طلب كامل.</p><p class="price">3000 <small>دينار جزائري</small></p><ul><li>صفحة دفع عند الاستلام مصممة للهاتف</li><li>فيديو إعلاني واحد</li><li>صور ومعلومات المنتج مرتبة</li><li>استمارة بالاسم والهاتف والولاية والبلدية</li><li>معاينة قبل ربط الطلبات</li></ul><a class="btn btn-gold" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AD%D8%A7%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B7%D9%84%D8%A8%20%D9%88%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A">ابدأ بمنتج واحد</a></article>
+<article class="card"><h3>الباقة المطورة</h3><p class="for">تخدم بالإعلانات وخاصك تجريب وتنظيم أكثر.</p><p class="price">6000 <small>دينار جزائري</small></p><ul><li>صفحة مطورة وفيديوهان بزاويتين مختلفتين</li><li>جدول توصيل الولايات حسب معطياتك</li><li>ربط الطلبات وبيكسلات الإعلان المتفق عليها</li><li>تركيب قوالب تأكيد واتساب</li></ul><a class="btn btn-ghost" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AD%D8%A7%D8%A8%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%88%D8%B1%D8%A9%20%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A">اطلب الباقة المطورة</a></article>
+</div>
+<p class="note"><strong>صفحة الدفع عند الاستلام وحدها 3000 دينار جزائري.</strong> التصوير في المحل والطباعة واللافتات ما همش داخلين في هاذ العروض؛ نخدمو بصورك ومقاطعك الحقيقية ونقولولك من الأول إذا خاصك مقطع أقرب أو أوضح.</p>
+</div></section>
+
+<section id="process"><div class="wrap split">
+<div>
+<div class="section-head"><p class="tag">واش تستلم</p><h2>خدمة تتشاف وتتراجع، ماشي كلام عام</h2></div>
+<div class="deliver">
+<article><span class="icon">▶</span><span><h3>رسالة بيع واحدة</h3><p>الفيديو والصفحة يقولو نفس العرض بنفس السومة والمعلومات، بلا تناقض.</p></span></article>
+<article><span class="icon">◫</span><span><h3>هاتف أولا</h3><p>نص كبير، أزرار ساهلة، واستمارة قصيرة تتفحص في عروض هواتف حقيقية.</p></span></article>
+<article><span class="icon">✓</span><span><h3>معاينة ومراجعة</h3><p>تشوف النص والصوت والصفحة، ونصلحو المعلومات قبل النسخة النهائية.</p></span></article>
+<article><span class="icon">↗</span><span><h3>بياناتك تبقى ليك</h3><p>الطلبات تروح لحساباتك أو جداولك حسب الاتفاق، وما نطلبوش كلمة السر.</p></span></article>
+</div></div>
+<aside class="panel"><p class="tag" style="color:#f0d47c">قبل ما نبداو</p><h2>ابعث الحقيقي برك</h2><p>صور أو مقاطع المنتج، السومة، المقاسات، الألوان، رسوم التوصيل، ووين تحب الطلبات يوصلو. إذا معلومة مازال ما تأكدتش، ما نخترعوهاش في الفيديو ولا في الصفحة.</p><a class="btn btn-gold" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%B1%D8%A7%D9%86%D9%8A%20%D9%86%D8%A8%D8%B9%D8%AB%20%D8%A7%D9%84%D8%B5%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA">ابعث صور المنتج</a></aside>
+</div></section>
+
+<section id="management" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+<div class="section-head"><p class="tag">بعد الإطلاق</p><h2>إدارة شهرية بلا التزام طويل</h2><p>نطاق الخدمة وعدد المنشورات وطريقة المتابعة يتكتبو في الاتفاق قبل البداية.</p></div>
+<div class="manage">
+<article><h3>فريق الذكاء الاصطناعي</h3><p>محتوى ومتابعة وتنظيم لخدمة المحل أو المشروع، وأنت تبقى صاحب القرار في الأسعار والالتزامات.</p><p class="price">2500 دينار جزائري <small>الشهر التجريبي</small></p><p>من بعد 10000 دينار جزائري في الشهر.</p></article>
+<article><h3>باقة الأعمال</h3><p>إدارة أوسع للمحتوى والطلبات والإعلانات حسب النطاق المتفق عليه، وميزانية الإعلان تخلصها مباشرة للمنصة.</p><p class="price">3500 دينار جزائري <small>الشهر التجريبي</small></p><p>من بعد 15000 دينار جزائري في الشهر، أو 39000 دينار جزائري لثلاثة أشهر.</p></article>
+<article><h3>ملف نشاطك على الخرائط</h3><p>تجهيز الملف بالصور والخدمات وساعات العمل وروابط الاتصال باش يلقاك الزبون القريب.</p><p class="price">12000 دينار جزائري <small>مرة واحدة</small></p></article>
+<article><h3>ترجمة وتصميم</h3><p>ترجمة عادية بين العربية والفرنسية والإنجليزية، ومنشورات وصور منتجات. الترجمة الرسمية المحلفة ما نعدوش بيها.</p><p class="price">حسب الطلب</p></article>
+</div></div></section>
+
+<section class="tools"><div class="wrap">
+<div class="section-head"><p class="tag" style="color:#f0d47c">جرّب قبل ما تخلص</p><h2>أدوات من عندنا، بحدود واضحة</h2><p>ما نبيعوش أداة تجريبية على أساس نظام كامل.</p></div>
+<div class="tool-grid">
+<article class="tool"><h3>صانع فيديو المنتج</h3><p>صورك والاسم والسعر يوليو فيديو متحرك في هاتفك، بعلامة ظاهرة وبلا رفع الصور لخادم.</p><a href="video-maker/">اصنع فيديو مجاني ←</a></article>
+<article class="tool"><h3>مساعد تأكيد الطلبات</h3><p>نسخة تجريبية محلية تنظم الطلبات في جهازك. بلا خادم، بلا مكالمات آلية، وبلا ربط توصيل.</p><a href="confirmation-assistant/">شوف المساعد ←</a></article>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="section-head"><p class="tag">قواعد واضحة</p><h2>الثقة تتكتب قبل الخدمة</h2></div>
+<div class="trust">
+<article><h3>بلا كلمة سر</h3><p>أي صلاحية لازمة تكون محدودة، وتبقى أنت مالك حساباتك وبياناتك.</p></article>
+<article><h3>بلا ضمان مبيعات</h3><p>الإعلان والمنتج والسومة والتوصيل كامل يأثرو. نخدمو عرض واضح ونقيسو النتيجة الحقيقية.</p></article>
+<article><h3>اتفاق من الأول</h3><p>الخدمة والسعر وواش يتسلم يكونوا واضحين، وإذا الخدمة ما كانتش كيما الاتفاق يطبق ضمان الاسترجاع.</p></article>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="section-head"><h2>أسئلة قبل ما تبدا</h2></div>
+<details><summary>عندي غير صور من الهاتف، تكفي؟</summary><p>في بزاف منتجات نعم إذا كانت واضحة وبإضاءة مليحة. نقولولك قبل البداية إذا خاص مقطع قريب للقماش أو التفاصيل.</p></details>
+<details><summary>تقدرو تصورو في المحل؟</summary><p>التصوير في عين المكان ما هوش داخل في الأسعار هاذي. العرض مبني على صورك ومقاطعك، ونعاونوك تعرف واش تصور بالهاتف.</p></details>
+<details><summary>الإعلان الممول داخل في السعر؟</summary><p>لا. ميزانية الإعلان تخلصها أنت مباشرة للمنصة، وما تعطيناش كلمة السر ولا معلومات البطاقة.</p></details>
+<details><summary>وين يروحو الطلبات؟</summary><p>حسب الباقة والاتفاق: واتسابك أو جدولك. في المعاينة تكون وجهة الطلب غير مربوطة حتى توافق على النسخة.</p></details>
+</div></section>
+
+<section class="final" style="padding-top:0"><div class="wrap"><div class="final-box">
+<h2>ابدأ بمنتج واحد وشوف الطريق كامل</h2><p>ابعث الصور والسومة والمعلومات المؤكدة، ونقولولك واش يصلح وواش خاص قبل أي التزام.</p>
+<a class="btn btn-main" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%AD%D8%A7%D8%A8%20%D9%86%D8%A8%D8%AF%D8%A7">ابعث منتجك في واتساب</a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span><strong>NexoraVario</strong> · البليدة، الجزائر</span><span><a href="index.html">الموقع</a> · <a href="articles.html">المقالات</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span></div></footer>
+<div class="sticky-cta"><a class="btn btn-gold" href="#offers">الأسعار</a><a class="btn btn-main" href="https://wa.me/213551209693">واتساب</a></div>
+</body>
+</html>
