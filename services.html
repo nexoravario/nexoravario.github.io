@@ -54,6 +54,33 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 @media(min-width:760px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;padding-top:82px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.split{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)}.manage,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trust{grid-template-columns:repeat(3,minmax(0,1fr))}.path{grid-template-columns:repeat(3,minmax(0,1fr))}.path div{border-bottom:0;border-inline-end:1px solid var(--line);padding:24px}.path div:last-child{border:0}.sticky-cta{display:none}footer{padding-bottom:34px}}
 @media(max-width:759px){.nav nav{display:none}.brand small{display:none}section{padding:52px 0}.hero-grid{padding-top:44px}.card.featured{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.portfolio{background:linear-gradient(180deg,var(--ivory),#efe8d8)}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}
+.filters button{font:inherit;font-weight:800;cursor:pointer;min-height:46px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--navy)}
+.filters button[aria-pressed="true"]{background:var(--navy);color:#f0d47c}
+.works{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.work{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.work[hidden]{display:none}
+.shot{height:190px;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-navy{background:linear-gradient(150deg,#10234a,#0e5a4a)}
+.shot-green{background:linear-gradient(150deg,#0e5a4a,#0a1730)}
+.shot-gold{background:linear-gradient(150deg,#a8842a,#10234a)}
+.mini{width:132px;background:#07101f;border-radius:24px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.mini div{background:var(--paper);border-radius:17px;padding:12px;color:var(--ink);font-size:.72rem;font-weight:800;line-height:1.5}
+.mini i{display:block;height:9px;border-radius:99px;background:var(--soft);margin-top:7px}
+.mini i.g{background:var(--gold);width:72%}.mini i.v{background:var(--green);height:20px;border-radius:8px}
+.bigplay{width:74px;height:74px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:28px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.kind{position:absolute;top:14px;inset-inline-start:14px;background:rgba(10,23,48,.92);color:#f0d47c;font-weight:900;font-size:.86rem;border-radius:999px;padding:3px 14px;z-index:2}
+.work-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.work h3{color:var(--navy);font-size:1.22rem;line-height:1.45}
+.work p{color:var(--muted);margin:7px 0 12px}
+.shows{font-weight:700;color:var(--green)!important;font-size:.95rem}
+.work a.open{margin-top:auto;font-weight:900;color:var(--navy);text-decoration:none;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between}
+.work a.open:hover{color:var(--green)}
+.honest{margin-top:20px;border-inline-start:4px solid var(--gold);background:#fff;padding:16px 20px;border-radius:0 16px 16px 0;color:#46536b}
+@media(min-width:760px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hero-grid>*,.split>*,.cards>*,.manage>*,.tool-grid>*,.trust>*{min-width:0}
 </style>
 </head>
@@ -61,7 +88,7 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 <a class="skip" href="#offers">روح للعروض</a>
 <header><div class="wrap nav">
 <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>Nexora<b>Vario</b><small>خدمات المتاجر الجزائرية</small></span></a>
-<nav aria-label="أقسام الصفحة"><a href="#offers">العروض</a><a href="#process">طريقة الخدمة</a><a href="#management">الإدارة</a><a href="#faq">الأسئلة</a></nav>
+<nav aria-label="أقسام الصفحة"><a href="#offers">العروض</a><a href="#process">طريقة الخدمة</a><a href="#portfolio">خدمتنا</a><a href="#management">الإدارة</a><a href="#faq">الأسئلة</a></nav>
 <a class="btn btn-main btn-small" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8">واتساب</a>
 </div></header>
 
@@ -110,6 +137,43 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 <aside class="panel"><p class="tag" style="color:#f0d47c">قبل ما نبداو</p><h2>ابعث الحقيقي برك</h2><p>صور أو مقاطع المنتج، السومة، المقاسات، الألوان، رسوم التوصيل، ووين تحب الطلبات يوصلو. إذا معلومة مازال ما تأكدتش، ما نخترعوهاش في الفيديو ولا في الصفحة.</p><a class="btn btn-gold" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%B1%D8%A7%D9%86%D9%8A%20%D9%86%D8%A8%D8%B9%D8%AB%20%D8%A7%D9%84%D8%B5%D9%88%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA">ابعث صور المنتج</a></aside>
 </div></section>
 
+
+<section class="portfolio" id="portfolio"><div class="wrap">
+<div class="section-head"><p class="tag">شوف قبل ما تخلص</p><h2>خدمة حقيقية تقدر تفتحها وتجربها ضرك</h2><p>ما عندناش صور زبائن مخترعة ولا أرقام مبيعات بلا دليل. هاذي أدواتنا ونماذجنا ومحتوانا المنشور، كل واحد مكتوب عليه واش هو بالضبط.</p></div>
+<div class="filters" role="group" aria-label="تصفية الأعمال">
+<button type="button" data-filter="all" aria-pressed="true">الكل</button>
+<button type="button" data-filter="tools" aria-pressed="false">أدوات حية</button>
+<button type="button" data-filter="pages" aria-pressed="false">صفحات ومحتوى</button>
+<button type="button" data-filter="video" aria-pressed="false">فيديو</button>
+</div>
+<div class="works" id="works">
+<article class="work" data-cat="pages">
+<div class="shot"><span class="kind">نموذج تجريبي</span><img src="assets/articles/cod-sections.svg" alt="هاتف فيه صفحة طلب منتج" loading="lazy"></div>
+<div class="work-body"><h3>صفحة طلب دفع عند الاستلام</h3><p>منتج واحد، سومة باينة، عروض كمية، واستمارة اسم وهاتف وولاية وبلدية. النموذج للعرض برك، ماشي بيع حقيقي لهاذ السلعة.</p><p class="shows">يبين: كيفاش الزبون يفهم ويطلب من الهاتف بلا تعقيد</p><a class="open" href="samples/cod-landing-pro.html"><span>افتح النموذج الحي</span><span aria-hidden="true">←</span></a></div></article>
+
+<article class="work" data-cat="tools video">
+<div class="shot shot-navy"><span class="kind">أداة حية مجانية</span><div class="mini" aria-hidden="true"><div>فيديو منتجك<i class="g"></i><i></i><i class="v"></i></div></div></div>
+<div class="work-body"><h3>صانع فيديو المنتج</h3><p>صورك والاسم والسعر يوليو فيديو عمودي متحرك داخل متصفحك، بعلامة ظاهرة وبلا رفع الصور لخادم وبلا حساب.</p><p class="shows">يبين: تجرب الفيديو بنفسك قبل ما تطلب النسخة النظيفة بالصوت</p><a class="open" href="video-maker/"><span>جرّب الصانع ضرك</span><span aria-hidden="true">←</span></a></div></article>
+
+<article class="work" data-cat="tools">
+<div class="shot shot-green"><span class="kind">تجريبي محلي</span><div class="mini" aria-hidden="true"><div>طابور التأكيد<i></i><i class="g"></i><i></i><i class="v"></i></div></div></div>
+<div class="work-body"><h3>مساعد تأكيد الطلبات</h3><p>ينظم شكون مستحق مكالمة وواش تقول ووين وصلت كل محاولة. يخدم في جهازك برك: بلا خادم، بلا مكالمات آلية، وبلا ربط توصيل.</p><p class="shows">يبين: تنظيم الطلبات بحدود مكتوبة، ماشي نظام كامل موعود</p><a class="open" href="confirmation-assistant/"><span>افتح المساعد</span><span aria-hidden="true">←</span></a></div></article>
+
+<article class="work" data-cat="video">
+<div class="shot shot-gold"><span class="kind">منشور</span><span class="bigplay" aria-hidden="true">▶</span></div>
+<div class="work-body"><h3>فيديوهات قناتنا المنشورة</h3><p>دروس وشروحات قصيرة من الهاتف، منشورة باسمها وتاريخها. شوف الأسلوب والإيقاع بعينيك، بلا أرقام مشاهدات مخترعة.</p><p class="shows">يبين: نص ومونتاج ونشر حقيقي، ماشي وعود انتشار</p><a class="open" href="https://www.youtube.com/@NexoraVario" rel="noopener"><span>شوف القناة</span><span aria-hidden="true">←</span></a></div></article>
+
+<article class="work" data-cat="pages">
+<div class="shot"><span class="kind">محتوى منشور</span><img src="assets/articles/cod-pricing.svg" alt="حساب سعر منتج الدفع عند الاستلام" loading="lazy"></div>
+<div class="work-body"><h3>شروحات التجار والمحتوى</h3><p>حساب سعر المنتج مع التوصيل والروتور، تأكيد الطلبات، سرعة صفحة الهبوط وحماية صفحة التجارة، بمصادر وخطوات.</p><p class="shows">يبين: نفهمو حسابات التاجر قبل ما نصممولو الصفحة</p><a class="open" href="articles.html"><span>اقرأ الشروحات</span><span aria-hidden="true">←</span></a></div></article>
+
+<article class="work" data-cat="pages">
+<div class="shot"><span class="kind">موقعنا الحي</span><img src="assets/articles/youtube-dynamic-thumbnails.svg" alt="صور مصغرة ومحتوى من موقع NexoraVario" loading="lazy"></div>
+<div class="work-body"><h3>موقعنا ومنتجاتنا الرقمية</h3><p>مجلة عربية للهاتف فيها بحث وخدمات ودروس ومنتجات رقمية بـ500 دينار جزائري للمنتج، بنفس الفحص اللي نخدمو بيه للزبائن.</p><p class="shows">يبين: تصميم وسرعة وعربية صحيحة في عروض هواتف حقيقية</p><a class="open" href="index.html#products"><span>شوف المنتجات</span><span aria-hidden="true">←</span></a></div></article>
+</div>
+<p class="honest"><strong>علاش ما كاش شهادات زبائن هنا؟</strong> خدمة الزبون تبقى ليه، وما ننشروش اسم ولا نتيجة بلا إذنو ودليل. كي تخدم معانا تشوف معاينة منتجك أنت قبل النسخة النهائية، وهاذيك هي الحجة اللي تهمك.</p>
+</div></section>
+
 <section id="management" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
 <div class="section-head"><p class="tag">بعد الإطلاق</p><h2>إدارة شهرية بلا التزام طويل</h2><p>نطاق الخدمة وعدد المنشورات وطريقة المتابعة يتكتبو في الاتفاق قبل البداية.</p></div>
 <div class="manage">
@@ -149,5 +213,18 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 </main>
 <footer><div class="wrap"><span><strong>NexoraVario</strong> · البليدة، الجزائر</span><span><a href="index.html">الموقع</a> · <a href="articles.html">المقالات</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span></div></footer>
 <div class="sticky-cta"><a class="btn btn-gold" href="#offers">الأسعار</a><a class="btn btn-main" href="https://wa.me/213551209693">واتساب</a></div>
+
+<script>
+document.querySelectorAll('.filters button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+  b.setAttribute('aria-pressed','true');
+  var f=b.dataset.filter;
+  document.querySelectorAll('#works .work').forEach(function(w){
+   w.hidden = f!=='all' && w.dataset.cat.split(' ').indexOf(f)===-1;
+  });
+ });
+});
+</script>
 </body>
 </html>
