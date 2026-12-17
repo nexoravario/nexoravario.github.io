@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقيبة رتّبها — نموذج متجر دفع عند الاستلام</title>
+<meta name="description" content="نموذج أصلي لصفحة بيع بالدفع عند الاستلام من NexoraVario. منتج وأسعار ورسوم توصيل تجريبية للعرض فقط.">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#241a2e;--plum:#4b245f;--plum2:#6d3a86;--amber:#f2a93b;--sand:#f7efe3;--paper:#fffaf1;--muted:#6f6478;--line:#e7dccb;--ok:#177245;--err:#b3261e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.75}
+.wrap{max-width:760px;margin:auto;background:var(--paper);box-shadow:0 0 60px #4b245f22;padding-bottom:96px}
+.demo{background:var(--ink);color:#fff;text-align:center;padding:9px 14px;font-size:14px;font-weight:bold}.demo b{color:var(--amber)}
+.hero{padding:26px 20px 8px}.kicker{color:var(--plum2);font-weight:bold;font-size:14px}
+h1{font-size:38px;line-height:1.3;margin:4px 0 10px}h2{font-size:27px;line-height:1.4;margin:0 0 14px;color:var(--plum)}h3{margin:6px 0 4px}
+.lead{font-size:18px;color:var(--muted);margin:0}
+.stage{margin:20px 0 6px;background:radial-gradient(circle at 50% 30%,#fff 0,#f3e4f7 55%,#e5d2ef 100%);border:1px solid var(--line);border-radius:26px;padding:18px}
+.stage svg{width:100%;height:auto;display:block}
+.angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.angles button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 6px;font:inherit;font-weight:bold;cursor:pointer;color:var(--plum)}
+.angles button[aria-pressed="true"]{border-color:var(--amber);background:#fff4df}
+section{padding:26px 20px}.price{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.price b{font-size:34px;color:var(--plum)}.price span{background:#fdeeda;color:#8a5200;padding:4px 12px;border-radius:20px;font-weight:bold;font-size:14px}
+.cta{display:block;width:100%;text-align:center;background:linear-gradient(135deg,var(--plum2),var(--plum));color:#fff;text-decoration:none;border:0;padding:17px;border-radius:16px;font-size:19px;font-weight:bold;cursor:pointer;box-shadow:0 10px 24px #4b245f40;font-family:inherit}
+.cta:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;text-align:center;font-size:13px;font-weight:bold;margin-top:16px}
+.trust div{background:#f1e7f6;border-radius:14px;padding:13px 5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.card p{margin:0;color:var(--muted)}.icon{font-size:28px}
+.bundles{display:grid;gap:12px}.bundle{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer}
+.bundle:has(input:checked){border-color:var(--plum2);background:#faf3ff}.bundle input{width:22px;height:22px;accent-color:var(--plum)}
+.bundle .bp{font-weight:bold;color:var(--plum);white-space:nowrap}.bundle small{color:var(--muted);display:block}.bundle>span:first-child{color:var(--ink)}
+form{display:grid;gap:14px}label{font-weight:bold;display:block}label span{color:var(--err)}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:14px;border:1.5px solid #cfc0d8;border-radius:13px;font:inherit;background:#fff;margin-top:5px}
+.err{color:var(--err);font-size:14px;min-height:0;display:none}.err.show{display:block}
+.ship{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ship label{border:2px solid var(--line);background:#fff;border-radius:15px;padding:13px;cursor:pointer;text-align:center}
+.ship label:has(input:checked){border-color:var(--amber);background:#fff4df}.ship input{accent-color:var(--plum)}
+.summary{background:#2c1b3d;color:#fff;border-radius:18px;padding:18px}.summary div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.summary .total{border-top:1px solid #ffffff44;margin-top:8px;padding-top:10px;font-size:20px;font-weight:bold}.summary .total b{color:var(--amber)}
+.note{font-size:14px;color:var(--muted)}details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:bold;cursor:pointer;color:var(--plum)}
+#waBox{display:none;background:#eef8f1;border:1px solid #bfe3cc;border-radius:16px;padding:16px}#waBox.show{display:block}
+.copy{background:var(--ok);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer;width:100%}
+.sticky{position:fixed;bottom:0;right:0;left:0;background:#fffffff2;backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.sticky .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px}.sticky b{color:var(--plum);font-size:19px;white-space:nowrap}
+.sticky a{flex:1;text-align:center;background:var(--amber);color:#3a2400;text-decoration:none;font-weight:bold;padding:14px;border-radius:13px}
+footer{padding:24px 20px;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:420px){h1{font-size:32px}.grid{grid-template-columns:1fr}.trust{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="demo">نموذج عرض أصلي من <b>NexoraVario</b> — المنتج والأسعار ورسوم التوصيل تجريبية</div>
+
+<header class="hero">
+<div class="kicker">تنظيم السفر بلا ما تعاود ترتب كل مرة</div>
+<h1>حقيبة «رتّبها» بجيوب منفصلة لكل حاجة</h1>
+<p class="lead">ملابس وشاحن وأدوات نظافة، كل وحدة في بلاصتها. تفتح الحقيبة تلقى حاجتك قدامك بلا ما تقلب كلش.</p>
+
+<div class="stage" aria-label="رسوم توضيحية أصلية للحقيبة">
+<svg viewBox="0 0 640 420" role="img" aria-labelledby="svgTitle">
+<title id="svgTitle">رسم أصلي لحقيبة تنظيم بنفسجية بجيوب صفراء</title>
+<ellipse cx="320" cy="372" rx="220" ry="26" fill="#4b245f" opacity=".14"/>
+<rect id="bagBody" x="120" y="90" width="400" height="270" rx="42" fill="#5b2d73"/>
+<rect x="120" y="90" width="400" height="270" rx="42" fill="none" stroke="#3c1a4e" stroke-width="6"/>
+<path d="M245 92c0-48 150-48 150 0" fill="none" stroke="#3c1a4e" stroke-width="16" stroke-linecap="round"/>
+<rect id="pocketA" x="155" y="140" width="150" height="105" rx="20" fill="#f2a93b"/>
+<rect id="pocketB" x="335" y="140" width="150" height="105" rx="20" fill="#ffd9a0"/>
+<rect id="pocketC" x="155" y="268" width="330" height="62" rx="18" fill="#7c4a99"/>
+<line x1="155" y1="168" x2="305" y2="168" stroke="#8a5200" stroke-width="6" stroke-linecap="round"/>
+<line x1="335" y1="168" x2="485" y2="168" stroke="#8a5200" stroke-width="6" stroke-linecap="round"/>
+<line x1="180" y1="299" x2="460" y2="299" stroke="#e9d5ff" stroke-width="6" stroke-linecap="round"/>
+<circle cx="455" cy="112" r="17" fill="#f2a93b"/><circle cx="455" cy="112" r="7" fill="#fff7e8"/>
+<text id="angleLabel" x="320" y="402" text-anchor="middle" font-size="24" font-weight="bold" fill="#4b245f">الواجهة: جيبان كبيران في المتناول</text>
+</svg>
+<div class="angles" role="group" aria-label="زوايا العرض">
+<button type="button" data-angle="front" aria-pressed="true">الواجهة</button>
+<button type="button" data-angle="inside" aria-pressed="false">من الداخل</button>
+<button type="button" data-angle="fold" aria-pressed="false">كي تتطوى</button>
+</div>
+</div>
+
+<div class="price"><b>3,900 دينار جزائري</b><span>سعر تجريبي للعرض</span></div>
+<a class="cta" href="#order">اطلب بالدفع عند الاستلام</a>
+<div class="trust"><div>الدفع كي توصلك</div><div>توصيل للدار ولا المكتب</div><div>تأكيد قبل الشحن</div></div>
+</header>
+
+<section>
+<h2>علاش تعاونك في السفر</h2>
+<div class="grid">
+<div class="card"><div class="icon" aria-hidden="true">🧳</div><h3>كل حاجة في جيبها</h3><p>جيوب منفصلة للملابس والشاحن وأدوات النظافة باش ما يختلطوش.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">👀</div><h3>تشوف بلا ما تقلب</h3><p>الفتحة الواسعة تخليك توصل لحاجتك بسرعة في الطريق ولا في الفندق.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🪶</div><h3>خفيفة وتتطوى</h3><p>كي تفرغ تتطوى وتتحط في أي حقيبة أخرى بلا ما تاخد بلاصة كبيرة.</p></div>
+<div class="card"><div class="icon" aria-hidden="true">🧼</div><h3>تتنظف بسهولة</h3><p>قماش يتنظف بقطعة مبللة، مناسب للاستعمال اليومي والسفر المتكرر.</p></div>
+</div>
+<p class="note">هذي مواصفات منتج خيالي للعرض. في صفحة الزبون الحقيقية نكتبو غير المواصفات والصور اللي يبعتهم صاحب المنتج ونتحققو منها معاه.</p>
+</section>
+
+<section id="order">
+<h2>اختار العرض وعمّر الطلب</h2>
+<form id="orderForm" novalidate>
+<div class="bundles" role="radiogroup" aria-label="اختيار الكمية">
+<label class="bundle"><span><input type="radio" name="bundle" value="1" data-price="3900" checked> حقيبة وحدة<small>للتجربة الأولى</small></span><span class="bp">3,900 دينار جزائري</span></label>
+<label class="bundle"><span><input type="radio" name="bundle" value="2" data-price="7200"> زوج حقائب<small>وحدة ليك ووحدة للدار</small></span><span class="bp">7,200 دينار جزائري</span></label>
+<label class="bundle"><span><input type="radio" name="bundle" value="3" data-price="9900"> ثلاث حقائب<small>للعائلة ولا الهدايا</small></span><span class="bp">9,900 دينار جزائري</span></label>
+</div>
+
+<div><label for="name">الاسم الكامل <span>*</span></label>
+<input id="name" type="text" autocomplete="name" placeholder="مثال: أمين بن يوسف">
+<div class="err" id="err-name">اكتب الاسم الكامل باش نأكدو الطلب.</div></div>
+
+<div><label for="phone">رقم الهاتف <span>*</span></label>
+<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right">
+<div class="err" id="err-phone">اكتب رقم جزائري صحيح من 10 أرقام يبدأ بـ 05 ولا 06 ولا 07.</div></div>
+
+<div><label for="wilaya">الولاية <span>*</span></label>
+<select id="wilaya"><option value="">اختار الولاية</option></select>
+<div class="err" id="err-wilaya">اختار الولاية باش نحسبو التوصيل.</div></div>
+
+<div><label for="commune">البلدية <span>*</span></label>
+<input id="commune" type="text" placeholder="مثال: أولاد يعيش">
+<div class="err" id="err-commune">اكتب البلدية.</div></div>
+
+<div>
+<label>طريقة التوصيل</label>
+<div class="ship">
+<label><input type="radio" name="ship" value="home" checked> للدار</label>
+<label><input type="radio" name="ship" value="office"> للمكتب</label>
+</div>
+</div>
+
+<div><label for="address">العنوان ولا أقرب معلم</label>
+<input id="address" type="text" placeholder="الحي، الشارع، أقرب معلم معروف">
+<div class="err" id="err-address">التوصيل للدار يحتاج عنوان ولا معلم قريب.</div></div>
+
+<div class="summary" aria-live="polite">
+<div><span>المنتج</span><span id="sumProduct">3,900 دينار جزائري</span></div>
+<div><span>التوصيل التجريبي</span><span id="sumShip">اختار الولاية</span></div>
+<div class="total"><span>المجموع عند الاستلام</span><b id="sumTotal">3,900 دينار جزائري</b></div>
+</div>
+<p class="note">رسوم التوصيل هنا أرقام تجريبية للعرض برك. في الخدمة الحقيقية تتبدل بجدول شركة التوصيل تاع الزبون قبل النشر.</p>
+
+<button class="cta" type="submit">جهّز نص الطلب</button>
+<div id="waBox">
+<p><b>هذا نموذج:</b> الطلب ما يتبعث لحتى بلاصة. في صفحة الزبون يتوصل النص لواتساب ولا جدول الطلبات تاعو هو.</p>
+<textarea id="waText" rows="8" readonly></textarea>
+<button class="copy" type="button" id="copyBtn">انسخ نص الطلب</button>
+</div>
+</form>
+</section>
+
+<section>
+<h2>أسئلة تتكرر</h2>
+<details><summary>نخلص قبل ما توصلني الحقيبة؟</summary><p>لا. الدفع يكون عند الاستلام، والطلب يتأكد معاك قبل الشحن.</p></details>
+<details><summary>نقدر نبدل الكمية بعد الطلب؟</summary><p>ايه، في مكالمة التأكيد تقدر تبدل الكمية ولا طريقة التوصيل قبل ما يخرج الطلب.</p></details>
+<details><summary>الأسعار هذي حقيقية؟</summary><p>لا، هذا نموذج عرض. الأسعار ورسوم التوصيل الحقيقية يحددها صاحب المنتج قبل نشر صفحتو.</p></details>
+</section>
+
+<section>
+<h2>تحب صفحة كيما هذي لمنتجك؟</h2>
+<p>صفحة دفع عند الاستلام وحدة بـ <b>3,000 دينار جزائري</b>، ولا صفحة مع فيديو إعلاني بـ <b>3,000 دينار جزائري</b>، ولا باقة مطورة بصفحة وزوج فيديوهات وإعداد تأكيد الطلبات بـ <b>6,000 دينار جزائري</b>.</p>
+<p class="note">عندك تصميم عجبك؟ ابعتلنا الرابط ولا تصاوير منو، ناخدو غير الفكرة العامة والأجواء، ونبنولك صفحة أصلية بمنتجك وكلامك وصورك انت.</p>
+</section>
+
+<footer>NexoraVario — نموذج أصلي للعرض، بلا طلبات حقيقية وبلا تتبع</footer>
+</div>
+
+<div class="sticky"><div class="in"><b id="stickyTotal">3,900 دينار جزائري</b><a href="#order">اطلب ضرك</a></div></div>
+
+<script>
+const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const near=new Set(["الجزائر","البليدة","تيبازة","بومرداس"]);
+const far=new Set(["أدرار","تمنراست","إليزي","تندوف","برج باجي مختار","عين صالح","عين قزام","جانت"]);
+const sel=document.getElementById('wilaya');
+wilayas.forEach((w,i)=>{const o=document.createElement('option');o.value=w;o.textContent=(i+1)+' - '+w;sel.appendChild(o)});
+const fmt=n=>n.toLocaleString('en-US')+' دينار جزائري';
+function shipFee(){const w=sel.value;if(!w)return null;const office=document.querySelector('input[name=ship]:checked').value==='office';
+ if(near.has(w))return office?400:600; if(far.has(w))return office?1200:1600; return office?600:800}
+function totals(){const b=document.querySelector('input[name=bundle]:checked');const price=+b.dataset.price;const fee=shipFee();
+ document.getElementById('sumProduct').textContent=fmt(price);
+ document.getElementById('sumShip').textContent=fee===null?'اختار الولاية':fmt(fee);
+ const total=price+(fee||0);
+ document.getElementById('sumTotal').textContent=fmt(total);
+ document.getElementById('stickyTotal').textContent=fmt(total);
+ return{qty:b.value,price,fee,total}}
+document.querySelectorAll('input[name=bundle],input[name=ship]').forEach(e=>e.addEventListener('change',totals));
+sel.addEventListener('change',totals);totals();
+
+const angles={front:{label:'الواجهة: جيبان كبيران في المتناول',a:'#f2a93b',b:'#ffd9a0',c:'#7c4a99'},
+inside:{label:'من الداخل: بلاصة منفصلة لكل حاجة',a:'#ffd9a0',b:'#f2a93b',c:'#f2a93b'},
+fold:{label:'كي تتطوى: تاخد بلاصة صغيرة',a:'#7c4a99',b:'#7c4a99',c:'#f2a93b'}};
+document.querySelectorAll('[data-angle]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-angle]').forEach(x=>x.setAttribute('aria-pressed','false'));
+ btn.setAttribute('aria-pressed','true');const a=angles[btn.dataset.angle];
+ document.getElementById('angleLabel').textContent=a.label;
+ document.getElementById('pocketA').setAttribute('fill',a.a);
+ document.getElementById('pocketB').setAttribute('fill',a.b);
+ document.getElementById('pocketC').setAttribute('fill',a.c);
+}));
+
+function showErr(id,bad){document.getElementById('err-'+id).classList.toggle('show',bad);return !bad}
+document.getElementById('orderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.replace(/[\s-]/g,'');
+ const commune=document.getElementById('commune').value.trim();
+ const address=document.getElementById('address').value.trim();
+ const ship=document.querySelector('input[name=ship]:checked').value;
+ let ok=true;
+ ok=showErr('name',name.length<3)&&ok;
+ ok=showErr('phone',!/^0[567]\d{8}$/.test(phone))&&ok;
+ ok=showErr('wilaya',!sel.value)&&ok;
+ ok=showErr('commune',commune.length<2)&&ok;
+ ok=showErr('address',ship==='home'&&address.length<4)&&ok;
+ if(!ok){document.querySelector('.err.show').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const t=totals();
+ const text=['طلب جديد — حقيبة رتّبها (نموذج)','الاسم: '+name,'الهاتف: '+phone,'الولاية: '+sel.value,'البلدية: '+commune,
+ 'التوصيل: '+(ship==='home'?'للدار':'للمكتب'),address?'العنوان: '+address:null,'الكمية: '+t.qty,
+ 'المنتج: '+fmt(t.price),'التوصيل التجريبي: '+fmt(t.fee),'المجموع عند الاستلام: '+fmt(t.total)].filter(Boolean).join('\n');
+ document.getElementById('waText').value=text;
+ const box=document.getElementById('waBox');box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+ const ta=document.getElementById('waText');ta.select();
+ try{await navigator.clipboard.writeText(ta.value);document.getElementById('copyBtn').textContent='تنسخ النص'}
+ catch(_){document.execCommand('copy');document.getElementById('copyBtn').textContent='تنسخ النص'}
+});
+</script>
+</body>
+</html>
