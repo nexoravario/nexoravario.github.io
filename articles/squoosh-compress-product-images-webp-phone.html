@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أداة GitHub مجانية: صغّر صور منتجك بـ Squoosh بلا ما تطلع من هاتفك — NexoraVario</title><meta name="description" content="شرح Squoosh المجانية ومفتوحة المصدر: حوّل صورة منتجك إلى WebP من متصفح الهاتف، قارن الجودة قبل وبعد، وخلي صفحة الدفع عند الاستلام تفتح أسرع بلا رفع الصورة لأي خادم."><link rel="canonical" href="https://nexoravario.github.io/articles/squoosh-compress-product-images-webp-phone.html">
+<meta property="og:title" content="أداة GitHub مجانية: صغّر صور منتجك بـ Squoosh بلا ما تطلع من هاتفك"><meta property="og:description" content="شرح Squoosh المجانية ومفتوحة المصدر: حوّل صورة منتجك إلى WebP من متصفح الهاتف، قارن الجودة قبل وبعد، وخلي صفحة الدفع عند الاستلام تفتح أسرع بلا رفع الصورة لأي خادم."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/squoosh-compress-product-images-webp-phone.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/squoosh-webp.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"أداة GitHub مجانية: صغّر صور منتجك بـ Squoosh بلا ما تطلع من هاتفك","datePublished":"2026-12-17","author":{"@type":"Organization","name":"NexoraVario"},"mainEntityOfPage":"https://nexoravario.github.io/articles/squoosh-compress-product-images-webp-phone.html"}</script>
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · أداة GitHub مجانية</p><h1>أداة GitHub مجانية: صغّر صور منتجك بـ Squoosh بلا ما تطلع من هاتفك</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-17">17 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/squoosh-webp.svg" alt="صورة منتج كبيرة تتحول إلى ملف أصغر مع عنوان صغّر صور منتجك" width="1200" height="675">
+<p>صورة منتج مصورة بالهاتف تقدر تكون ثقيلة بزاف على صفحة هبوط يفتحها الزبون ببيانات الهاتف. الحل ماشي تنقص الجودة حتى يولي المنتج باهت، الحل تضغط الصورة بأداة تشوف فيها النتيجة بعينيك قبل ما تحفظ. Squoosh أداة مجانية ومفتوحة المصدر من فريق Chrome Labs، كودها على GitHub، وتخدم في المتصفح: الصورة ما تتبعثش لخادم، الضغط يصرا محليا في جهازك كما يقول مستودعها الرسمي.</p>
+<nav class="toc" aria-label="في هذه المقالة"><h2>في هذه المقالة</h2><ol><li><a href="#why">علاش تصغّر الصورة قبل النشر</a></li><li><a href="#steps">الخطوات من الهاتف</a></li><li><a href="#format">WebP ولا MozJPEG ولا OxiPNG</a></li><li><a href="#check">مراجعة الجودة قبل الحفظ</a></li><li><a href="#limits">حدود الأداة بصراحة</a></li><li><a href="#sources">المصادر</a></li></ol></nav>
+<h2 id="why">علاش تصغّر الصورة قبل النشر</h2>
+<p>حسب web.dev، صور WebP عادة أصغر من JPEG وPNG بنسبة تقارب 25 إلى 35 بالمئة عند جودة قريبة، وهذا ينقص وزن الصفحة ويعاونها تفتح أسرع. النسبة ماشي وعد لكل صورة: النتيجة تبدل على حساب الصورة والإعدادات، على هذي المقارنة البصرية في Squoosh هي الحكم، ماشي الرقم وحدو. وإذا حاب تعرف أثر السرعة على الطلبات، اقرأ <a href="cod-landing-page-speed-phone.html">صفحة هبوط COD بطيئة تخسر الطلبات</a>.</p>
+<h2 id="steps">الخطوات من الهاتف</h2>
+<ol>
+<li><strong>افتح squoosh.app في متصفح الهاتف.</strong> ما تحتاجش حساب وما تحتاجش تثبيت باش تبدأ.</li>
+<li><strong>اختر صورة المنتج الأصلية.</strong> خلي الأصلية محفوظة وحدها، وخدم دايما على نسخة، باش تقدر ترجع إذا ما عجبتكش النتيجة.</li>
+<li><strong>في جهة الضغط اختر WebP.</strong> ابدأ بجودة قريبة من 75، وهي نقطة بداية عملية للصور، ومن بعد حرّك المؤشر وانت تشوف.</li>
+<li><strong>قارن قبل وبعد بالمنزلق.</strong> قرّب على بلايص فيها تفاصيل تهم الزبون: الخياطة، الكتابة على العلبة، لون القماش، وحواف المنتج.</li>
+<li><strong>إذا الصورة أكبر من حاجة الصفحة، صغّر الأبعاد تاني.</strong> صورة بعرض آلاف البكسلات ما تزيد حتى فايدة في صفحة هاتف، وتنقص الحجم بلا ما يبان فرق.</li>
+<li><strong>نزّل الملف الجديد وسمّيه باسم واضح.</strong> مثلا اسم المنتج مع كلمة webp، وخليه في ملف وحدو على الأصلية باش ما تخلطش بيناتهم وقت النشر.</li>
+</ol>
+<h2 id="format">WebP ولا MozJPEG ولا OxiPNG</h2>
+<ul>
+<li><strong>صورة منتج عادية للصفحة:</strong> WebP هو الاختيار الأول، حجم أصغر ودعم واسع في المتصفحات الحديثة.</li>
+<li><strong>لازم توافق أقصى مع متصفحات قديمة:</strong> MozJPEG يخرج JPEG مضغوط مليح ويتفتح في كل بلاصة تقريبا.</li>
+<li><strong>شعار ولا صورة بخلفية شفافة ولا كتابة حادة:</strong> جرّب OxiPNG ولا WebP بلا فقدان، وقارن الحواف قبل ما تقرر.</li>
+<li><strong>صيغ تجريبية في القائمة:</strong> خليها للتجربة برك، ما تبنيش عليها صفحة زبون.</li>
+</ul>
+<h2 id="check">مراجعة الجودة قبل الحفظ</h2>
+<ul>
+<li>اللون يبقى قريب من المنتج الحقيقي، بلا بهتان يبدل توقع الزبون.</li>
+<li>الكتابة الصغيرة على المنتج ولا العلبة تبقى مقروءة كي تقرّب.</li>
+<li>ما كانش مربعات ضغط باينة في الخلفية ولا في التدرجات.</li>
+<li>الحجم نقص فعلا مقارنة بالأصلية، وإلا راجع الإعدادات ولا الأبعاد.</li>
+</ul>
+<p>نفس المنطق يخدمك في ترتيب أقسام الصفحة: صورة خفيفة وواضحة في الأول، ومن بعد السعر وطلب الشراء. اقرأ <a href="cod-landing-page-sections-algeria.html">8 أقسام تخلي الزبون يطلب بثقة</a>، وإذا راك تحسب هامشك اقرأ <a href="cod-product-pricing-delivery-returns-algeria.html">حساب سعر منتج الدفع عند الاستلام</a>.</p>
+<h2 id="limits">حدود الأداة بصراحة</h2>
+<p>Squoosh تخدم صورة بصورة، ماشي دفعة كبيرة مرة وحدة، فهي مليحة لصور منتج مختارة بعناية وماشي لأرشيف كامل. وزيد، المستودع الرسمي يقول بلي الأداة تستعمل Google Analytics لبيانات زيارة أساسية وقيم حجم الصورة قبل وبعد، بصح الصورة نفسها ما تتبعثش لخادم والضغط يصرا محليا. اعرف هذا قبل ما تخدم بصور حساسة، وخلي الأصلية عندك دايما.</p>
+<p>الخلاصة: افتح squoosh.app، اختر WebP بجودة قريبة من 75 كنقطة بداية، قارن التفاصيل اللي تهم الزبون، صغّر الأبعاد إذا لزم، واحفظ نسخة جديدة بلا ما تمس الأصلية. صفحة أخف، منتج يبان كما هو، وزبون ما يستناش.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://github.com/GoogleChromeLabs/squoosh" target="_blank" rel="noopener">المستودع الرسمي على GitHub: Squoosh والخصوصية والضغط المحلي</a></li>
+<li><a href="https://squoosh.app" target="_blank" rel="noopener">Squoosh: الأداة في المتصفح</a></li>
+<li><a href="https://web.dev/articles/serve-images-webp" target="_blank" rel="noopener">web.dev: استعمال صور WebP ونسبة التصغير المعتادة</a></li>
+</ul>
+<div class="cta-box"><h2>حاب صفحة هبوط خفيفة بصور منتج واضحة؟</h2><p>صفحة هبوط بـ 3000 دينار جزائري، وصفحة مع فيديو بـ 3000 دينار جزائري. تشوف معاينة قبل ما تكمل.</p><p><a class="btn btn-gold" href="../index.html#services">شوف الخدمات</a> <a class="btn btn-outline" href="../articles.html">كل الشروحات والمقالات والأخبار</a></p></div>
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script></body></html>
