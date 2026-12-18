@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح بايثون في Termux: ثبّتو في هاتفك واكتب أول سكريبت يحسبلك السومة — NexoraVario</title><meta name="description" content="ثبّت بايثون في Termux بأمر واحد واكتب أول سكريبت يحسب سومة منتج مع التوصيل من هاتفك بلا حاسوب وبلا روت."><link rel="canonical" href="https://nexoravario.github.io/articles/python-termux-first-script-phone.html">
+<meta property="og:title" content="شرح بايثون في Termux: ثبّتو في هاتفك واكتب أول سكريبت يحسبلك السومة"><meta property="og:description" content="ثبّت بايثون في Termux بأمر واحد واكتب أول سكريبت يحسب سومة منتج مع التوصيل من هاتفك بلا حاسوب وبلا روت."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/python-termux-first-script-phone.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/python-termux-first-script.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"شرح بايثون في Termux: ثبّتو في هاتفك واكتب أول سكريبت يحسبلك السومة","datePublished":"2026-12-18","author":{"@type":"Organization","name":"NexoraVario"},"mainEntityOfPage":"https://nexoravario.github.io/articles/python-termux-first-script-phone.html"}</script>
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · Termux</p><h1>شرح بايثون في Termux: ثبّتو في هاتفك واكتب أول سكريبت يحسبلك السومة</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-18">18 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/python-termux-first-script.svg" alt="نافذة طرفية في هاتف فيها كود بايثون يحسب سومة منتج مع التوصيل" width="1200" height="675">
+<p>ما عندكش حاسوب وحاب تتعلم البرمجة ولا تحسب سوماتك بسرعة؟ هاتفك يكفي. Termux يعطيك بيئة لينكس في أندرويد بلا روت، وبايثون يتثبت فيه بأمر واحد. في هذا الشرح تثبّت بايثون، تتأكد بلي خدام، وتكتب أول سكريبت صغير يحسبلك سومة منتج زائد التوصيل، وتشغلو بنفسك من الطرفية.</p>
+<nav class="toc" aria-label="في هذه المقالة"><h2>في هذه المقالة</h2><ol><li><a href="#install">ثبّت بايثون بأمر واحد</a></li><li><a href="#check">تأكد بلي التثبيت نجح</a></li><li><a href="#script">اكتب أول سكريبت يحسب السومة</a></li><li><a href="#run">شغّل السكريبت وبدّل الأرقام</a></li><li><a href="#errors">أخطاء شائعة وحلولها</a></li><li><a href="#sources">المصادر</a></li></ol></nav>
+<h2 id="install">ثبّت بايثون بأمر واحد</h2>
+<p>إذا Termux جديد عندك، ابدا من <a href="termux-intro.html">شرح Termux للمبتدئين</a> وثبّتو من مصدر رسمي. من بعد افتح Termux واكتب الأوامر واحد بواحد، واضغط Enter بعد كل أمر:</p>
+<pre dir="ltr"><code>pkg update
+pkg upgrade
+pkg install python</code></pre>
+<p>الأمر الأول يحدّث قائمة الحزم، والثاني يرقّي اللي عندك، والثالث يثبّت بايثون مع مدير المكتبات pip. كي يسقسيك على التأكيد اكتب حرف y واضغط Enter. التثبيت ياخذ شوية وقت حسب الأنترنت تاعك، خليه يكمل وما تغلقش التطبيق في النص.</p>
+<h2 id="check">تأكد بلي التثبيت نجح</h2>
+<pre dir="ltr"><code>python --version
+pip --version</code></pre>
+<p>إذا بانلك رقم نسخة يبدا بثلاثة، راك واجد. جرّب ثاني الوضع التفاعلي: اكتب python واضغط Enter، من بعد اكتب print(2+2) ولازم يرجعلك أربعة. اخرج بكتابة exit() ولا بالضغط على Ctrl مع حرف d في لوحة مفاتيح Termux.</p>
+<h2 id="script">اكتب أول سكريبت يحسب السومة</h2>
+<p>دير مجلد لخدمتك وادخل ليه، من بعد افتح محرر nano. إذا ما عندكش nano ثبّتو بأمر pkg install nano:</p>
+<pre dir="ltr"><code>mkdir -p ~/scripts
+cd ~/scripts
+nano soma.py</code></pre>
+<p>اكتب هذا الكود كما هو، وبدّل الأرقام بسومة منتجك وسومة التوصيل تاعك:</p>
+<pre dir="ltr"><code>produit = 3000
+livraison = 500
+total = produit + livraison
+print("total:", total)</code></pre>
+<p>احفظ في nano بالضغط على Ctrl مع حرف o، من بعد Enter، واخرج بـ Ctrl مع حرف x. الأرقام هنا مثال برك للتجربة، ماشي سومات مفروضة عليك. وإذا حاب تفهم حساب السومة والهامش والروتور بالتفصيل، شوف <a href="cod-product-pricing-delivery-returns-algeria.html">شرح حساب سعر منتج الدفع عند الاستلام</a>.</p>
+<h2 id="run">شغّل السكريبت وبدّل الأرقام</h2>
+<pre dir="ltr"><code>python soma.py</code></pre>
+<p>لازم يبانلك المجموع في سطر واحد. عاود افتح الملف بـ nano soma.py وبدّل الرقمين وشغّل من جديد، هكذا تولي عندك آلة حاسبة صغيرة تاعك. الخطوة الجاية الطبيعية هي تخلي السكريبت يسقسيك على الأرقام كل مرة بدل ما تبدل الكود، وتتعلمها من وثائق بايثون الرسمية في المصادر تحت. وقبل ما تثبّت مكتبات زيادة، دير نسخة احتياطية لبيئتك كما في <a href="termux-backup-restore-full.html">شرح النسخ الاحتياطي الكامل لـ Termux</a>.</p>
+<h2 id="errors">أخطاء شائعة وحلولها</h2>
+<ul>
+<li><strong>الأمر ما تعرفش عليه:</strong> غالبا التثبيت ما كملش ولا غلقت Termux في النص. عاود pkg install python وخليه يكمل، وإذا بانلك خطأ آخر شوف <a href="termux-common-errors-fixes.html">أخطاء Termux الشائعة وحلولها</a>.</li>
+<li><strong>خطأ في الكود:</strong> بايثون حساس للمسافات والأقواس. قارن سطرك بالكود الفوق حرف بحرف، خاصة الأقواس وعلامات التنصيص.</li>
+<li><strong>المكتبة ما تثبتتش بـ pip:</strong> بعض المكتبات الثقيلة تحتاج حزم خاصة بـ Termux، ثبّتها بـ pkg بدل pip إذا توفرت، وما تستعملش مكتبات من مصادر مجهولة.</li>
+<li><strong>ما تنسخش سكريبتات من عند أي واحد وتشغلها:</strong> اقرا الكود قبل ما تشغلو، خاصة إذا يطلب صلاحيات ولا يتصل بالأنترنت.</li>
+</ul>
+<p>الخلاصة: ثلاثة أوامر للتثبيت، ملف صغير، وأمر واحد للتشغيل. من هنا تقدر تبني أدواتك بنفسك في هاتفك، خطوة بخطوة وبلا حاسوب.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://wiki.termux.com/wiki/Package_Management" target="_blank" rel="noopener">وثائق Termux الرسمية: إدارة الحزم وأمر pkg</a></li>
+<li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">وثائق بايثون الرسمية: الدرس التعليمي للمبتدئين</a></li>
+</ul>
+<div class="cta-box"><h2>حاب فريق ذكاء اصطناعي يخدم معاك في تجارتك؟</h2><p>تجربة الفريق بـ 2500 دينار جزائري، وصفحة هبوط مع فيديو بـ 3000 دينار جزائري.</p><p><a class="btn btn-gold" href="../index.html#services">شوف الخدمات</a> <a class="btn btn-outline" href="../articles.html">كل الشروحات والمقالات والأخبار</a></p></div>
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script></body></html>
