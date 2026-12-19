@@ -20,6 +20,7 @@
 <meta name="twitter:description" content="طابور تأكيد يدوي ومحلي في متصفحك، بلا خادم وبلا إرسال تلقائي.">
 <meta name="twitter:image" content="https://nexoravario.github.io/confirmation-assistant/cover.svg">
 <meta name="theme-color" content="#0b3d2e">
+<meta name="nexoravario-version" content="2026-12-19">
 <style>
   :root{color-scheme:light dark;--line:#8886;--accent:#0a7d4f;--warn:#b3261e;--ink:#14231c;--paper:#f6f8f6;--card:#ffffff;--soft:#e8f3ec;--deep:#0b3d2e;--gold:#f2c14e}
   @media(prefers-color-scheme:dark){:root{--warn:#ff8a80;--ink:#eef6f1;--paper:#0c1712;--card:#14231c;--soft:#1a2f25;--line:#ffffff33}}
@@ -98,12 +99,13 @@
   </header>
 
   <section class="hero">
-    <span class="eyebrow">نسخة تجريبية محلية</span>
+    <span class="eyebrow">نسخة تجريبية محلية — تحديث 2026-12-19</span>
     <h1>مساعد التأكيد والمتابعة لطلبات الدفع عند الاستلام</h1>
     <p class="lead">طابور واحد يوريك شكون مستحق مكالمة الآن، واش تقول في المكالمة، ووين وصلت كل محاولة. الأداة تخدم يدويا في متصفحك: انت تتصل، انت تقرر، وانت تسجل النتيجة.</p>
     <div class="actions">
       <a class="btn primary" href="#tool">جرّب الطابور الآن</a>
       <a class="btn" href="#limits">اقرا الحدود والخصوصية</a>
+      <a class="btn" href="../merchant-dashboard/">افتح لوحة التاجر</a>
     </div>
     <img src="cover.svg" width="1200" height="675" alt="مساعد التأكيد والمتابعة: مستحق الآن، نص المكالمة، أرقام مكررة ونسخة احتياطية">
   </section>
@@ -134,6 +136,7 @@
     <p id="msg" role="status" aria-live="polite"></p>
 
     <!-- الطابور قبل نموذج الإضافة: التاجر يفتح الصفحة باش يتصل بالمستحقين، ماشي باش يعمر نموذج -->
+    <label>ابحث بالهاتف ولا الاسم ولا المنتج ولا الحالة<input id="queueSearch" type="search" autocomplete="off" placeholder="مثال: امين حذاء، 0550…، ملغي السعر"></label>
     <div id="queue"></div>
 
     <form id="addForm">
@@ -141,11 +144,11 @@
       <label>النوع
         <select name="type"><option value="order">طلب COD</option><option value="appointment">موعد خدمة</option></select>
       </label>
-      <label>الاسم<input name="name" required autocomplete="off"></label>
+      <label>الاسم<input name="name" required maxlength="200" autocomplete="off"></label>
       <label>الهاتف<input name="phone" dir="ltr" required inputmode="tel" placeholder="05xxxxxxxx" autocomplete="off"></label>
-      <label>المنتج ولا الخدمة<input name="title" required autocomplete="off"></label>
+      <label>المنتج ولا الخدمة<input name="title" required maxlength="300" autocomplete="off"></label>
       <label>المجموع الكامل مع التوصيل (دينار جزائري)<input name="total" type="number" min="0" step="1" value="0"></label>
-      <label>تفاصيل (العنوان، Stop desk، ملاحظة)<input name="details" autocomplete="off"></label>
+      <label>تفاصيل (العنوان، Stop desk، ملاحظة)<input name="details" maxlength="1000" autocomplete="off"></label>
       <label>وقت الاتصال (اختياري — خليه فارغ للمستحق الآن)<input name="nextCallAt" type="datetime-local"></label>
       <button class="btn primary" type="submit">زيد للطابور</button>
     </form>

@@ -1,6 +1,6 @@
 // واجهة هاتف RTL مستقلة لمساعد التأكيد — يدوية برك: ما تتصل، ما تبعث، ما تربط توصيل.
 // الحفظ في localStorage متاع هذا المتصفح برك + تصدير/استيراد نسخة احتياطية؛ ما كاش خادم.
-import { TYPES, STATUSES, REASONS, NEXT_OUTCOMES, createItem, recordAttempt, dueQueue, duplicatePhones, metrics, whatsappLink, callScript } from "./core.js";
+import { TYPES, STATUSES, REASONS, NEXT_OUTCOMES, createItem, recordAttempt, undoLastAttempt, removeItem, dueQueue, dueSignature, sortedRest, nextUpcoming, duplicatePhones, metrics, whatsappLink, callScript, filterItems } from "./core.js";
 import { serializeBackup, parseBackup, saveItems, loadItems, clearItems } from "./storage.js";
 
 export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -11,10 +11,21 @@ const fmtWhen = (iso) => (iso ? new Date(iso).toLocaleString("ar-DZ", { dateStyl
 export function metricsHtml(items) {
   const m = metrics(items);
   const card = (label, value) => `<div class="stat"><span>${label}</span><strong>${value}</strong></div>`;
-  return [
+  // النسبة مع أساسها «50% (1/2)»: التاجر يشوف على واش تحسبت، وكي ما تحسم
+  // حتى واحد تبان «—» ماشي 0% اللي تخليه يحسب الخدمة خاسرة وهي مازال ما بداتش.
+  const rate = (r, num, base) => (base ? `${pct(r)} (${num}/${base})` : "—");
+  const cards = [
     card("الكل", m.total), card("يستنى التأكيد", m.pending), card("محاولات", m.attempts),
-    card("نسبة التأكيد", pct(m.confirmationRate)), card("نسبة التسليم", pct(m.deliveryRate)), card("نسبة الرجوع", pct(m.returnRate)),
-  ].join("");
+    card("نسبة التأكيد — المحسومين برك", rate(m.confirmationRate, m.confirmed, m.confirmationBase)),
+    card("نسبة التسليم — المكمّلين برك", rate(m.deliveryRate, m.delivered, m.deliveryBase)),
+    card("نسبة الرجوع — المكمّلين برك", rate(m.returnRate, m.returned, m.deliveryBase)),
+  ];
+  // ملخص أسباب الخسارة يبان غير كي كاين ملغي/راجع: التاجر يشوف واش يصلح أولا
+  if (m.lossReasons.length) {
+    const list = m.lossReasons.map((r) => `${esc(r.reason)}: ${r.count} (${pct(r.share)})`).join(" · ");
+    cards.push(`<div class="stat wide"><span>أسباب الإلغاء والرجوع — من بياناتك انت برك</span><strong>${list}</strong></div>`);
+  }
+  return cards.join("");
 }
 
 export function duplicatesHtml(items) {
@@ -25,19 +36,40 @@ export function duplicatesHtml(items) {
 
 export const ALL_OUTCOMES = ["confirmed", "unreachable", "cancelled", "delivered", "returned"];
 
-export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES) {
+// deletable=false يخفي زر المسح: لوحة التاجر تخفيه على العنصر المرتبط بطلب
+// موجود، خاطر مسحو من الطابور برك ترجعو المزامنة ولا تكسر حالة الطلب.
+export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = true) {
   // غير النتائج اللي تسمح بيها حالة العنصر (NEXT_OUTCOMES) وتسمح بيها الجهة
   // العارضة معا: البطاقة النهائية ما فيهاش أزرار نتيجة تتضغط بالغالط.
   const allowed = (NEXT_OUTCOMES[item.status] || []).filter((s) => allowedOutcomes.includes(s));
   const outcomes = allowed
     .map((s) => `<button type="button" class="btn outcome" data-action="${s}" data-id="${esc(item.id)}">${STATUSES[s]}</button>`).join("");
   const reasons = REASONS.map((r) => `<option value="${esc(r)}">${r ? esc(r) : "السبب (اختياري)"}</option>`).join("");
+  // التراجع يبان غير كي آخر نتيجة هي الحالة الحالية: ضغطة غالطة على نتيجة
+  // نهائية تتصلح، بصح تبديل جا من المزامنة ما يتكتبش فوقو من هنا.
+  const last = item.attempts[item.attempts.length - 1];
+  const undo = last && last.outcome === item.status
+    ? `<div class="row"><button type="button" class="btn" data-undo="${esc(item.id)}" aria-label="ارجع على آخر نتيجة لـ${esc(item.name)}">ارجع على آخر نتيجة (${esc(STATUSES[last.outcome])})</button></div>`
+    : "";
+  // وقت ونتيجة آخر محاولة كانو يتسجلو وما يبانوش (العدد برك): التاجر ما يعرفش
+  // وقتاش اتصل آخر مرة فيعاود يتصل في نفس الساعة ولا يحسب روحو ما اتصلش أصلا.
+  const lastNote = last
+    ? ` · آخر محاولة: ${esc(STATUSES[last.outcome] || last.outcome)}${Number.isNaN(Date.parse(last.at)) ? "" : ` — ${esc(fmtWhen(last.at))}`}`
+    : "";
+  // «ما ردش» يتكرر بلا حد: البطاقة كانت تعرض العدد برك، والتاجر يعاود يتصل
+  // بنفس الطريقة ولا يخلي العنصر معلقا للأبد. من 3 محاولات بلا رد نطلبو منو
+  // يقرر بنفسو (وقت مختلف/واتساب يدوي/إلغاء) — ما يتلغى حتى شيء وحدو.
+  const noAnswer = item.attempts.filter((a) => a.outcome === "unreachable").length;
+  const noAnswerNote = noAnswer >= 3 && ["pending", "unreachable"].includes(item.status)
+    ? `<p class="warn">تنبيه: ما ردش في ${noAnswer} محاولات — قبل ما تعاود تتصل قرر: وقت مختلف، واتساب يدوي، ولا إلغاء بسبب «ما ردش». ما يتبدل حتى شيء وحدو.</p>`
+    : "";
   return `<article class="card" data-card="${esc(item.id)}">
     <header><strong>${esc(item.name)}</strong><span class="badge">${esc(TYPES[item.type])} · ${esc(STATUSES[item.status])}</span></header>
     <p>${esc(item.title)} — ${esc(fmtTotal(item.total))}</p>
     ${item.details ? `<p class="muted">${esc(item.details)}</p>` : ""}
     <p class="muted" dir="ltr">${esc(item.phone)}</p>
-    <p class="muted">المحاولات: ${item.attempts.length}${item.nextCallAt ? ` · الرجوع: ${esc(fmtWhen(item.nextCallAt))}` : ""}${item.reason ? ` · السبب: ${esc(item.reason)}` : ""}</p>
+    <p class="muted">المحاولات: ${item.attempts.length}${lastNote}${item.nextCallAt ? ` · الرجوع: ${esc(fmtWhen(item.nextCallAt))}` : ""}${item.reason ? ` · السبب: ${esc(item.reason)}` : ""}</p>
+    ${noAnswerNote}
     <div class="row">
       <a class="btn primary" href="tel:${esc(item.phone)}" aria-label="اتصال بـ${esc(item.name)}">اتصال</a>
       <a class="btn" href="${esc(whatsappLink(item))}" target="_blank" rel="noopener" aria-label="واتساب يدوي لـ${esc(item.name)}">واتساب يدوي</a>
@@ -50,22 +82,35 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES) {
     ${allowed.length ? `<label>السبب<select data-reason="${esc(item.id)}" aria-label="سبب نتيجة ${esc(item.name)}">${reasons}</select></label>
     ${allowed.includes("unreachable") ? `<label>وقت الرجوع إذا ما ردش<input type="datetime-local" data-callback="${esc(item.id)}" aria-label="وقت رجوع ${esc(item.name)} إذا ما ردش"></label>` : ""}
     <div class="row wrap" role="group" aria-label="نتيجة محاولة ${esc(item.name)}">${outcomes}</div>`
-    : `<p class="muted">حالة نهائية في طابور التأكيد — ما تتبدلش من هنا.</p>`}
+    : `<p class="muted">حالة نهائية في طابور التأكيد — ما تتبدلش بنتيجة جديدة من هنا.</p>`}
+    ${undo}
+    ${deletable ? `<div class="row"><button type="button" class="btn" data-remove="${esc(item.id)}" aria-label="امسح عنصر ${esc(item.name)} من الطابور">امسح هذا العنصر</button></div>` : ""}
   </article>`;
 }
 
 // outcomesFor(item) يخلي اللوحة تحبس نتائج التسليم/الرجوع على الطلبات المرتبطة بيها،
 // خاطر حالة الشحن والتسليم والمخزون والربح تتبدل من قائمة الطلبات برك.
 // headingLevel: المساعد المستقل h2، وداخل لوحة التاجر الطابور تحت h2 متاع اللوحة فيولي h3.
-export function queueHtml(items, now = new Date(), outcomesFor = () => ALL_OUTCOMES, headingLevel = 2) {
+export function queueHtml(items, now = new Date(), outcomesFor = () => ALL_OUTCOMES, headingLevel = 2, query = "", canDelete = () => true) {
   const h = headingLevel === 3 ? "h3" : "h2";
-  const due = dueQueue(items, now);
+  const searching = String(query ?? "").trim() !== "";
+  const shown = filterItems(items, query);
+  const due = dueQueue(shown, now);
   const dueIds = new Set(due.map((i) => i.id));
-  const rest = items.filter((i) => !dueIds.has(i.id));
+  // الباقي مرتب بالمكالمة الأقرب أولا والنهائي آخر حاجة، ماشي بترتيب الإدخال
+  const rest = sortedRest(shown.filter((i) => !dueIds.has(i.id)));
+  // كي ما كاش مستحق، التاجر يعرف المكالمة الجاية وقتاش بلا ما يقلب كل البطاقات
+  const next = due.length ? null : nextUpcoming(shown, now);
+  const nextNote = next
+    ? `<p class="muted">${searching ? "المكالمة الجاية في نتائج البحث" : "المكالمة الجاية"}: ${esc(next.name)} — ${esc(fmtWhen(next.nextCallAt))}.</p>`
+    : "";
   const section = (title, list, empty) =>
-    `<section><${h}>${title} (${list.length})</${h}>${list.length ? list.map((i) => itemCardHtml(i, outcomesFor(i))).join("") : `<p class="muted">${empty}</p>`}</section>`;
-  return section("مستحق الآن — اتصل بهذو أولا", due, "ما كاش حتى واحد مستحق الآن.")
-    + section("الباقي", rest, "ما كاش عناصر أخرى.");
+    `<section><${h}>${title} (${list.length})</${h}>${list.length ? list.map((i) => itemCardHtml(i, outcomesFor(i), canDelete(i))).join("") : `<p class="muted">${empty}</p>`}</section>`;
+  // البحث يصفّي العرض برك: الإحصائيات وتنبيه التكرار يبقاو على كل العناصر
+  const note = searching ? `<p class="muted">نتائج البحث: ${shown.length} من ${items.length} — امسح البحث باش تشوف الكل.</p>` : "";
+  const emptyDue = searching && !shown.length ? "ما لقينا حتى عنصر يطابق البحث." : "ما كاش حتى واحد مستحق الآن.";
+  return note + nextNote + section("مستحق الآن — اتصل بهذو أولا", due, emptyDue)
+    + section("الباقي", rest, searching ? "ما كاش نتائج أخرى في البحث." : "ما كاش عناصر أخرى.");
 }
 
 // نسخ نص المكالمة: writeText تجي من المتصفح (clipboard) ولا خيالية في الاختبار.
@@ -75,6 +120,16 @@ export async function copyCallScript(item, writeText) {
   const text = callScript(item);
   await writeText(text);
   return text;
+}
+
+// التحديث التلقائي كي يولي واحد مستحق ما لازمش يمسح خدمة التاجر في نصها:
+// سبب مختار، وقت رجوع معمر، نص مكالمة مفتوح، ولا تركيز داخل الطابور —
+// التحديث يتأجل للتوقيت الجاي (التوقيع يبقى قديم) ماشي يضيع ما عمرو.
+export function queueBusy(root, active = null) {
+  if (!root) return false;
+  if (active && root.contains?.(active)) return true;
+  if (root.querySelector?.("details.script[open]")) return true;
+  return [...(root.querySelectorAll?.("[data-reason],[data-callback]") || [])].some((el) => el.value);
 }
 
 export const demoItems = (now = new Date()) => [
@@ -87,13 +142,39 @@ export const demoItems = (now = new Date()) => [
 if (typeof document !== "undefined" && document.querySelector("#addForm")) {
   const loaded = loadItems(localStorage);
   let items = loaded.items;
+  let query = "";
+  let lastDueSig = null;
   const $ = (s) => document.querySelector(s);
+  // التوقيع على المعروض برك (بعد البحث): مستحق خارج البحث ما يعاودش الرسم بلا فايدة
+  const sigNow = () => dueSignature(filterItems(items, query));
   const render = (msg = "") => {
     $("#stats").innerHTML = metricsHtml(items);
     $("#dups").innerHTML = duplicatesHtml(items);
-    $("#queue").innerHTML = queueHtml(items);
+    $("#queue").innerHTML = queueHtml(items, new Date(), undefined, 2, query);
+    lastDueSig = sigNow();
     $("#msg").textContent = msg;
   };
+  // حقل البحث خارج #queue: الكتابة تعاود عرض الطابور برك، التركيز ما يضيعش
+  $("#queueSearch").addEventListener("input", (e) => {
+    query = e.target.value;
+    $("#queue").innerHTML = queueHtml(items, new Date(), undefined, 2, query);
+    lastDueSig = sigNow();
+  });
+  // الصفحة تبقى مفتوحة ووقت الرجوع يفوت: كل 30 ثانية (وعند الرجوع للصفحة
+  // بعد ما كانت في الخلفية، وين المؤقتات تتباطأ في الهاتف) نتحققو من
+  // المستحقين ونعاودو عرض الطابور غير كي تبدلو، ونتأجلو كي التاجر في نص خدمة.
+  const refreshDue = () => {
+    const sig = sigNow();
+    if (sig === lastDueSig) return;
+    if (queueBusy($("#queue"), document.activeElement)) return;
+    lastDueSig = sig;
+    $("#queue").innerHTML = queueHtml(items, new Date(), undefined, 2, query);
+    const n = dueQueue(filterItems(items, query)).length;
+    if (n && !$("#msg").textContent.includes("⚠"))
+      $("#msg").textContent = `ولى عندك ${n} مستحق الآن — اتصل بهذو أولا.`;
+  };
+  setInterval(refreshDue, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshDue(); });
   // كل تغيير يتسجل محليا؛ إذا التخزين رفض (ممتلئ/محظور) نقولوها صراحة ماشي بصمت.
   const persist = (msg) => {
     try { saveItems(localStorage, items); render(msg); }
@@ -121,6 +202,29 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
         await copyCallScript(item, navigator.clipboard?.writeText?.bind(navigator.clipboard));
         $("#msg").textContent = "تنسخ نص المكالمة — الصقو وين تحب، والاتصال يبقى بيدك.";
       } catch { $("#msg").textContent = "النسخ ما خدمش في هذا المتصفح — افتح نص المكالمة وانسخو بيدك."; }
+      return;
+    }
+    const undoBtn = e.target.closest("[data-undo]");
+    if (undoBtn) {
+      const item = items.find((i) => i.id === undoBtn.dataset.undo);
+      if (!item) return;
+      const last = item.attempts[item.attempts.length - 1];
+      if (!confirm(`ترجع على آخر نتيجة (${STATUSES[last?.outcome] || ""}) متاع ${item.name}؟ المحاولة تتمسح والحالة ترجع كيما كانت قبلها.`)) return;
+      try {
+        items = items.map((i) => (i.id === item.id ? undoLastAttempt(i) : i));
+        persist("تراجعت على آخر نتيجة وتسجل محليا.");
+      } catch (err) { render(err.message); }
+      return;
+    }
+    const removeBtn = e.target.closest("[data-remove]");
+    if (removeBtn) {
+      const item = items.find((i) => i.id === removeBtn.dataset.remove);
+      if (!item) return;
+      if (!confirm(`تمسح عنصر ${item.name} (${item.phone}) من الطابور؟ ما يرجعش إلا بنسخة احتياطية مصدّرة.`)) return;
+      try {
+        items = removeItem(items, item.id);
+        persist("تمسح العنصر من الطابور وتسجل محليا.");
+      } catch (err) { render(err.message); }
       return;
     }
     const btn = e.target.closest("[data-action]");

@@ -1,0 +1,23 @@
+.compact{padding-top:24px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}.row{border-top:1px solid var(--line);padding:14px 0}.row h3{margin:0}.meta{color:var(--muted)}.status{display:inline-block;padding:1px 10px;border-radius:999px;background:#14365a}.danger{color:#fecdd3}.row .actions{align-items:center}.row select{width:auto;min-width:140px}@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+/* طابور التأكيد المدمج: بطاقات المساعد داخل اللوحة، هاتف أولا وأهداف لمس 48px من .btn */
+#confirmPanel .stat strong{display:block;font-size:1.35rem}
+#confirmPanel .stat.wide{grid-column:1/-1;overflow-wrap:anywhere}
+#confirmPanel .stat.wide strong{font-size:1rem}
+#confirmPanel .muted{color:var(--muted)}
+#confirmPanel .warn{color:var(--bad);border:1px solid var(--bad);border-radius:10px;padding:10px 12px}
+#confirmPanel .card{margin:10px 0;padding:14px}
+#confirmPanel .card header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0}
+#confirmPanel .card label{display:block;margin:8px 0}
+#confirmPanel .row{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:8px 0}
+#confirmPanel .row .btn{flex:1}
+#confirmQueue h3{font-size:1.1rem;margin:18px 0 6px}
+#confirmPanel details.script summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+#confirmPanel details.script ol{margin:4px 0 8px;padding-inline-start:24px}
+#confirmPanel details.script .btn{width:100%}
+.sr-only{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#confirmImport:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px}
+
+#confirmPanel .card,.row,.meta{overflow-wrap:anywhere}
+#confirmPanel .row.wrap .btn{flex:1 1 30%}
+label:has(>input.sr-only:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+#confirmPanel{scroll-margin-top:12px}

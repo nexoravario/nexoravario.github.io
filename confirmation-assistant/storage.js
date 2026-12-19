@@ -1,6 +1,6 @@
 // حفظ محلي ونسخة احتياطية لمساعد التأكيد — في متصفح المستعمل برك، ما كاش خادم.
 // الاستيراد ذرّي: أي عنصر غالط يرفض الملف كامل وما يمسش البيانات الحالية.
-import { TYPES, STATUSES, REASONS, normalizePhone } from "./core.js";
+import { TYPES, STATUSES, REASONS, FIELD_LIMITS, normalizePhone } from "./core.js";
 
 export const STORAGE_KEY = "nexora-confirmation-assistant:v1";
 export const CORRUPT_KEY = STORAGE_KEY + ":corrupt";
@@ -34,16 +34,28 @@ export function validateItem(raw) {
     if (!a || typeof a !== "object" || !STATUSES[a.outcome] || a.outcome === "pending") bad("النسخة غير صالحة: محاولة");
     const r = a.reason ?? "";
     if (!REASONS.includes(r)) bad("النسخة غير صالحة: سبب محاولة");
-    return { at: isoOrNull(a.at, "وقت محاولة") ?? bad("النسخة غير صالحة: وقت محاولة"), outcome: a.outcome, reason: r };
+    const attempt = { at: isoOrNull(a.at, "وقت محاولة") ?? bad("النسخة غير صالحة: وقت محاولة"), outcome: a.outcome, reason: r };
+    // حالة ما قبل النتيجة (للتراجع): تتقبل مدققة إذا موجودة، والنسخ القديمة
+    // بلا بيها تبقى صالحة والتراجع يستنتج الحالة من المحاولة اللي قبلها.
+    if (a.prevStatus !== undefined) {
+      if (!STATUSES[a.prevStatus]) bad("النسخة غير صالحة: حالة قبل النتيجة");
+      attempt.prevStatus = a.prevStatus;
+    }
+    if (a.prevReason !== undefined) {
+      if (!REASONS.includes(a.prevReason)) bad("النسخة غير صالحة: سبب قبل النتيجة");
+      attempt.prevReason = a.prevReason;
+    }
+    if (a.prevNextCallAt !== undefined) attempt.prevNextCallAt = isoOrNull(a.prevNextCallAt, "وقت رجوع قبل النتيجة");
+    return attempt;
   });
   return {
-    id: str(raw.id, "المعرف", 100),
+    id: str(raw.id, "المعرف", FIELD_LIMITS.id),
     type: raw.type,
-    name: str(raw.name, "الاسم", 200),
+    name: str(raw.name, "الاسم", FIELD_LIMITS.name),
     phone: normalizePhone(raw.phone), // يرمي إذا الرقم ماشي جزائري صحيح
-    title: str(raw.title, "الطلب أو الخدمة", 300),
+    title: str(raw.title, "الطلب أو الخدمة", FIELD_LIMITS.title),
     total,
-    details: typeof raw.details === "string" ? raw.details.trim().slice(0, 1000) : "",
+    details: raw.details === undefined ? "" : typeof raw.details === "string" && raw.details.trim().length <= FIELD_LIMITS.details ? raw.details.trim() : bad("النسخة غير صالحة: التفاصيل"),
     status: raw.status,
     attempts,
     nextCallAt: isoOrNull(raw.nextCallAt, "وقت الرجوع"),

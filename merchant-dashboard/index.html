@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التاجر وطابور التأكيد | NexoraVario</title><meta name="description" content="لوحة تاجر محلية تجريبية: منتجات ومخزون وطلبات وطابور تأكيد يدوي في متصفحك، بلا خادم وبلا إرسال تلقائي وبلا ربط توصيل."><link rel="canonical" href="https://nexoravario.github.io/merchant-dashboard/"><meta name="nexoravario-version" content="2026-12-19"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/dashboard.css"></head>
+<body><main class="wrap"><header><a class="brand" href="../"><img src="assets/logo.svg" alt=""><span>NexoraVario<small>لوحة تاجر محلية</small></span></a></header>
+<section class="hero compact"><p class="eyebrow">نسخة تجريبية محلية 2026-12-19 — ماشي منصة خدامة على الإنترنت</p><h1>طلباتك ومخزونك وربحك في بلاصة وحدة</h1>
+<p class="note"><strong>البيانات تبقى في هذا المتصفح برك.</strong> ما كاش خادم، حسابات، مزامنة، ربط شركات توصيل، دفع، ولا تتبع حقيقي. أسعار التوصيل يدخلها التاجر. صدّر CSV للنسخة الاحتياطية.</p>
+<p class="actions"><a class="btn primary" id="dueJump" href="#confirmPanel">طابور التأكيد</a><a class="btn" href="../confirmation-assistant/">مساعد التأكيد وحدو</a></p></section>
+<section id="stats" class="stats" aria-label="الملخص"></section>
+<p id="msg" class="errors" role="status" aria-live="polite"></p>
+<section class="panel"><h2>1. المنتجات والمخزون</h2><form id="productForm" class="fields">
+<label>المنتج<input name="name" required></label><label>سعر البيع<input name="price" type="number" min="0" required></label>
+<label>التكلفة<input name="cost" type="number" min="0" value="0"></label><label>المخزون الأساسي<input name="stock" type="number" min="0" step="1" required></label>
+<button class="btn primary">زيد منتج</button></form><div id="products"></div></section>
+<section class="panel"><h2>2. سعر التوصيل حسب الولاية</h2><p class="hint">ما عندناش أسعار مفترضة. دخل السعر اللي تخدم بيه انت.</p>
+<form id="feeForm" class="fields"><label>الولاية<select name="wilaya" id="feeWilaya"></select></label><label>السعر<input name="fee" type="number" min="0" required></label><button class="btn">احفظ السعر</button></form><div id="fees"></div></section>
+<section class="panel"><h2>3. طلب جديد</h2><form id="orderForm" class="fields">
+<label>الزبون<input name="customer" required></label><label>الهاتف<input name="phone" dir="ltr" inputmode="tel" placeholder="05xxxxxxxx" required></label>
+<label>المنتج<select name="productId" id="orderProduct" required></select></label><label>الكمية<input name="quantity" type="number" min="1" step="1" value="1"></label>
+<label>الولاية<select name="wilaya" id="orderWilaya"></select></label><label>البلدية<input name="commune"></label>
+<label>تكلفة الإعلان للطلب<input name="adCost" type="number" min="0" value="0"></label><label>سعر الرجوع إذا رجع<input name="returnFee" type="number" min="0" value="0"></label>
+<label>مصاريف أخرى<input name="otherCost" type="number" min="0" value="0"></label><label>ملاحظة<input name="notes"></label>
+<button class="btn primary">زيد الطلب</button></form></section>
+<section class="panel" id="confirmPanel"><h2>4. طابور التأكيد والمتابعة</h2>
+<p class="hint"><strong>يدوي ومحلي برك:</strong> ما يتصل، ما يبعث واتساب وحدو، ما يربط شركات توصيل. كل طلب جديد تزيدو فوق يدخل هنا وحدو بالمجموع الكامل، وكي تأكدو ولا تلغيه من هنا حالة الطلب تتبدل معاه. الشحن والتسليم والرجوع يتبدلو من قائمة الطلبات لتحت برك. الطابور يتسجل في هذا المتصفح برك (نفس حفظ مساعد التأكيد) — صدّر نسخة احتياطية بانتظام واحفظها في بلاصة آمنة، فيها أرقام زبائنك.</p>
+<div id="confirmStats" class="stats" aria-label="ملخص التأكيد من بياناتك انت برك"></div>
+<div id="confirmDups"></div>
+<p id="confirmMsg" class="errors" role="status" aria-live="polite"></p>
+<label>ابحث في الطابور بالهاتف ولا الاسم ولا المنتج ولا الحالة<input id="confirmSearch" type="search" autocomplete="off" placeholder="مثال: امين حذاء، 0550…، ملغي السعر"></label>
+<div id="confirmQueue"></div>
+<form id="confirmAddForm" class="fields">
+<label>النوع<select name="type"><option value="appointment">موعد خدمة</option><option value="order">طلب COD خارج اللوحة</option></select></label>
+<label>الاسم<input name="name" required maxlength="200" autocomplete="off"></label>
+<label>الهاتف<input name="phone" dir="ltr" required inputmode="tel" placeholder="05xxxxxxxx" autocomplete="off"></label>
+<label>المنتج ولا الخدمة<input name="title" required maxlength="300" autocomplete="off"></label>
+<label>المجموع الكامل مع التوصيل (دينار جزائري)<input name="total" type="number" min="0" step="1" value="0"></label>
+<label>تفاصيل (العنوان، Stop desk، ملاحظة)<input name="details" maxlength="1000" autocomplete="off"></label>
+<label>وقت الاتصال (اختياري — خليه فارغ للمستحق الآن)<input name="nextCallAt" type="datetime-local"></label>
+<button class="btn primary">زيد للطابور</button></form>
+<div class="actions"><button class="btn" id="confirmExport" type="button">صدّر نسخة الطابور</button>
+<input id="confirmImport" type="file" accept=".json,application/json" class="sr-only"><label class="btn" for="confirmImport">استورد نسخة الطابور</label>
+<a class="btn" href="../confirmation-assistant/">افتح مساعد التأكيد وحدو</a></div>
+</section>
+<section class="panel"><h2>الطلبات</h2><div class="actions"><button class="btn" id="export">تصدير CSV</button><label class="btn">استيراد CSV<input id="import" type="file" accept=".csv,text/csv" class="sr-only"></label><button class="btn" id="demo">بيانات تجريبية خيالية</button><button class="btn danger" id="clear">امسح البيانات المحلية</button></div>
+<p class="hint">الربح: المُسلّم = (السعر − التكلفة) × الكمية − الإعلان والمصاريف. التوصيل ما يتحسبش ربح. الراجع = خسارة الرجوع والإعلان والمصاريف.</p><div id="orders"></div></section>
+<footer>نموذج محلي للتجربة. ما يبعث حتى طلب وحدو؛ رابط واتساب يفتح برك رسالة واجدة وانت تقرر تبعثها.</footer></main>
+<script type="module" src="src/dashboard.js"></script></body></html>

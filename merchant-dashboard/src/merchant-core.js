@@ -1,0 +1,79 @@
+// Local-only merchant dashboard core. No server, accounts, delivery API or payments.
+export const WILAYAS=[[1,"أدرار"],[2,"الشلف"],[3,"الأغواط"],[4,"أم البواقي"],[5,"باتنة"],[6,"بجاية"],[7,"بسكرة"],[8,"بشار"],[9,"البليدة"],[10,"البويرة"],[11,"تمنراست"],[12,"تبسة"],[13,"تلمسان"],[14,"تيارت"],[15,"تيزي وزو"],[16,"الجزائر"],[17,"الجلفة"],[18,"جيجل"],[19,"سطيف"],[20,"سعيدة"],[21,"سكيكدة"],[22,"سيدي بلعباس"],[23,"عنابة"],[24,"قالمة"],[25,"قسنطينة"],[26,"المدية"],[27,"مستغانم"],[28,"المسيلة"],[29,"معسكر"],[30,"ورقلة"],[31,"وهران"],[32,"البيض"],[33,"إليزي"],[34,"برج بوعريريج"],[35,"بومرداس"],[36,"الطارف"],[37,"تندوف"],[38,"تيسمسيلت"],[39,"الوادي"],[40,"خنشلة"],[41,"سوق أهراس"],[42,"تيبازة"],[43,"ميلة"],[44,"عين الدفلى"],[45,"النعامة"],[46,"عين تموشنت"],[47,"غرداية"],[48,"غليزان"],[49,"تيميمون"],[50,"برج باجي مختار"],[51,"أولاد جلال"],[52,"بني عباس"],[53,"عين صالح"],[54,"عين قزام"],[55,"تقرت"],[56,"جانت"],[57,"المغير"],[58,"المنيعة"]];
+export const STATUSES={new:"جديد",confirmed:"مؤكد",shipped:"مشحون",delivered:"مُسلّم",returned:"راجع",cancelled:"ملغي"};
+export const TRANSITIONS={new:["confirmed","cancelled"],confirmed:["shipped","cancelled"],shipped:["delivered","returned"],delivered:["returned"],returned:[],cancelled:[]};
+const num=(v,label,{int=false,min=0}={})=>{if(typeof v!=="number"||!Number.isFinite(v)||v<min||(int&&!Number.isInteger(v)))throw new Error(label+" غير صحيح");return v};
+const str=(v,label)=>{if(typeof v!=="string"||!v.trim())throw new Error(label+" لازم");return v.trim()};
+// نفس تطبيع مساعد التأكيد: أرقام عربية (٠٥٥٠…) و+213 (0)5… و2135… تتقبل،
+// والتحقق يبقى صارم (5/6/7 + 8 أرقام) باش طلب اللوحة وطابور التأكيد يتطابقو.
+export function normalizePhone(v){
+ const c=String(v??"")
+  .replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660))
+  .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6f0))
+  .replace(/[\s()./-]/g,"");
+ const m=/^(?:(?:\+213|00213|213)0?|0)([567]\d{8})$/.exec(c);
+ if(!m)throw new Error("رقم هاتف جزائري غير صحيح");return "+213"+m[1];
+}
+export function createProduct(x={}){return{id:str(x.id||crypto.randomUUID(),"المعرف"),name:str(x.name,"اسم المنتج"),price:num(x.price,"السعر"),cost:num(x.cost??0,"التكلفة"),stock:num(x.stock,"المخزون",{int:true})}}
+export function createOrder(x,product,fees={}){
+ if(!product)throw new Error("المنتج ما كاش");
+ const wilaya=num(x.wilaya,"الولاية",{int:true,min:1}); if(wilaya>58)throw new Error("الولاية غير صحيحة");
+ const deliveryFee=x.deliveryFee??fees[wilaya]; if(deliveryFee===undefined)throw new Error("دخل سعر توصيل هذي الولاية أولا");
+ const status=x.status||"new"; if(!STATUSES[status])throw new Error("الحالة غير صحيحة");
+ return{id:str(x.id||crypto.randomUUID(),"المعرف"),customer:str(x.customer,"اسم الزبون"),phone:normalizePhone(x.phone),productId:product.id,productName:product.name,quantity:num(x.quantity??1,"الكمية",{int:true,min:1}),wilaya,commune:String(x.commune||"").trim(),status,unitPrice:num(x.unitPrice??product.price,"السعر"),unitCost:num(x.unitCost??product.cost,"التكلفة"),deliveryFee:num(deliveryFee,"التوصيل"),returnFee:num(x.returnFee??0,"سعر الرجوع"),adCost:num(x.adCost??0,"الإعلان"),otherCost:num(x.otherCost??0,"مصاريف أخرى"),notes:String(x.notes||"")};
+}
+export function transition(order,next){if(!(TRANSITIONS[order.status]||[]).includes(next))throw new Error("تبديل حالة غير مسموح");return{...order,status:next}}
+// Stock entered is base stock. Confirmed/shipped reserve it, delivered consumes it.
+// New/cancelled/returned do not consume it. Editing base stock is merchant's responsibility.
+export function availableStock(product,orders){return product.stock-orders.filter(o=>o.productId===product.id&&["confirmed","shipped","delivered"].includes(o.status)).reduce((s,o)=>s+o.quantity,0)}
+export function orderTotal(o){return o.unitPrice*o.quantity+o.deliveryFee}
+// Delivery fee is treated as pass-through and excluded from product profit.
+export function orderProfit(o){
+ if(o.status==="delivered")return (o.unitPrice-o.unitCost)*o.quantity-o.adCost-o.otherCost;
+ if(o.status==="returned")return -(o.returnFee+o.adCost+o.otherCost);
+ return 0;
+}
+export function summarize(orders){
+ const c=s=>orders.filter(o=>o.status===s).length, delivered=c("delivered"),returned=c("returned");
+ return{orders:orders.length,delivered,returned,pending:orders.filter(o=>["new","confirmed","shipped"].includes(o.status)).length,
+ revenue:orders.filter(o=>o.status==="delivered").reduce((s,o)=>s+orderTotal(o),0),
+ profit:orders.reduce((s,o)=>s+orderProfit(o),0),
+ returnLoss:-orders.filter(o=>o.status==="returned").reduce((s,o)=>s+orderProfit(o),0),
+ returnRate:(delivered+returned)?returned/(delivered+returned):0};
+}
+// نفس تسطيح مساعد التأكيد: سطر جديد في اسم الزبون/المنتج/البلدية ما يوليش
+// سطرا مزيفا (مجموع ثاني ولا تعليمة) في رسالة واتساب اللي يبعثها التاجر بيدو.
+const oneLine=(v,max)=>String(v??"").replace(/\s+/g," ").trim().slice(0,max);
+export function whatsappLink(o){
+ const w=WILAYAS.find(x=>x[0]===o.wilaya)?.[1]||o.wilaya;
+ const commune=oneLine(o.commune,80);
+ const text=`سلام ${oneLine(o.customer,80)}\nطلبك: ${oneLine(o.productName,160)} × ${o.quantity}\nالولاية: ${oneLine(w,80)}${commune?" - "+commune:""}\nالمجموع عند الاستلام: ${orderTotal(o)} دينار جزائري\nالحالة: ${STATUSES[o.status]}`;
+ return `https://wa.me/${o.phone.slice(1)}?text=${encodeURIComponent(text)}`;
+}
+export const CSV_COLUMNS=["id","customer","phone","productId","productName","quantity","wilaya","commune","status","unitPrice","unitCost","deliveryFee","returnFee","adCost","otherCost","notes"];
+const FORMULA=/^(?:[\t\r]|\s*[=+\-@])/;
+function field(v){let t=String(v??"");if(typeof v==="string"&&FORMULA.test(t))t="'"+t;return /[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
+export function ordersToCSV(orders){return [CSV_COLUMNS.join(","),...orders.map(o=>CSV_COLUMNS.map(k=>field(o[k])).join(","))].join("\r\n")+"\r\n"}
+function parseCSV(text){
+ const s=String(text).replace(/^\ufeff/,""),rows=[];let row=[],f="",q=false;
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c==='"'&&s[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}
+  else if(c==='"'&&f==="")q=true;else if(c===","){row.push(f);f=""}
+  else if(c==="\r"||c==="\n"){if(c==="\r"&&s[i+1]==="\n")i++;row.push(f);f="";if(row.some(x=>x!==""))rows.push(row);row=[]}
+  else f+=c}
+ if(q)throw new Error("CSV ناقص علامة اقتباس"); if(f||row.length){row.push(f);rows.push(row)} return rows;
+}
+const unprotect=v=>v.startsWith("'")&&FORMULA.test(v.slice(1))?v.slice(1):v;
+function csvNum(v,label,int=false){const t=String(v).trim();if(!(int?/^\d+$/: /^\d+(?:\.\d+)?$/).test(t))throw new Error(label+" في CSV غير صحيح");return Number(t)}
+export function ordersFromCSV(text,products){
+ const rows=parseCSV(text); if(!rows.length||rows[0].join(",")!==CSV_COLUMNS.join(","))throw new Error("عناوين CSV ما يطابقوش ملفنا");
+ const seen=new Set();
+ return rows.slice(1).map((r,i)=>{if(r.length!==CSV_COLUMNS.length)throw new Error(`سطر ${i+2} ناقص`);
+  const x=Object.fromEntries(CSV_COLUMNS.map((k,j)=>[k,unprotect(r[j])]));
+  if(seen.has(x.id))throw new Error("معرف طلب مكرر"); seen.add(x.id);
+  const p=products.find(p=>p.id===x.productId); if(!p)throw new Error("منتج CSV ما كاش في المخزون");
+  for(const k of ["quantity","wilaya"])x[k]=csvNum(x[k],k,true);
+  for(const k of ["unitPrice","unitCost","deliveryFee","returnFee","adCost","otherCost"])x[k]=csvNum(x[k],k);
+  const o=createOrder(x,p,{}); return {...o,productName:x.productName||p.name};
+ });
+}
