@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح FFmpeg في Termux: اضغط فيديو منتجك في الهاتف بلا ما تخسر الجودة — NexoraVario</title><meta name="description" content="اضغط فيديو منتجك ولا شرحك في هاتفك بـ FFmpeg داخل Termux: أمر واحد مفهوم، ثلاث نسخ للنشر والإرسال والمعاينة، وبلا مواقع مجهولة."><link rel="canonical" href="https://nexoravario.github.io/articles/ffmpeg-termux-compress-video-phone.html">
+<meta property="og:title" content="شرح FFmpeg في Termux: اضغط فيديو منتجك في الهاتف بلا ما تخسر الجودة"><meta property="og:description" content="اضغط فيديو منتجك ولا شرحك في هاتفك بـ FFmpeg داخل Termux: أمر واحد مفهوم، ثلاث نسخ للنشر والإرسال والمعاينة، وبلا مواقع مجهولة."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/ffmpeg-termux-compress-video-phone.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/ffmpeg-termux-video.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"شرح FFmpeg في Termux: اضغط فيديو منتجك في الهاتف بلا ما تخسر الجودة","datePublished":"2026-12-20","author":{"@type":"Organization","name":"NexoraVario"},"mainEntityOfPage":"https://nexoravario.github.io/articles/ffmpeg-termux-compress-video-phone.html"}</script>
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · Termux</p><h1>شرح FFmpeg في Termux: اضغط فيديو منتجك في الهاتف بلا ما تخسر الجودة</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-20">20 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/ffmpeg-termux-video.svg" alt="هاتف فيه فيديو منتج يتحول من ملف ثقيل إلى نسخة خفيفة جاهزة للنشر" width="1200" height="675">
+<p>تصور فيديو منتجك ولا شرحك بالهاتف، ومن بعد تلقى الملف ثقيل بزاف: الرفع يطول، واتساب يضغط الجودة بطريقتو، والزبون يستنى. الحل ماشي تطبيق مجهول يطلب صلاحيات، الحل أداة مفتوحة المصدر معروفة اسمها FFmpeg تخدم داخل Termux في هاتفك، بلا حاسوب وبلا ما تبعت فيديوك لأي موقع. في هذا الشرح نضغطو الفيديو بأمر واحد مفهوم، ونخلو نسخة خفيفة تصلح للنشر والإرسال، والأصلية تبقى عندك.</p>
+<nav class="toc" aria-label="في هذه المقالة"><h2>في هذه المقالة</h2><ol><li><a href="#install">ثبت FFmpeg في Termux</a></li><li><a href="#check">شوف معلومات فيديوك قبل الضغط</a></li><li><a href="#compress">أمر الضغط الأساسي وشرح كل جزء</a></li><li><a href="#sizes">ثلاث نسخ: نشر وواتساب ومعاينة</a></li><li><a href="#vertical">الفيديو العمودي بلا تشويه</a></li><li><a href="#mistakes">أخطاء تخسر الجودة ولا الوقت</a></li><li><a href="#sources">المصادر</a></li></ol></nav>
+<h2 id="install">ثبت FFmpeg في Termux</h2>
+<p>إذا ما عندكش Termux، ابدا من <a href="termux-intro.html">شرح Termux للمبتدئ في الهاتف</a>. من بعد افتح Termux واكتب الأوامر هذه واحد بواحد، وكل أمر في سطر وحدو:</p>
+<pre dir="ltr"><code>pkg update
+pkg install ffmpeg
+termux-setup-storage
+ffmpeg -version</code></pre>
+<p>أمر التخزين يعطي Termux إذن الوصول لملفات هاتفك المشتركة، وافق عليه من نافذة النظام. إذا ظهر رقم نسخة FFmpeg في آخر أمر، راك جاهز. التثبيت ياخذ مساحة ووقت حسب اتصالك، لذا ديرو على واي فاي وخلي الهاتف في الشحن.</p>
+<h2 id="check">شوف معلومات فيديوك قبل الضغط</h2>
+<p>حط نسخة من فيديوك في مجلد التنزيلات، وسميها باسم بسيط بلا فراغات مثل product.mp4، لأن الفراغات في الأسماء تخلط الأوامر. من بعد ادخل للمجلد وشوف معلومات الملف:</p>
+<pre dir="ltr"><code>cd ~/storage/downloads
+ffprobe -hide_banner product.mp4
+ls -lh product.mp4</code></pre>
+<p>ركز على ثلاثة أشياء: الدقة مثل 1920 في 1080 ولا 3840 في 2160، والمدة، وحجم الملف. إذا كان الفيديو أصلا صغيرا وواضحا، الضغط ما عندو حتى فايدة ويقدر ينقص الجودة برك. الضغط يفيد كي يكون الملف ثقيلا على الرفع ولا الإرسال ولا التخزين.</p>
+<h2 id="compress">أمر الضغط الأساسي وشرح كل جزء</h2>
+<p>هذا هو الأمر الأساسي لنسخة نشر متوازنة:</p>
+<pre dir="ltr"><code>ffmpeg -i product.mp4 -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart product-web.mp4</code></pre>
+<ul>
+<li><strong>libx264</strong> يعني ترميز H.264، وهو الأكثر توافقا مع الهواتف والمتصفحات ومنصات النشر.</li>
+<li><strong>crf 23</strong> هو مقياس الجودة: الرقم الأصغر جودة أعلى وملف أكبر، والرقم الأكبر ملف أصغر وجودة أقل. قيمة 23 نقطة بداية متوازنة، وكل زيادة بحوالي ست نقاط تنقص الحجم تقريبا للنصف مع فرق يبان في الجودة.</li>
+<li><strong>preset medium</strong> يوازن بين وقت الضغط وحجم الملف. القيم الأسرع تخلص بكري بملف أكبر شوية، والقيم الأبطأ تصغر الملف أكثر بصح تسخن الهاتف وتطول.</li>
+<li><strong>yuv420p</strong> يخلي الألوان في الصيغة اللي تقراها أغلب الهواتف والمشغلات، ويمنع مشكل الشاشة السوداء ولا الصوت بلا صورة في بعض الأجهزة.</li>
+<li><strong>aac 128k</strong> صوت واضح لحجم معقول، يكفي للشرح والتعليق الصوتي.</li>
+<li><strong>faststart</strong> يقدم معلومات التشغيل لأول الملف، باش يبدا الفيديو يخدم قبل ما يكمل التحميل كاملا في المتصفح.</li>
+</ul>
+<p>قبل ما تضغط فيديو طويلا، جرب عشرين ثانية برك بزيادة خيار المدة، وشوف النتيجة بعينيك في الهاتف:</p>
+<pre dir="ltr"><code>ffmpeg -i product.mp4 -t 20 -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k test.mp4</code></pre>
+<h2 id="sizes">ثلاث نسخ: نشر وواتساب ومعاينة</h2>
+<p>ما كانش إعداد واحد يصلح لكلش. احفظ الأصلية دايما، واصنع نسخا حسب الوجهة:</p>
+<ol>
+<li><strong>نسخة النشر:</strong> crf بين 20 و23 وبلا تنقيص الدقة إذا كانت 1080p. هذه ليوتيوب وفيسبوك وصفحة الهبوط، وقبل الرفع راجع <a href="youtube-upload-phone-title-thumbnail-schedule.html">شرح رفع فيديو يوتيوب من الهاتف</a>.</li>
+<li><strong>نسخة الإرسال للزبون:</strong> crf 26 مع تنقيص الارتفاع إلى 720 إذا كان الأصل أكبر، بصيغة scale=-2:720. الرقم ناقص اثنين يحسب العرض وحدو ويخليه عددا زوجيا كما يحتاج الترميز، بلا ما يتشوه الشكل.</li>
+<li><strong>نسخة المعاينة الخفيفة:</strong> crf 28 وارتفاع 540، للمراجعة السريعة برك، ماشي للنشر النهائي لأن النصوص الصغيرة في الصورة تولي صعيبة في القراءة.</li>
+</ol>
+<pre dir="ltr"><code>ffmpeg -i product.mp4 -vf scale=-2:720 -c:v libx264 -crf 26 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k product-send.mp4</code></pre>
+<p>نفس الفكرة تخدم لصور المنتج قبل رفعها لصفحة الهبوط، بصح بأداة أخرى شرحناها في <a href="squoosh-compress-product-images-webp-phone.html">ضغط صور المنتج بالهاتف</a>. وإذا كان الفيديو إعلان منتج، راجع <a href="cod-product-ad-video-phone-algeria.html">فيديو إعلان منتج الدفع عند الاستلام بالهاتف</a> قبل التصوير، لأن إضاءة مليحة من الأول خير من أي ضغط.</p>
+<h2 id="vertical">الفيديو العمودي بلا تشويه</h2>
+<p>إذا صورت عموديا، الدقة تكون مثلا 1080 في 1920، والارتفاع هو الرقم الكبير. في هذه الحالة نقص العرض ماشي الارتفاع، وخلي الارتفاع يتحسب وحدو:</p>
+<pre dir="ltr"><code>ffmpeg -i reel.mp4 -vf scale=720:-2 -c:v libx264 -crf 23 -preset medium -pix_fmt yuv420p -c:a aac -b:a 128k reel-web.mp4</code></pre>
+<p>ما تكبرش فيديو صغيرا أبدا طلبا للجودة: التكبير يزيد الحجم وما يزيد حتى تفصيل حقيقي. وإذا كان الفيديو مسجل شاشة فيه كتابة صغيرة، خلي crf قريبا من 20 وخلي الدقة كما هي، لأن الكتابة هي أول ما يضيع في الضغط القوي.</p>
+<h2 id="mistakes">أخطاء تخسر الجودة ولا الوقت</h2>
+<ul>
+<li>الضغط فوق النسخة المضغوطة مرة بعد مرة: كل مرة تنقص الجودة. ارجع دايما للملف الأصلي.</li>
+<li>مسح الأصلية بعد أول ضغط: خليها حتى تتأكد بلي النسخة الجديدة تخدم والصوت متزامن مع الصورة.</li>
+<li>اختيار preset بطيء بزاف في هاتف ضعيف: الفيديو الطويل يقدر ياخذ وقتا كبيرا ويسخن الجهاز. ابدا بـ medium ولا fast.</li>
+<li>نسيان الشحن ولا غلق Termux في النص: الضغط يقف والملف الناقص ما يخدمش. خلي الهاتف موصولا وما تقفلش التطبيق حتى يرجع سطر الأوامر.</li>
+<li>اسم ملف فيه فراغات ولا حروف خاصة بلا علامات اقتباس: سمي الملفات بأحرف لاتينية وأرقام وشرطات برك.</li>
+<li>رفع فيديو زبون ولا فيديو ما عندكش حق نشره لموقع ضغط مجهول: الضغط المحلي في هاتفك يحمي خصوصيتك وخصوصية زبائنك.</li>
+</ul>
+<p>بهذه الطريقة تولي عندك نسخة خفيفة جاهزة للإرسال والنشر، بلا اشتراك وبلا علامة مائية. وإذا حبيت فيديو إعلان منتج كامل بالصوت والنص، فيديو الإعلان عندنا بـ 2500 دينار جزائري، وصفحة الهبوط مع فيديو بـ 3000 دينار جزائري، والعينة تشوفها قبل ما تخلص.</p>
+<h2 id="sources">المصادر</h2>
+<ul>
+<li><a href="https://ffmpeg.eu/guides/compress-video/" target="_blank" rel="noopener">دليل ضغط الفيديو بـ FFmpeg: قيم crf والتنقيص والصوت</a></li>
+<li><a href="https://linuxize.com/post/how-to-compress-video-files-with-ffmpeg/" target="_blank" rel="noopener">شرح ضغط ملفات الفيديو بـ FFmpeg مع H.264 وتنقيص الدقة</a></li>
+<li><a href="https://termux-wiki.vercel.app/package-management" target="_blank" rel="noopener">ويكي Termux: إدارة الحزم بأمر pkg</a></li>
+</ul>
+
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script></body></html>
