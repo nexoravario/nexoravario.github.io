@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>باقة السيرة الذاتية الذكية | NexoraVario</title><meta name="description" content="سيرة ذاتية واضحة لأنظمة التوظيف مع رسالة تقديم وتحسين ملف مهني وتحضير للمقابلة"><link rel="canonical" href="https://nexoravario.github.io/ats-cv-pack.html"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="premium.css"></head>
+<body><main style="max-width:920px;margin:auto;padding:24px">
+<p><a href="index.html">NexoraVario</a></p>
+<h1>باقة السيرة الذاتية الذكية</h1>
+<p>ماشي غير تصميم جميل. نرتبو خبرتك الحقيقية بكلمات واضحة يفهمها نظام التوظيف ومسؤول التوظيف، ونجهزوك للتقديم والمقابلة بلا معلومات مخترعة وبلا وعد بالقبول.</p>
+<h2>وش تستلم</h2>
+<ul><li>سيرة ذاتية منظمة بالعربية أو الإنجليزية أو الفرنسية</li><li>نسخة بسيطة سهلة القراءة لأنظمة الفلترة ونسخة أنيقة للإرسال المباشر</li><li>رسالة تقديم قصيرة موجهة للمنصب</li><li>تحسين عنوان وملخص ملفك المهني</li><li>أسئلة مقابلة محتملة مع طريقة جواب مبنية على خبرتك الحقيقية</li><li>قائمة متابعة للتقديمات باش ما تضيع حتى فرصة</li></ul>
+<h2>جرب فحص الكلمات المفتاحية</h2>
+<p>الصق وصف المنصب ومهاراتك، الفحص يخدم في هاتفك برك وما يرسل حتى معلومة.</p>
+<label>وصف المنصب<textarea id="job" rows="5" style="width:100%"></textarea></label>
+<label>مهاراتك وخبرتك<textarea id="skills" rows="5" style="width:100%"></textarea></label>
+<button id="check" type="button">افحص التوافق</button>
+<p id="result" aria-live="polite"></p>
+<h2>كيفاش نخدمو</h2>
+<p>تبعث سيرتك الحالية والمنصب اللي تستهدفو. نراجعو الخبرة والمهارات، نعاودو الصياغة بلا مبالغة، وتشوف نموذجا قبل إكمال النسخة النهائية.</p>
+<h2>حدود صريحة</h2>
+<p>ما نزيدوش شهادات ولا خبرات ما عندكش، وما نضمنوش القبول. الهدف ملف واضح وصادق يسهل قراءتو ويبرز قيمتك الحقيقية.</p>
+<p><strong>2000 دينار جزائري</strong></p>
+<p><a href="https://wa.me/213551209693?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9">اطلب عبر واتساب</a> · <a href="https://t.me/nexoravario1">تيليغرام</a></p>
+</main><script>
+const stop=new Set('في من إلى على عن مع أو و the and for with to of a an in'.split(' '));
+const words=s=>[...new Set(s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w)))];
+document.getElementById('check').onclick=()=>{const j=words(job.value),s=new Set(words(skills.value));if(!j.length){result.textContent='الصق وصف المنصب أولا';return}const hit=j.filter(w=>s.has(w)),miss=j.filter(w=>!s.has(w)).slice(0,12);result.textContent='التوافق الأولي '+Math.round(hit.length/j.length*100)+' بالمئة. كلمات موجودة: '+(hit.slice(0,12).join('، ')||'لا شيء')+'. كلمات تراجعها إذا كانت عندك فعلا: '+(miss.join('، ')||'لا شيء')};
+</script></body></html>
