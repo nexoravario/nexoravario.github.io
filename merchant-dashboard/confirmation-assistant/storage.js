@@ -29,7 +29,11 @@ export function validateItem(raw) {
   if (!REASONS.includes(reason)) bad("النسخة غير صالحة: السبب");
   const total = raw.total ?? 0;
   if (typeof total !== "number" || !Number.isFinite(total) || total < 0) bad("النسخة غير صالحة: المجموع");
-  if (!Array.isArray(raw.attempts) || raw.attempts.length > 100) bad("النسخة غير صالحة: المحاولات");
+  // ما كاش حد عددي للمحاولات هنا: التسجيل يقبل «ما ردش» بلا حد، وحد 100 كان
+  // يخلي العنصر 101 يسمم حفظ الطابور كامل برسالة «التخزين ممتلئ» المضللة
+  // والتصدير ثاني يفشل. الاستيراد محبوس بـ MAX_TEXT وMAX_ITEMS، والحفظ
+  // المحلي إذا فات حصة المتصفح يتنبه في الواجهة والتصدير يبقى ممكنا.
+  if (!Array.isArray(raw.attempts)) bad("النسخة غير صالحة: المحاولات");
   const attempts = raw.attempts.map((a) => {
     if (!a || typeof a !== "object" || !STATUSES[a.outcome] || a.outcome === "pending") bad("النسخة غير صالحة: محاولة");
     const r = a.reason ?? "";

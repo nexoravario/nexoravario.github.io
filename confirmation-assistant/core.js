@@ -196,9 +196,24 @@ export function callScript(i){
 // رسالة واتساب اليدوية تتسطح كيما نص المكالمة: الاسم/المنتج/العنوان يجيو من
 // الزبون ولا يتلصقو، وسطر جديد فيهم كان يولي سطرا مزيفا في الرسالة (مجموع
 // ثاني ولا تعليمة ما كتبهاش التاجر) والتفاصيل الطويلة تخلي الرابط ضخم.
+// الرسالة تتبع الحالة ثاني: المؤكد ما يتطلبش منو التأكيد من جديد، والملغي/
+// المُسلّم/الراجع ما توصلهمش «رد بنعم للتأكيد ولا لا للإلغاء» بضغطة غالطة
+// على بطاقة قديمة — توصلهم الحالة برك، والتاجر هو اللي يقرر يبعث ولا لا.
 export function whatsappLink(i){
  const amount=i.total?`\nالمجموع: ${i.total} دينار جزائري`:"";
  const details=oneLine(i.details,300);
- const text=`سلام ${oneLine(i.name,80)}\nنأكدو ${i.type==="order"?"طلبك":"موعدك"}: ${oneLine(i.title,160)}${amount}${details?"\n"+details:""}\nرد علينا بنعم للتأكيد ولا لا للإلغاء`;
+ const what=i.type==="order"?"طلبك":"موعدك",title=oneLine(i.title,160);
+ const tail=`${amount}${details?"\n"+details:""}`;
+ let body;
+ if(["pending","unreachable"].includes(i.status))
+  body=`نأكدو ${what}: ${title}${tail}\nرد علينا بنعم للتأكيد ولا لا للإلغاء`;
+ else if(i.status==="confirmed")
+  body=`${what} مؤكد: ${title}${tail}\nإذا بدلت رايك علّمنا قبل ${i.type==="order"?"الشحن":"الموعد"}`;
+ else{
+  const label={cancelled:"ملغي",delivered:i.type==="order"?"مُسلّم":"تم",returned:i.type==="order"?"راجع":"ما تمش"}[i.status]
+   ||oneLine(STATUSES[i.status]||i.status,40);
+  body=`${what}: ${title}${tail}\nالحالة: ${label}`;
+ }
+ const text=`سلام ${oneLine(i.name,80)}\n${body}`;
  return `https://wa.me/${i.phone.slice(1)}?text=${encodeURIComponent(text)}`;
 }

@@ -42,6 +42,10 @@ const ITEM_STATUS_FOR_ORDER = {
 // - طلب جديد بلا عنصر -> يتزاد للطابور (مرة وحدة، بالمعرف الثابت).
 // - عنصر مؤكد/ملغي وطلبو مازال جديد (تأكد في صفحة المساعد) -> الطلب يتبع.
 // - طلب تقدم في اللوحة وعنصرو مازال يستنى -> العنصر يتبع وما يبقاش مستحق.
+// - طلب تأكد من الطابور ومن بعد تشحن وتسلم/رجع في اللوحة -> العنصر يتبع
+//   للأمام برك (مؤكد->مُسلّم/راجع، مُسلّم->راجع): بلا هذا يبقى «مؤكد» للأبد،
+//   نسب التسليم/الرجوع ما تتحسبش، وتنبيه الأرقام المكررة يبقى شاعل على زبون
+//   تسلم طلبو. مؤكد->ملغي من اللوحة يبقى تعارضا يتنبه، ما يتكتبش فوق التأكيد.
 // - تعارض نهائي (مثلا عنصر ملغي وطلب مؤكد) ما يتبدل حتى واحد ويتحسب باش يتنبه.
 export function syncOrdersAndQueue(orders, items, now = new Date()) {
   let nextOrders = orders;
@@ -69,7 +73,11 @@ export function syncOrdersAndQueue(orders, items, now = new Date()) {
     }
     if (order.status === "new" && (item.status === "confirmed" || item.status === "cancelled")) {
       nextOrders = nextOrders.map((o) => (o.id === order.id ? transition(o, item.status) : o));
-    } else if (["pending", "unreachable"].includes(item.status) && ITEM_STATUS_FOR_ORDER[order.status]) {
+    } else if (ITEM_STATUS_FOR_ORDER[order.status] && (
+      ["pending", "unreachable"].includes(item.status) ||
+      (item.status === "confirmed" && ["delivered", "returned"].includes(ITEM_STATUS_FOR_ORDER[order.status])) ||
+      (item.status === "delivered" && ITEM_STATUS_FOR_ORDER[order.status] === "returned")
+    )) {
       nextItems = nextItems.map((i) => (i.id === item.id
         ? { ...i, status: ITEM_STATUS_FOR_ORDER[order.status], nextCallAt: null }
         : i));

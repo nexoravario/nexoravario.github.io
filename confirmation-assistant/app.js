@@ -63,6 +63,13 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
   const noAnswerNote = noAnswer >= 3 && ["pending", "unreachable"].includes(item.status)
     ? `<p class="warn">تنبيه: ما ردش في ${noAnswer} محاولات — قبل ما تعاود تتصل قرر: وقت مختلف، واتساب يدوي، ولا إلغاء بسبب «ما ردش». ما يتبدل حتى شيء وحدو.</p>`
     : "";
+  // إجراءات التأكيد للي مازال يستنى برك: نص المكالمة يقول «نأكدو طلبك» فما
+  // يبانش على مؤكد ولا نهائي، وواتساب النهائي (ملغي/مُسلّم/راجع) يختفي باش
+  // ضغطة غالطة ما تبعثش طلب تأكيد على طلب محسوم. الاتصال يبقى دايما —
+  // التاجر يقدر يحتاج يتصل على رجوع ولا استفسار — وواتساب المؤكد يبقى
+  // برسالة «طلبك مؤكد» من whatsappLink، ماشي طلب تأكيد جديد.
+  const needsConfirm = ["pending", "unreachable"].includes(item.status);
+  const showWhatsapp = needsConfirm || item.status === "confirmed";
   return `<article class="card" data-card="${esc(item.id)}">
     <header><strong>${esc(item.name)}</strong><span class="badge">${esc(TYPES[item.type])} · ${esc(STATUSES[item.status])}</span></header>
     <p>${esc(item.title)} — ${esc(fmtTotal(item.total))}</p>
@@ -72,13 +79,13 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
     ${noAnswerNote}
     <div class="row">
       <a class="btn primary" href="tel:${esc(item.phone)}" aria-label="اتصال بـ${esc(item.name)}">اتصال</a>
-      <a class="btn" href="${esc(whatsappLink(item))}" target="_blank" rel="noopener" aria-label="واتساب يدوي لـ${esc(item.name)}">واتساب يدوي</a>
+      ${showWhatsapp ? `<a class="btn" href="${esc(whatsappLink(item))}" target="_blank" rel="noopener" aria-label="واتساب يدوي لـ${esc(item.name)}">واتساب يدوي</a>` : ""}
     </div>
-    <details class="script">
+    ${needsConfirm ? `<details class="script">
       <summary>نص المكالمة — اقراه قبل ما تتصل</summary>
       <ol>${callScript(item).split("\n").map((line) => `<li>${esc(line)}</li>`).join("")}</ol>
       <button type="button" class="btn" data-copy-script="${esc(item.id)}" aria-label="انسخ نص مكالمة ${esc(item.name)}">انسخ نص المكالمة</button>
-    </details>
+    </details>` : ""}
     ${allowed.length ? `<label>السبب<select data-reason="${esc(item.id)}" aria-label="سبب نتيجة ${esc(item.name)}">${reasons}</select></label>
     ${allowed.includes("unreachable") ? `<label>وقت الرجوع إذا ما ردش<input type="datetime-local" data-callback="${esc(item.id)}" aria-label="وقت رجوع ${esc(item.name)} إذا ما ردش"></label>` : ""}
     <div class="row wrap" role="group" aria-label="نتيجة محاولة ${esc(item.name)}">${outcomes}</div>`
