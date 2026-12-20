@@ -18,3 +18,5 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.45),tran
 .nv-strip span{display:block;color:#fff;font-weight:800;padding:10px 4px;text-align:center}
 .nv-badge{display:inline-block;padding:7px 16px;border:1px solid var(--nv-violet);border-radius:999px;color:#ddd6fe;font-weight:700}
 @media(max-width:640px){.nv-strip a{flex-basis:200px}.nv-strip img{width:200px;height:250px}}
+
+.cat-nav{background:#17102e!important}
