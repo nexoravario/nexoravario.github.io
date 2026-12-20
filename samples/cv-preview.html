@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج حي | باقة السيرة الذاتية الذكية NexoraVario</title>
+<meta name="description" content="معاينة حية لما تستلمه في باقة السيرة الذاتية الذكية: نسخة لأنظمة التوظيف ونسخة أنيقة ورسالة تقديم وتحضير مقابلة ومتابعة تقديمات">
+<link rel="canonical" href="https://nexoravario.github.io/samples/cv-preview.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.5),transparent 60%),radial-gradient(700px 400px at 5% 15%,rgba(192,38,211,.28),transparent 60%),#0a0618;color:#f5f3ff;line-height:1.75}
+a{color:#f0c94a}.wrap{max-width:1080px;margin:auto;padding:22px 16px 110px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:900;font-size:22px;color:#fff;text-decoration:none}.brand b{color:#f0c94a}
+.badge{display:inline-block;padding:6px 14px;border:1px solid #a78bfa;border-radius:999px;color:#ede9fe;font-weight:800;background:rgba(139,92,246,.18)}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:18px 0 8px;color:#fff}h1 span{background:linear-gradient(90deg,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#ddd6fe;max-width:820px}.notice{background:linear-gradient(135deg,#f0c94a,#e8c96a);color:#14213d;border-radius:20px;padding:16px 18px;font-weight:900;margin:20px 0}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 14px}.tabs button{flex:0 0 auto;border:1.5px solid #a78bfa;background:rgba(139,92,246,.16);color:#ede9fe;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer}
+.tabs button[aria-selected="true"]{background:linear-gradient(90deg,#8b5cf6,#c026d3);color:#fff;border-color:transparent}
+.panel{display:none}.panel.active{display:block}
+.card{background:linear-gradient(160deg,rgba(139,92,246,.17),rgba(23,16,46,.97));border:1px solid rgba(167,139,250,.5);border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.grid .card{padding:20px}
+h2{color:#fff;font-size:28px;margin:6px 0 12px}h3{color:#fff;margin:8px 0}.muted{color:#ddd6fe}.gold{color:#f0c94a;font-weight:900}.green{color:#4ade80;font-weight:900}
+.paper{background:#fff;color:#14213d;border-radius:18px;padding:28px;box-shadow:0 18px 45px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.paper h2,.paper h3{color:#14213d}.paper .muted{color:#43506b}.paper hr{border:0;border-top:2px solid #e5e0ff}
+.paper.elegant{border-top:10px solid #8b5cf6}.paper.elegant h2{color:#5b21b6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#ede9fe;color:#3b1470;border-radius:999px;padding:4px 12px;font-weight:800}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4ade80 0 78%,#33235f 78% 100%);font-size:28px;font-weight:1000;color:#fff;position:relative}
+.ring:after{content:"";position:absolute;inset:10px;border-radius:50%;background:#17102e}.ring span{position:relative;z-index:1}
+textarea{width:100%;background:rgba(10,6,24,.9);color:#fff;border:1.5px solid #a78bfa;border-radius:16px;padding:14px;font:inherit}label{font-weight:900;color:#ede9fe}
+.btn{display:inline-block;background:linear-gradient(90deg,#8b5cf6,#c026d3);color:#fff!important;text-decoration:none;border:0;border-radius:999px;padding:15px 28px;font:inherit;font-weight:1000;cursor:pointer;margin:8px 4px}
+.btn.goldbtn{background:linear-gradient(135deg,#f0c94a,#e8c96a);color:#14213d!important}
+table{width:100%;border-collapse:collapse;overflow:hidden}th,td{padding:12px;border-bottom:1px solid rgba(167,139,250,.35);text-align:right}th{background:#241447;color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:900;background:#14532d;color:#bbf7d0}.pill.wait{background:#713f12;color:#fde68a}.pill.next{background:#312e81;color:#c7d2fe}
+.wm{position:fixed;inset:0;overflow:hidden;z-index:60;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg);opacity:.13}
+.wm span{font-size:34px;font-weight:1000;color:#fff;padding:44px 30px;white-space:nowrap}
+.sticky{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(10,6,24,.94);border-top:1px solid rgba(167,139,250,.5);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:nowrap}
+.sticky b{color:#fff}.sticky .btn{padding:11px 18px;margin:0;white-space:nowrap}.price{font-size:20px;color:#f0c94a;font-weight:1000}
+.before{opacity:.75;text-decoration:line-through;text-decoration-color:#f87171}
+@media(max-width:640px){.paper{padding:20px}.card{padding:18px}.wm span{font-size:24px;padding:34px 18px}}
+</style></head><body>
+<div class="wm" aria-hidden="true"><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span></div>
+<main class="wrap">
+<div class="top"><a class="brand" href="../index.html">Nexora<b>Vario</b></a><span class="badge">نموذج حي قبل ما تدفع</span></div>
+<h1>شوف واش راح تستلم في <span>باقة السيرة الذاتية الذكية</span></h1>
+<p class="lead">هذي معاينة تفاعلية بمرشح تجريبي وبيانات مخترعة للشرح برك. في خدمتك نرتبو خبرتك الحقيقية أنت، بلا شهادات مخترعة وبلا وعد بالقبول.</p>
+<div class="notice">المعاينة محمية بعلامة NexoraVario. النسخة النهائية النظيفة توصلك بعد الاتفاق والدفع أو العربون المتفق عليه.</div>
+
+<div class="tabs" role="tablist" aria-label="أجزاء الباقة">
+<button role="tab" aria-selected="true" data-tab="ats">نسخة أنظمة التوظيف</button>
+<button role="tab" aria-selected="false" data-tab="elegant">النسخة الأنيقة</button>
+<button role="tab" aria-selected="false" data-tab="cover">رسالة التقديم</button>
+<button role="tab" aria-selected="false" data-tab="interview">تحضير المقابلة</button>
+<button role="tab" aria-selected="false" data-tab="tracker">متابعة التقديمات</button>
+<button role="tab" aria-selected="false" data-tab="check">فحص الكلمات</button>
+</div>
+
+<section class="panel active" id="ats"><div class="grid">
+<div class="paper"><p class="muted">مرشح تجريبي · البليدة · هاتف تجريبي · بريد تجريبي</p><h2>مساعد مبيعات وخدمة زبائن</h2><hr>
+<h3>الملخص المهني</h3><p>خبرة تجريبية في استقبال الزبائن وتنظيم الطلبات والمتابعة بالهاتف وواتساب، مع إدخال بيانات دقيق وترتيب ملفات.</p>
+<h3>المهارات</h3><p>خدمة الزبائن · تأكيد الطلبات · إدخال البيانات · Excel · تنظيم المخزون · التواصل بالعربية والفرنسية</p>
+<h3>الخبرة</h3><p><b>مساعد متجر تجريبي</b></p><ul><li>تأكيد طلبات الدفع عند الاستلام وتسجيل أسباب الإلغاء</li><li>متابعة الزبائن اللي ما ردوش بمواعيد رجوع واضحة</li><li>ترتيب جدول المنتجات والمخزون كل أسبوع</li></ul>
+<h3>التعليم واللغات</h3><p>مستوى تجريبي مذكور كما هو في ملف المرشح · العربية ممتازة · الفرنسية متوسطة</p></div>
+<div class="card"><h2>علاش هذي النسخة؟</h2><p class="muted">عناوين واضحة وكلمات المنصب الحقيقية ونص ساهل يقراه نظام الفلترة، بلا جداول معقدة ولا صور تخبي المعلومات.</p>
+<p><span class="before">أبحث عن عمل مناسب وأجيد التعامل مع الناس</span></p><p class="green">مساعد مبيعات: تأكيد الطلبات وخدمة الزبائن وإدخال البيانات وتنظيم المخزون</p>
+<p class="muted">الفرق ماشي مبالغة. الفرق هو ترتيب الخبرة الحقيقية بلغة يفهمها النظام والمسؤول.</p></div>
+</div></section>
+
+<section class="panel" id="elegant"><div class="paper elegant"><p class="muted">النسخة اللي تبعثها مباشرة لشخص أو شركة</p><h2>مرشح تجريبي</h2><p><b>مساعد مبيعات وخدمة زبائن</b></p><hr>
+<div class="grid"><div><h3>نقاط القوة</h3><div class="chips"><span class="chip">تأكيد الطلبات</span><span class="chip">خدمة الزبائن</span><span class="chip">Excel</span><span class="chip">تنظيم المخزون</span></div></div>
+<div><h3>طريقة الخدمة</h3><p>نفس المعلومات الحقيقية في النسخة الأولى، مرتبة بشكل أنيق ومقروء في الهاتف والطباعة.</p></div></div>
+<p class="muted">في النسخة النهائية يتبدل الاسم والهاتف والبريد والخبرة بمعلوماتك المؤكدة برك.</p></div></section>
+
+<section class="panel" id="cover"><div class="card"><h2>رسالة تقديم موجهة للمنصب</h2>
+<p>سلام، نقدم على منصب مساعد مبيعات وخدمة زبائن. عندي خبرة حقيقية في تأكيد الطلبات ومتابعة الزبائن وإدخال البيانات وتنظيم المخزون، ونحب نوظفها في فريقكم بطريقة منظمة وواضحة.</p>
+<p>نقدر نبدا بمهام الاستقبال والمتابعة وتحديث الجداول، ونتعلم إجراءات شركتكم بسرعة. سيرتي المرفقة تلخص خبرتي، ويسعدني نجاوب على أسئلتكم في مقابلة قصيرة.</p>
+<p class="muted">الرسالة تتبدل حسب الشركة والمنصب، وما ننسخوش نفس النص لكل تقديم.</p></div></section>
+
+<section class="panel" id="interview"><div class="grid">
+<article class="card"><h3>احكي على تجربتك</h3><p class="muted">جواب قصير: واش كنت تدير، واش تعلمت، وواش تقدر تجيب للمنصب. بلا قصة طويلة وبلا مبالغة.</p></article>
+<article class="card"><h3>زبون غاضب، واش تدير؟</h3><p class="muted">تسمع، تأكد المشكلة، تقترح حل واضح، وتتابع حتى يغلق الموضوع. مثال حقيقي من خبرتك يقوي الجواب.</p></article>
+<article class="card"><h3>علاش نختاروك؟</h3><p class="muted">اربط مهاراتك بحاجة الشركة: تنظيم، متابعة، دقة في البيانات، وتواصل واضح مع الزبائن.</p></article>
+</div></section>
+
+<section class="panel" id="tracker"><div class="card"><h2>قائمة متابعة التقديمات</h2><div style="overflow-x:auto"><table>
+<thead><tr><th>الشركة التجريبية</th><th>المنصب</th><th>الحالة</th><th>الخطوة الجاية</th></tr></thead>
+<tbody><tr><td>شركة أ</td><td>مساعد مبيعات</td><td><span class="pill">تبعثت</span></td><td>متابعة بعد أسبوع</td></tr>
+<tr><td>متجر ب</td><td>خدمة زبائن</td><td><span class="pill wait">في الانتظار</span></td><td>تحضير المقابلة</td></tr>
+<tr><td>مكتب ج</td><td>إدخال بيانات</td><td><span class="pill next">للتقديم</span></td><td>تكييف الرسالة</td></tr></tbody></table></div>
+<p class="muted">باش تعرف وين قدمت، واش جاوبوك، وواش لازم تدير من بعد بلا ما تضيع فرصة.</p></div></section>
+
+<section class="panel" id="check"><div class="card"><h2>جرّب فحص الكلمات المفتاحية</h2>
+<p class="muted">الفحص يخدم في هاتفك برك وما يرسل حتى معلومة. النسبة مؤشر مراجعة، ماشي وعد بالقبول.</p>
+<label>وصف المنصب التجريبي<textarea id="job" rows="4">مساعد مبيعات خدمة زبائن تأكيد طلبات إدخال بيانات Excel تنظيم مخزون متابعة هاتف</textarea></label>
+<label>مهارات المرشح التجريبي<textarea id="skills" rows="4">خدمة الزبائن تأكيد الطلبات إدخال البيانات Excel تنظيم المخزون واتساب</textarea></label>
+<button class="btn" id="run" type="button">افحص التوافق</button>
+<div class="score"><div class="ring"><span id="pct">—</span></div><p id="result" aria-live="polite">اضغط افحص التوافق وتظهر الكلمات الموجودة واللي تراجعها إذا كانت عندك فعلا.</p></div>
+</div></section>
+
+<section class="card" style="margin-top:22px"><h2>وش تستلم كامل؟</h2><div class="grid">
+<p>✓ سيرة لأنظمة التوظيف<br>✓ نسخة أنيقة للإرسال المباشر</p><p>✓ رسالة تقديم موجهة<br>✓ تحسين العنوان والملخص المهني</p><p>✓ تحضير أسئلة المقابلة<br>✓ قائمة متابعة التقديمات</p>
+</div><p class="price">2000 دينار جزائري</p><p class="muted">تبعث سيرتك الحالية والمنصب المستهدف، تشوف نموذجا بمعلوماتك قبل إكمال النسخة النهائية.</p>
+<a class="btn goldbtn" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%AD%D8%A7%D8%A8%20%D9%86%D8%A8%D8%AF%D8%A7">اطلب باقة السيرة الذاتية</a>
+<a class="btn" href="../ats-cv-pack.html">تفاصيل الخدمة</a></section>
+</main>
+<div class="sticky"><span><b>باقة السيرة الذاتية الذكية</b><br><span class="price">2000 دينار جزائري</span></span><a class="btn goldbtn" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9">اطلب عبر واتساب</a></div>
+<script>
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))});
+const stop=new Set('في من إلى على عن مع أو و the and for with to of a an in'.split(' '));
+const words=s=>[...new Set(s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w)))];
+run.onclick=()=>{const j=words(job.value),s=new Set(words(skills.value));if(!j.length){result.textContent='الصق وصف المنصب أولا';return}const hit=j.filter(w=>s.has(w)),miss=j.filter(w=>!s.has(w));const p=Math.round(hit.length/j.length*100);pct.textContent=p+'%';document.querySelector('.ring').style.background=`conic-gradient(#4ade80 0 ${p}%,#33235f ${p}% 100%)`;result.innerHTML='كلمات موجودة: <b>'+(hit.join('، ')||'لا شيء')+'</b><br>كلمات تراجعها إذا كانت عندك فعلا: <b>'+(miss.join('، ')||'لا شيء')+'</b>'};
+</script></body></html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج حي | الربح الحقيقي NexoraVario</title>
+<meta name="description" content="معاينة حية للوحة الربح الحقيقي: ربح صافي وتكلفة إعلان لكل تسليم وحد تعادل ومخزون ومتابعة اللي ما ردوش ببيانات تجريبية">
+<link rel="canonical" href="https://nexoravario.github.io/samples/cod-profit-preview.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.5),transparent 60%),radial-gradient(700px 400px at 5% 15%,rgba(192,38,211,.28),transparent 60%),#0a0618;color:#f5f3ff;line-height:1.7}
+a{color:#f0c94a}.wrap{max-width:1120px;margin:auto;padding:22px 16px 115px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:900;font-size:22px;color:#fff;text-decoration:none}.brand b{color:#f0c94a}
+.badge{display:inline-block;padding:6px 14px;border:1px solid #a78bfa;border-radius:999px;color:#ede9fe;font-weight:800;background:rgba(139,92,246,.18)}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:18px 0 8px;color:#fff}h1 span{background:linear-gradient(90deg,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#ddd6fe;max-width:860px}.notice{background:linear-gradient(135deg,#f0c94a,#e8c96a);color:#14213d;border-radius:20px;padding:16px 18px;font-weight:900;margin:20px 0}
+.card{background:linear-gradient(160deg,rgba(139,92,246,.17),rgba(23,16,46,.97));border:1px solid rgba(167,139,250,.5);border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.45);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.kpi{background:rgba(10,6,24,.72);border:1px solid rgba(167,139,250,.45);border-radius:20px;padding:18px}
+.kpi span{display:block;color:#ddd6fe;font-weight:800}.kpi b{display:block;font-size:30px;color:#fff;line-height:1.3}.kpi small{color:#c4b5fd}
+h2{color:#fff;font-size:29px;margin:4px 0 12px}h3{color:#fff;margin:8px 0}.muted{color:#ddd6fe}.green{color:#4ade80!important}.red{color:#f87171!important}.amber{color:#fbbf24!important}.gold{color:#f0c94a;font-weight:900}
+.scenarios{display:flex;gap:10px;flex-wrap:wrap}.scenarios button,.btn{border:1.5px solid #a78bfa;background:rgba(139,92,246,.16);color:#ede9fe;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer}
+.scenarios button.active,.btn.primary{background:linear-gradient(90deg,#8b5cf6,#c026d3);color:#fff;border-color:transparent}
+.btn{display:inline-block;text-decoration:none;margin:8px 4px}.btn.goldbtn{background:linear-gradient(135deg,#f0c94a,#e8c96a);color:#14213d!important;border:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}label{font-weight:900;color:#ede9fe}
+input{width:100%;margin-top:6px;background:rgba(10,6,24,.92);color:#fff;border:1.5px solid #a78bfa;border-radius:14px;padding:13px;font:inherit;font-size:18px}
+.verdict{border-radius:18px;padding:16px 18px;font-weight:900;background:#241447;color:#fff;border:1px solid #a78bfa}
+.bar-row{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;margin:12px 0}.track{height:22px;background:#241447;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#e879f9);transition:width .35s}.fill.good{background:linear-gradient(90deg,#16a34a,#4ade80)}.fill.bad{background:linear-gradient(90deg,#dc2626,#f87171)}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px;border-bottom:1px solid rgba(167,139,250,.35);text-align:right}th{background:#241447;color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:900;background:#14532d;color:#bbf7d0}.pill.bad{background:#7f1d1d;color:#fecaca}.pill.warn{background:#713f12;color:#fde68a}
+.queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.queue article{background:rgba(10,6,24,.72);border:1px solid rgba(167,139,250,.4);border-radius:20px;padding:18px}
+.queue button{margin-top:10px}.done{outline:2px solid #4ade80}
+.wm{position:fixed;inset:0;overflow:hidden;z-index:60;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg);opacity:.12}
+.wm span{font-size:34px;font-weight:1000;color:#fff;padding:44px 30px;white-space:nowrap}
+.sticky{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(10,6,24,.94);border-top:1px solid rgba(167,139,250,.5);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:nowrap}
+.sticky b{color:#fff}.sticky .btn{padding:11px 18px;margin:0;white-space:nowrap}.price{font-size:20px;color:#f0c94a;font-weight:1000}
+@media(max-width:640px){.card{padding:18px}.bar-row{grid-template-columns:86px 1fr 92px}.wm span{font-size:24px;padding:34px 18px}}
+</style></head><body>
+<div class="wm" aria-hidden="true"><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span><span>معاينة NexoraVario</span></div>
+<main class="wrap">
+<div class="top"><a class="brand" href="../index.html">Nexora<b>Vario</b></a><span class="badge">نموذج حي قبل ما تدفع</span></div>
+<h1>شوف لوحة <span>الربح الحقيقي</span> وهي تخدم قدامك</h1>
+<p class="lead">بدّل الأرقام ولا جرّب سيناريو، واللوحة تحسب الربح الصافي وتكلفة الإعلان لكل تسليم وحد التعادل والمخزون في الحين. كل الأرقام هنا تجريبية للشرح، ماشي نتائج زبائن.</p>
+<div class="notice">المعاينة محمية بعلامة NexoraVario وبياناتها تجريبية. لوحتك النهائية تتعمّر بمنتجاتك وأرقامك أنت بعد الاتفاق والدفع أو العربون المتفق عليه.</div>
+
+<section class="card"><h2>جرّب ثلاثة سيناريوهات</h2><div class="scenarios">
+<button type="button" data-s="weak">منتج يخسر</button>
+<button type="button" data-s="balanced" class="active">منتج متوازن</button>
+<button type="button" data-s="strong">منتج قوي والمخزون قريب</button>
+</div>
+<div class="fields" style="margin-top:18px">
+<label>الطلبات<input id="orders" type="number" min="0" value="200"></label>
+<label>المؤكدة<input id="confirmed" type="number" min="0" value="140"></label>
+<label>المسلمة<input id="delivered" type="number" min="0" value="98"></label>
+<label>الروتور<input id="returns" type="number" min="0" value="42"></label>
+<label>سومة البيع المستلمة<input id="price" type="number" min="0" value="3900"></label>
+<label>تكلفة المنتج<input id="cost" type="number" min="0" value="2100"></label>
+<label>رسوم التوصيل<input id="delivery" type="number" min="0" value="600"></label>
+<label>رسوم الرجوع<input id="returnFee" type="number" min="0" value="400"></label>
+<label>مصروف الإعلان<input id="ad" type="number" min="0" value="60000"></label>
+<label>المخزون المتبقي<input id="stock" type="number" min="0" value="90"></label>
+<label>أيام الفترة<input id="days" type="number" min="1" value="30"></label>
+</div><p class="muted">الحساب يخدم في هاتفك برك وما يبعث حتى رقم. تكلفة المنتج تتحسب على المسلم برك خاطر الراجع يرجع للمخزون.</p></section>
+
+<section class="grid" aria-live="polite">
+<div class="kpi"><span>الربح الصافي</span><b id="net">—</b><small>دينار جزائري في الفترة</small></div>
+<div class="kpi"><span>تكلفة الإعلان لكل تسليم</span><b id="cpa">—</b><small>دينار جزائري</small></div>
+<div class="kpi"><span>حد التعادل للإعلان</span><b id="breakeven">—</b><small>دينار جزائري لكل تسليم</small></div>
+<div class="kpi"><span>التأكيد / التسليم</span><b id="rates">—</b><small>من الطلبات ثم من المؤكدة</small></div>
+<div class="kpi"><span>أيام المخزون</span><b id="stockDays">—</b><small id="stockNote">على نفس وتيرة التسليم</small></div>
+<div class="kpi"><span>الربح لكل تسليم</span><b id="per">—</b><small>دينار جزائري</small></div>
+</section>
+<p class="verdict" id="verdict"></p>
+
+<section class="card"><h2>وين راحت الدراهم؟</h2>
+<div class="bar-row"><span>المدخول</span><div class="track"><div class="fill good" id="barRevenue"></div></div><b id="valRevenue"></b></div>
+<div class="bar-row"><span>المنتج</span><div class="track"><div class="fill" id="barCost"></div></div><b id="valCost"></b></div>
+<div class="bar-row"><span>التوصيل والروتور</span><div class="track"><div class="fill" id="barShip"></div></div><b id="valShip"></b></div>
+<div class="bar-row"><span>الإعلان</span><div class="track"><div class="fill bad" id="barAd"></div></div><b id="valAd"></b></div>
+<p class="muted">هكا تشوف المصروف اللي ياكل الربح قبل ما تكبّر الإعلان ولا تعاود تطلب السلعة.</p></section>
+
+<section class="card"><h2>مقارنة منتجات تجريبية</h2><div style="overflow-x:auto"><table>
+<thead><tr><th>المنتج</th><th>التأكيد</th><th>التسليم</th><th>إعلان لكل تسليم</th><th>حد التعادل</th><th>الربح الصافي</th><th>المخزون</th><th>القرار</th></tr></thead>
+<tbody>
+<tr><td><b>منتج أ</b></td><td>70%</td><td>70%</td><td>612 دينار جزائري</td><td>1 029 دينار جزائري</td><td class="green">40 800 دينار جزائري</td><td>90 وحدة</td><td><span class="pill">كبّر بحذر</span></td></tr>
+<tr><td><b>منتج ب</b></td><td>55%</td><td>48%</td><td>1 389 دينار جزائري</td><td>475 دينار جزائري</td><td class="red">-43 872 دينار جزائري</td><td>140 وحدة</td><td><span class="pill bad">وقف وراجع</span></td></tr>
+<tr><td><b>منتج ج</b></td><td>80%</td><td>84%</td><td>556 دينار جزائري</td><td>1 626 دينار جزائري</td><td class="green">115 552 دينار جزائري</td><td>18 وحدة</td><td><span class="pill warn">عاود اطلب ضرك</span></td></tr>
+</tbody></table></div><p class="muted">الطلبات بزاف ما تعنيش الربح بزاف. القرار يتبنى على التسليم والروتور والإعلان والمخزون مع بعض.</p></section>
+
+<section class="card"><h2>متابعة اللي ما ردوش</h2><div class="queue">
+<article><h3>طلب تجريبي 01</h3><p class="muted">المحاولة الأولى ما جاوبش. الرجوع في وقت مختلف مع رسالة قصيرة.</p><p>سلام حاولنا نعيطولك على طلبك وما لقيناكش إذا مازالك حاب المنتج رد علينا هنا ونكملو التأكيد</p><button class="btn mark" type="button">علّمها كمرسلة في النموذج</button></article>
+<article><h3>طلب تجريبي 02</h3><p class="muted">رد في الرسائل وطلب وقت آخر. يتبدل وقت الرجوع وما يضيعش الطلب.</p><button class="btn mark" type="button">علّمها كمجدولة في النموذج</button></article>
+<article><h3>طلب تجريبي 03</h3><p class="muted">ألغى بسبب معروف. يتسجل السبب باش تعرف واش تصلح في العرض ولا التوصيل.</p><button class="btn mark" type="button">علّمها كملغية في النموذج</button></article>
+</div><p class="muted">الأزرار هنا للتجربة برك وما ترسل حتى رسالة. في لوحتك تتنظم المحاولات والرسائل وأسباب الإلغاء على طلباتك.</p></section>
+
+<section class="card"><h2>وش تستلم كامل؟</h2><div class="grid">
+<p>✓ لوحة منتجاتك كامل<br>✓ ربح صافي لكل منتج وفترة</p><p>✓ تكلفة إعلان لكل تسليم<br>✓ حد تعادل قبل ما تخسر</p><p>✓ تنبيه مخزون ونقطة إعادة طلب<br>✓ متابعة اللي ما ردوش ورسائل جاهزة</p>
+</div><p class="muted">الإدخال يدوي ولا من جدولك. ما كاش ربط تلقائي مزعوم مع منصات الإعلان ولا شركات التوصيل، وما نطلبوش كلمة سر.</p>
+<p class="price">6000 دينار جزائري</p>
+<a class="btn goldbtn" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%B1%D8%A8%D8%AD%20%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%20%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B1%D9%83%D8%A8%20%D9%84%D9%88%D8%AD%D8%A9%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%8A">اطلب تركيب اللوحة</a>
+<a class="btn" href="../cod-profit.html">الحاسبة وتفاصيل الخدمة</a></section>
+</main>
+<div class="sticky"><span><b>الربح الحقيقي</b><br><span class="price">6000 دينار جزائري</span></span><a class="btn goldbtn" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B4%D9%81%D8%AA%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%A7%D9%84%D8%B1%D8%A8%D8%AD%20%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A">اطلب عبر واتساب</a></div>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g,' ');
+const scenarios={weak:{orders:180,confirmed:99,delivered:48,returns:51,price:3400,cost:1900,delivery:600,returnFee:400,ad:66672,stock:140,days:30},
+balanced:{orders:200,confirmed:140,delivered:98,returns:42,price:3900,cost:2100,delivery:600,returnFee:400,ad:60000,stock:90,days:30},
+strong:{orders:160,confirmed:128,delivered:108,returns:20,price:4500,cost:2200,delivery:600,returnFee:400,ad:60048,stock:18,days:30}};
+function calc(){
+ const v={};['orders','confirmed','delivered','returns','price','cost','delivery','returnFee','ad','stock','days'].forEach(id=>v[id]=Math.max(0,Number($(id).value)||0));
+ const revenue=v.delivered*v.price, product=v.delivered*v.cost, ship=v.delivered*v.delivery+v.returns*v.returnFee;
+ const net=revenue-product-ship-v.ad, cpa=v.delivered?v.ad/v.delivered:0;
+ const breakeven=v.delivered?(revenue-product-ship)/v.delivered:0;
+ const confirmRate=v.orders?v.confirmed/v.orders*100:0, deliveryRate=v.confirmed?v.delivered/v.confirmed*100:0;
+ const stockDays=v.delivered&&v.days?v.stock/(v.delivered/v.days):0;
+ $('net').textContent=fmt(net);$('net').className=net>=0?'green':'red';
+ $('cpa').textContent=fmt(cpa);$('breakeven').textContent=fmt(breakeven);
+ $('rates').textContent=Math.round(confirmRate)+'% / '+Math.round(deliveryRate)+'%';
+ $('stockDays').textContent=fmt(stockDays)+' يوم';$('per').textContent=fmt(v.delivered?net/v.delivered:0);
+ $('stockNote').textContent=stockDays<7?'تنبيه عاجل عاود اطلب ولا نقص الإعلان':stockDays<14?'قريب تبدا إعادة الطلب':'المخزون مرتاح على الوتيرة الحالية';
+ $('verdict').textContent=net<0?'الخلاصة: المنتج يخسر. تكلفة الإعلان فوق حد التعادل، وقف التكبير وراجع السومة ولا التأكيد ولا الروتور.':
+  stockDays<7?'الخلاصة: المنتج يربح بصح المخزون قريب يخلص. عاود اطلب ضرك قبل ما يوقف البيع.':
+  'الخلاصة: المنتج يربح وتكلفة الإعلان تحت حد التعادل. كبّر بحذر وراقب التسليم والمخزون.';
+ const max=Math.max(revenue,product,ship,v.ad,1);
+ [['barRevenue','valRevenue',revenue],['barCost','valCost',product],['barShip','valShip',ship],['barAd','valAd',v.ad]].forEach(([b,t,n])=>{$(b).style.width=Math.max(2,n/max*100)+'%';$(t).textContent=fmt(n)+' دينار جزائري'});
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.classList.remove('active'));b.classList.add('active');Object.entries(scenarios[b.dataset.s]).forEach(([k,n])=>$(k).value=n);calc()});
+document.querySelectorAll('.mark').forEach(b=>b.onclick=()=>{b.closest('article').classList.add('done');b.textContent='تسجلت في النموذج برك'});
+calc();
+</script></body></html>
