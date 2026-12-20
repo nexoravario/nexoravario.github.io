@@ -20,3 +20,75 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.45),tran
 @media(max-width:640px){.nv-strip a{flex-basis:200px}.nv-strip img{width:200px;height:250px}}
 
 .cat-nav{background:#17102e!important}
+
+/* ===== Contrast fix 2026-12-20: no invisible text on any page =====
+   Root cause: premium dark body text inherited into older light-theme
+   white surfaces (store/services/magazine), and old dark muted text
+   left on the new dark background. Every surface below is forced to a
+   dark card with light text, or keeps its light/gold surface with dark
+   text. Verified by automated WCAG contrast audit + screenshots. */
+body{color:var(--nv-text)!important}
+h1,h2,h3,h4{color:#fff}
+p,li,td,th,label,summary{color:inherit}
+/* generic light surfaces -> dark cards */
+details,form,.compare,table,.result,.faq-item,.link-card,.deliver article,.manage article,.work,.honest,.note,.badges span,.sticky,.offers,.portfolio,.screen-note{
+ background:linear-gradient(160deg,rgba(139,92,246,.14),rgba(23,16,46,.97))!important;
+ border-color:rgba(139,92,246,.4)!important;color:var(--nv-text)!important}
+details summary,details p,.faq-item summary,.faq-item p,.link-card h3,.link-card p,
+.deliver h3,.deliver p,.manage h3,.manage p,.work h3,.work p,.work a.open,.honest,
+.compare td,.compare th,table td,table th,.result,.badges span{color:var(--nv-text)!important}
+.compare th,table th{background:#241447!important;color:#fff!important}
+.compare td,table td{border-bottom-color:rgba(139,92,246,.3)!important}
+summary{color:#fff!important}
+/* form controls */
+input,select,textarea{background:rgba(10,6,24,.85)!important;color:#fff!important;border-color:rgba(167,139,250,.55)!important}
+input::placeholder,textarea::placeholder{color:#a78bfa!important}
+select option{background:#17102e;color:#fff}
+label{color:#ede9fe!important}
+.opts button,.filters button,.chip,.filter-btn{background:rgba(139,92,246,.14)!important;color:#ede9fe!important;border-color:rgba(167,139,250,.55)!important}
+.opts button[aria-pressed="true"],.filters button[aria-pressed="true"],.chip.active,.filter-btn.active{background:linear-gradient(90deg,var(--nv-violet),var(--nv-violet2))!important;color:#fff!important;border-color:transparent!important}
+.filter-input{background:rgba(10,6,24,.85)!important;color:#fff!important;border-color:rgba(167,139,250,.55)!important}
+.filter-input::placeholder{color:#a78bfa!important}
+/* old dark/muted text now on dark background */
+.lead,.note,.for,.path p,.trust p,.section-head p,.search-status,.card p,.service-card ul,
+.hero .tagline,footer,footer p,footer.site p,.article-meta,.article-date,.no-results,.card .trust{
+ color:#ddd6fe!important}
+.section-head h2,.path h3,.trust h3{color:#fff!important}
+body.magazine .section-head h2{background:linear-gradient(90deg,var(--nv-violet),var(--nv-violet2))!important;color:#fff!important}
+.tag,.kicker,.article-kicker{color:#f0c94a!important}
+.price{color:#f0c94a!important}
+.yes,.shows{color:#4ade80!important}
+.warn{color:#fbbf24!important}
+.old{color:#a78bfa!important}
+.media-copy a,.side-list a,.side-list h2{color:#fff!important}
+.media-copy small{color:#4ade80!important}
+.side-list a{border-bottom-color:rgba(139,92,246,.3)!important}
+.btn-outline{color:#ddd6fe!important;border-color:rgba(167,139,250,.7)!important}
+/* headers / nav that were light */
+header,header.site,.top{background:rgba(10,6,24,.92)!important;border-bottom:1px solid rgba(139,92,246,.35)!important;color:var(--nv-text)!important}
+header .brand,header nav a,.nav nav a,.brand small{color:var(--nv-text)!important}
+.brand b{color:#f0c94a!important}
+.hero:after{background:transparent!important}
+.skip{background:#241447!important;color:#fff!important}
+/* sticky bars + gold surfaces keep dark text */
+.sticky{color:var(--nv-text)!important}
+.sticky a,.top a.cta,.num,.badge,.news-label,.final-box,.final-box h2,.final-box p{color:#14213d!important}
+.final-box{background:linear-gradient(135deg,#f0c94a,#e8c96a)!important}
+.num{background:#f0c94a!important}
+.hero-cta .ghost{background:transparent!important;color:#fff!important;border:1.5px solid rgba(167,139,250,.7)!important}
+.hero-cta .main{background:linear-gradient(90deg,var(--nv-violet),var(--nv-violet2))!important;color:#fff!important}
+.send,.result a{background:#15803d!important;color:#fff!important}
+.buy{background:linear-gradient(90deg,var(--nv-violet),var(--nv-violet2))!important;color:#fff!important}
+.quiz{background:linear-gradient(160deg,rgba(139,92,246,.22),rgba(23,16,46,.97))!important;color:#fff!important;border:1px solid rgba(167,139,250,.5)}
+.quiz .note{color:#ddd6fe!important}
+.summary{background:#241447!important;color:#fff!important}
+section[style*="background:#fff"],section[style*="background: #fff"]{background:transparent!important}
+.icon{color:#14213d}
+/* contrast patch 2: badge/icon/magazine links/phone mockup */
+.badge{background:#f0c94a!important;color:#14213d!important}
+.icon{color:#f0c94a}
+body.magazine .icon,.deliver .icon{color:#14213d!important}
+body.magazine a:not(.btn):not(.nv-cta){color:#f0c94a!important}
+body.magazine .side-list a,body.magazine .media-copy a,body.magazine .feature-copy a,body.magazine .ticker-track a,body.magazine .cat-nav a{color:#fff!important}
+.screen .order h2,.screen .order p{color:#14213d!important}
+.screen .field{color:#43506b!important;background:#fff!important}
