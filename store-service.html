@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>متجر إلكتروني سريع للبراندات | NexoraVario</title>
-<meta name="description" content="متجر إلكتروني خفيف للملابس والبراندات في الجزائر: صور واضحة اختيار مقاس ولون وطلب دفع عند الاستلام بلا تعقيد. شوف النموذج الحي قبل ما تدفع.">
+<meta name="description" content="صفحة بيع أو متجر خفيف في الجزائر يبدا من 3000 دينار جزائري: نموذج حي قبل الدفع وطلب دفع عند الاستلام ونسخة احتياطية لمنتجاتك خارج تيليجرام وفيسبوك.">
+<meta property="og:title" content="متجر خفيف يبدا بنموذج حي | NexoraVario">
+<meta property="og:description" content="جاوب على 4 أسئلة واعرف واش يناسبك صفحة منتج ولا متجر مطور بلا كلمة سر وبلا وعود كاذبة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexoravario.github.io/store-service.html">
 <link rel="canonical" href="https://nexoravario.github.io/store-service.html">
 <link rel="icon" href="assets/logo.svg">
 <meta name="theme-color" content="#0b1e3a">
@@ -32,6 +36,10 @@ label{font-weight:800}input,select{width:100%;padding:12px;border:1.5px solid #c
 .note{color:#5b6a85;font-size:15px}.sticky{position:sticky;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #e3e8f2;padding:10px 0;backdrop-filter:blur(6px)}
 .sticky .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.sticky a{background:#f0c94a;color:#14213d;padding:11px 20px;border-radius:999px;font-weight:900;text-decoration:none;white-space:nowrap}
 footer{padding:28px 0 90px;color:#5b6a85}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hero-cta a{padding:13px 20px;border-radius:999px;font-weight:900;text-decoration:none}.hero-cta .main{background:#0b1e3a;color:#fff}.hero-cta .ghost{background:#fff;border:1.5px solid #cbd5e1}
+.quiz{background:#0b1e3a;color:#fff;border-radius:22px;padding:24px}.quiz .note{color:#dbe4f5}.quiz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}.quiz label{color:#fff}.result{background:#fff;color:#14213d;border-radius:16px;padding:18px;font-weight:800}.result a{display:inline-block;margin-top:10px;background:#1faa55;color:#fff;padding:11px 18px;border-radius:999px;text-decoration:none}
+.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}.compare th,.compare td{padding:13px;border-bottom:1px solid #e3e8f2;text-align:right;vertical-align:top}.compare th{background:#0b1e3a;color:#fff}.yes{color:#147a3d;font-weight:900}.warn{color:#9a7400;font-weight:900}
+details{background:#fff;border:1px solid #e3e8f2;border-radius:14px;padding:15px 18px;margin:10px 0}summary{font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -41,10 +49,11 @@ footer{padding:28px 0 90px;color:#5b6a85}
 <p class="kicker">متجر إلكتروني للملابس والبراندات</p>
 <h1>من فكرة إلى متجر جاهز للبيع بلا ما يخسرك البطء</h1>
 <p class="lead">الزبون يلقى صورة واضحة ويختار المقاس واللون ويكمل الطلب في خطوة وحدة. صفحة خفيفة تفتح بسرعة في الهاتف حتى مع اتصال ضعيف والطلب يوصلك منظما لواتسابك.</p>
+<div class="hero-cta"><a class="main" href="#quiz">اعرف واش يناسبك في دقيقة</a><a class="ghost" href="#demo">جرّب النموذج الحي</a></div>
 <div class="badges"><span>فتح سريع في الهاتف</span><span>اختيار مقاس ولون واضح</span><span>دفع عند الاستلام</span><span>تشوف النموذج قبل ما تدفع</span><span>بلا كلمة سر</span></div>
 </div>
 
-<section aria-label="نموذج حي">
+<section id="demo" aria-label="نموذج حي">
 <h2>جرّب النموذج بنفسك</h2>
 <p class="note">هذي منتجات تجريبية بأسماء عامة باش تشوف التجربة. متجرك يتبنى بصورك وأسعارك ومقاساتك الحقيقية.</p>
 <div class="grid" id="products"></div>
@@ -58,6 +67,58 @@ footer{padding:28px 0 90px;color:#5b6a85}
 <article class="card"><div class="num">3</div><h3>طلب في خطوة وحدة</h3><p>الاسم والهاتف والولاية برك. بلا حساب وبلا تسجيل وبلا صفحات زيادة.</p></article>
 <article class="card"><div class="num">4</div><h3>فيديو يجيب الزبون</h3><p>الباقة المطورة فيها فيديوهان إعلانيان بزاويتين مختلفتين باش تجرب واش يبيع خير.</p></article>
 </div>
+</section>
+
+<section id="quiz"><div class="quiz">
+<h2>جاوب على 4 أسئلة ونقولولك واش يناسبك</h2>
+<p class="note">بلا تسجيل وبلا ما تبعث حتى معلومة. الجواب يتحسب في هاتفك برك وانت تقرر تبعثو في واتساب ولا لا.</p>
+<div class="quiz-grid">
+<label>وين تبيع دروك<select id="qChannel"><option value="social">فيسبوك أو إنستغرام أو تيليجرام</option><option value="shop">عندي محل</option><option value="new">مازال نبدا</option></select></label>
+<label>شحال عندك منتج<select id="qCount"><option value="one">منتج واحد أو عائلة وحدة</option><option value="few">من 2 إلى 10</option><option value="many">أكثر من 10</option></select></label>
+<label>أكبر مشكل عندك<select id="qPain"><option value="messages">الأسئلة والطلبات تضيع في الخاص</option><option value="trust">الزبون ما يثقش وما يكملش</option><option value="channel">خايف نخسر القناة والزبائن</option><option value="ads">الإعلان يجيب فضوليين برك</option></select></label>
+<label>واش تحب تبدا بيه<select id="qGoal"><option value="test">نجرب منتج واحد بسومة صغيرة</option><option value="store">متجر بعدة منتجات ومقاسات</option><option value="content">صفحة وفيديو إعلاني مع بعض</option></select></label>
+</div>
+<div class="result" id="quizResult" role="status"></div>
+</div></section>
+
+<section>
+<h2>ما تخليش تجارتك مربوطة بقناة وحدة</h2>
+<p class="lead">إذا تسكرت قناة تيليجرام ولا صفحة فيسبوك ولا تبدلت قواعد المنصة المنتجات والأسعار والزبائن ما لازمش يضيعو معاها.</p>
+<div class="steps">
+<article class="card"><div class="num">1</div><h3>نسخة عندك</h3><p>صورك وأسعارك ومقاساتك تتجمع في صفحة عندك رابطها وتقدر تبعثو في أي قناة.</p></article>
+<article class="card"><div class="num">2</div><h3>طلب واضح</h3><p>الزبون يشوف السومة والتوصيل ويعمر الاسم والهاتف والولاية بلا ما يعاود يسقسي في الخاص.</p></article>
+<article class="card"><div class="num">3</div><h3>بياناتك عندك</h3><p>الطلبات تروح لواتسابك أو جدولك حسب الاتفاق وما نطلبوش كلمة السر.</p></article>
+<article class="card"><div class="num">4</div><h3>حدود صريحة</h3><p>هذي واجهة بيع خفيفة ماشي منصة مخزون ودفع إلكتروني كاملة. أي ربط زايد يتفق عليه قبل البداية.</p></article>
+</div>
+</section>
+
+<section>
+<h2>علاش تبدا صغير خير من ما تدفع كبير من الأول</h2>
+<div style="overflow-x:auto"><table class="compare">
+<tr><th>واش يهمك</th><th>عندنا</th><th>متجر كامل مدى الحياة</th></tr>
+<tr><td>سومة البداية</td><td><span class="yes">3000 دينار جزائري</span> لصفحة منتج أو 6000 دينار جزائري للباقة المطورة</td><td>عشرات الآلاف قبل ما تعرف واش يبيع</td></tr>
+<tr><td>قبل الدفع</td><td><span class="yes">تشوف نموذجا حيا بمنتجك</span> ووجهة الطلب غير مربوطة</td><td>غالبا تشوف نماذج ناس آخرين</td></tr>
+<tr><td>التجربة</td><td>تختبر منتجا واحدا وفيديو ثم تكبر إذا بان الطلب</td><td>تلتزم بمتجر كامل من النهار الأول</td></tr>
+<tr><td>الحدود</td><td><span class="warn">بلا مخزون ودفع إلكتروني تلقائي</span> إلا باتفاق خاص</td><td>لوحة ومزايا أوسع إذا كنت تحتاجها فعلا</td></tr>
+</table></div>
+<p class="note">إذا عندك مئات المنتجات وفريق ومخزون يتبدل كل ساعة المتجر الكامل يقدر يناسبك خير. نقولوهالك قبل ما نبيعولك.</p>
+</section>
+
+<section>
+<h2>كيفاش نخدمو</h2>
+<div class="steps">
+<article class="card"><div class="num">1</div><h3>ابعث منتجك</h3><p>صور واضحة والسومة والمقاسات ومعلومات التوصيل المؤكدة.</p></article>
+<article class="card"><div class="num">2</div><h3>شوف النموذج</h3><p>نبنيو معاينة حية بمنتجك وتراجع النصوص والأسعار بنفسك.</p></article>
+<article class="card"><div class="num">3</div><h3>وافق ثم نربطو</h3><p>بعد الموافقة نربطو وجهة الطلب المتفق عليها ونتحققو من طلب تجريبي.</p></article>
+</div>
+</section>
+
+<section>
+<h2>أسئلة قبل ما تبدا</h2>
+<details><summary>عندي قناة تيليجرام برك تقدرو تنقلو منتجاتي</summary><p>نقدرو نبداو من روابط وصور منتجاتك اللي تبعثهالنا ونرتبوها في صفحة أو متجر خفيف. ما ندخلوش لحسابك وما نطلبوش كلمة السر.</p></details>
+<details><summary>هل السومة فيها دومان واستضافة مدى الحياة</summary><p>لا نعدوش بحاجة ما هيش مكتوبة في الاتفاق. السومة للخدمة المذكورة وأي دومان أو ربط أو صيانة يتحدد قبل البداية.</p></details>
+<details><summary>هل تضمنولي المبيعات</summary><p>لا. المنتج والسومة والإعلان والتوصيل كامل يأثرو. نضمنو الخدمة المتفق عليها ونموذجا تشوفو قبل الدفع.</p></details>
+<details><summary>وين يروحو الطلبات</summary><p>حسب الباقة والاتفاق لواتسابك أو جدولك. في المعاينة تبقى وجهة الطلب غير مربوطة حتى توافق.</p></details>
 </section>
 
 <section id="order">
@@ -114,6 +175,19 @@ document.getElementById("orderForm").addEventListener("submit",e=>{
  const msg=`سلام حاب نموذج متجر إلكتروني نبيع ${v("product")} عدد المنتجات ${v("count")} الاسم ${v("name")} الهاتف ${v("phone")} الولاية ${v("wilaya")}${extra}`;
  window.open("https://wa.me/213551209693?text="+encodeURIComponent(msg),"_blank","noopener");
 });
+
+// 60-second recommender: runs locally, sends nothing until the visitor taps WhatsApp.
+const quizIds=["qChannel","qCount","qPain","qGoal"];
+function recommend(){
+ const v=id=>document.getElementById(id).value;
+ let pack="صفحة منتج مع فيديو 3000 دينار جزائري",why="تبدا بمنتج واحد وتختبر الطلب قبل ما تكبر";
+ if(v("qCount")==="many"||v("qGoal")==="store"){pack="الباقة المطورة 6000 دينار جزائري";why="عندك منتجات ومقاسات تحتاج ترتيبا وطلبا منظما";}
+ if(v("qPain")==="channel")why+=" وتولي عندك نسخة من منتجاتك خارج القناة";
+ if(v("qPain")==="messages")why+=" والسومة والاستمارة ينقصو أسئلة الخاص";
+ const msg=`سلام جاوبت على أسئلة الموقع ونحب ${pack} نبيع دروك عبر ${document.getElementById("qChannel").selectedOptions[0].text} وعندي ${document.getElementById("qCount").selectedOptions[0].text}`;
+ document.getElementById("quizResult").innerHTML=`<strong>اللي يناسبك: ${pack}</strong><br>${why}. تشوف نموذجا حيا بمنتجك قبل ما تدفع.<br><a target="_blank" rel="noopener" href="https://wa.me/213551209693?text=${encodeURIComponent(msg)}">ابعث النتيجة في واتساب</a>`;
+}
+quizIds.forEach(id=>document.getElementById(id).addEventListener("change",recommend));recommend();
 </script>
 </body>
 </html>
