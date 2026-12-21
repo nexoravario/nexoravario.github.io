@@ -12,12 +12,19 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.45),tran
 .nv-hero p{color:var(--nv-muted);font-size:18px;max-width:760px;margin:12px auto}
 .nv-cta{display:inline-block;margin:14px 6px;padding:16px 34px;border-radius:999px;background:linear-gradient(90deg,var(--nv-violet),var(--nv-violet2));color:#fff!important;font-weight:900;font-size:19px;text-decoration:none;box-shadow:0 14px 36px rgba(139,92,246,.5)}
 .nv-cta.ghost{background:transparent;border:2px solid var(--nv-violet)}
-.nv-strip{display:flex;gap:14px;overflow-x:auto;padding:18px 4px;scroll-snap-type:x mandatory}
-.nv-strip a{flex:0 0 240px;scroll-snap-align:start;text-decoration:none}
-.nv-strip img{width:240px;height:300px;object-fit:cover;border-radius:22px;border:1px solid rgba(167,139,250,.5)}
-.nv-strip span{display:block;color:#fff;font-weight:800;padding:10px 4px;text-align:center}
+/* Service strip: source artwork is 1200x675 landscape with Arabic text.
+   Keep the whole frame visible; never force it into a portrait crop. */
+.nv-strip{display:flex;gap:14px;overflow-x:auto;padding:18px 4px 10px;scroll-snap-type:x proximity;scroll-padding-inline:4px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.nv-strip a{flex:0 0 min(320px,100%);min-width:0;scroll-snap-align:start;text-decoration:none}
+.nv-strip img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;object-position:center;background:#120b28;border-radius:22px;border:1px solid rgba(167,139,250,.5)}
+.nv-strip span{display:block;color:#fff;font-weight:800;line-height:1.6;padding:10px 4px;text-align:center;overflow-wrap:anywhere}
 .nv-badge{display:inline-block;padding:7px 16px;border:1px solid var(--nv-violet);border-radius:999px;color:#ddd6fe;font-weight:700}
-@media(max-width:640px){.nv-strip a{flex-basis:200px}.nv-strip img{width:200px;height:250px}}
+@media(max-width:640px){
+ .nv-hero{padding:0 10px}.nv-hero-box{padding:28px 14px;border-radius:26px}
+ .nv-strip{gap:12px;padding-inline:2px;scroll-padding-inline:2px}
+ .nv-strip a{flex-basis:min(300px,calc(100vw - 58px))}
+ .nv-strip img{border-radius:18px}
+}
 
 .cat-nav{background:#17102e!important}
 
