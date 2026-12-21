@@ -2,7 +2,7 @@ import * as m from './merchant-core.js';
 import { createItem, dueQueue, dueSignature, filterItems } from '../confirmation-assistant/core.js';
 import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy } from '../confirmation-assistant/app.js';
 import { serializeBackup, parseBackup, saveItems, loadItems } from '../confirmation-assistant/storage.js';
-import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, withoutLinkedItems } from './confirmation-sync.js';
+import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
 let state; try{state=JSON.parse(localStorage.getItem(KEY))||{products:[],orders:[],fees:{}}}catch{state={products:[],orders:[],fees:{}}}
 // طابور التأكيد: نفس الحفظ المحلي متاع المساعد المستقل، بلا مصدر ثاني يتعارض معاه.
@@ -25,6 +25,10 @@ function syncQueue(){
 }
 for(const id of ['#feeWilaya','#orderWilaya'])$(id).innerHTML=m.WILAYAS.map(([c,n])=>`<option value="${c}">${c} — ${n}</option>`).join('');
 const canDeleteQueueItem=item=>canRemoveFromQueue(state.orders,item);
+// أزرار نتيجة البطاقة تتبع حالة الطلب المرتبط: المشحون ما يعرضش «ملغي» الميت
+const outcomesForQueueItem=item=>outcomesFor(item,state.orders);
+// التراجع/واتساب البطاقة يتبعو حالة الطلب: المشحون ما يعرضش تراجعا ميتا ولا «قبل الشحن»
+const cardOptsForQueueItem=item=>({canUndo:canUndoFromQueue(state.orders,item),showWhatsapp:canWhatsappFromQueue(state.orders,item)});
 function render(){
  syncQueue();
  const s=m.summarize(state.orders);
@@ -41,7 +45,7 @@ function render(){
  $('#confirmStats').innerHTML=metricsHtml(confirmItems);
  $('#confirmDups').innerHTML=duplicatesHtml(confirmItems)
   +(confirmConflicts?`<p class="warn" role="alert">تنبيه: ${confirmConflicts} تعارض بين حالة الطلب في اللوحة ونتيجة التأكيد — ما بدلنا حتى جهة، تحقق بنفسك قبل الشحن.</p>`:'');
- $('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesFor,3,confirmQuery,canDeleteQueueItem);
+ $('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesForQueueItem,3,confirmQuery,canDeleteQueueItem,cardOptsForQueueItem);
  lastDueSig=sigNow();
  $('#dueJump').textContent=`طابور التأكيد — ${dueQueue(confirmItems).length} مستحق الآن`;
 }
@@ -55,7 +59,7 @@ $('#demo').onclick=()=>{if(state.products.length&&!confirm('تبدل البيا�
  [['زبون خيالي 1','0550123456',9,'delivered'],['زبون خيالي 2','0660123456',16,'shipped'],['زبون خيالي 3','0770123456',9,'returned'],['زبون خيالي 4','0550654321',9,'new']].forEach(([customer,phone,wilaya,status],i)=>state.orders.push({...m.createOrder({id:'demo-'+i,customer,phone,wilaya,quantity:1,adCost:250,returnFee:400},p,state.fees),status}));save();saveQueue();render();cmsg('الطلب الخيالي الجديد دخل طابور التأكيد وحدو — جرب تأكدو من هنا.')};
 $('#clear').onclick=()=>{if(confirm('تمسح كل بيانات اللوحة المحلية وعناصر طلباتها من الطابور؟ المواعيد المستقلة تبقى.')){state={products:[],orders:[],fees:{}};confirmItems=withoutLinkedItems(confirmItems);save();saveQueue();render();cmsg('تمسحت بيانات اللوحة وعناصر طلباتها من الطابور.')}};
 // بحث الطابور: الحقل خارج #confirmQueue، الكتابة تعاود عرض الطابور برك والتركيز يبقى
-$('#confirmSearch').addEventListener('input',e=>{confirmQuery=e.target.value;$('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesFor,3,confirmQuery,canDeleteQueueItem);lastDueSig=sigNow()});
+$('#confirmSearch').addEventListener('input',e=>{confirmQuery=e.target.value;$('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesForQueueItem,3,confirmQuery,canDeleteQueueItem,cardOptsForQueueItem);lastDueSig=sigNow()});
 // اللوحة تبقى مفتوحة ووقت الرجوع يفوت: كل 30 ثانية (وعند الرجوع للصفحة من
 // الخلفية) نعاودو عرض الطابور وعدد المستحقين غير كي تبدلو، بلا ما نمسو
 // نماذج المنتج/الطلب، ونتأجلو كي التاجر في نص خدمة داخل بطاقة.
@@ -64,7 +68,7 @@ const refreshDue=()=>{
  if(sig===lastDueSig)return;
  if(queueBusy($('#confirmQueue'),document.activeElement))return;
  lastDueSig=sig;
- $('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesFor,3,confirmQuery,canDeleteQueueItem);
+ $('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesForQueueItem,3,confirmQuery,canDeleteQueueItem,cardOptsForQueueItem);
  const n=dueQueue(confirmItems).length;
  $('#dueJump').textContent=`طابور التأكيد — ${n} مستحق الآن`;
  if(n&&!$('#confirmMsg').textContent.includes('⚠'))cmsg(`ولى عندك ${n} مستحق الآن — اتصل بهذو أولا.`);

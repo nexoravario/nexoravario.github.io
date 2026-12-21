@@ -11,9 +11,44 @@ export const linkedOrderId = (item) =>
     ? item.id.slice(ORDER_PREFIX.length)
     : null;
 
-// النتائج المسموحة في طابور اللوحة: المرتبط بطلب ما يتسلمش/يرجعش من هنا.
-export const outcomesFor = (item) =>
-  linkedOrderId(item) ? ["confirmed", "unreachable", "cancelled"] : undefined;
+// النتائج المسموحة في طابور اللوحة تتبع حالة الطلب المرتبط، ماشي الربط برك:
+// المرتبط ما يتسلمش/يرجعش من هنا، والمشحون كان يعرض زر «ملغي» والضغط عليه
+// يترفض دايما (الشحن ما يتلغاش من الطابور) — زر ميت يضيع وقت التاجر ويخليه
+// يحسب الإلغاء تسجل. الجديد: تأكيد/ما ردش/إلغاء، المؤكد: إلغاء قبل الشحن
+// برك، والمشحون وما بعدو يتبدلو من قائمة الطلبات برك. اليتيم (طلبو تمسح)
+// يبقى كيما كان، والمستقل بلا حبس (undefined = كل النتائج).
+export const outcomesFor = (item, orders = []) => {
+  const oid = linkedOrderId(item);
+  if (!oid) return undefined;
+  const order = orders.find((o) => o.id === oid);
+  if (!order || order.status === "new") return ["confirmed", "unreachable", "cancelled"];
+  if (order.status === "confirmed") return ["cancelled"];
+  return [];
+};
+
+// زر التراجع وواتساب البطاقة يتبعو حالة الطلب المرتبط ثاني، ماشي حالة العنصر
+// برك: طلب تأكد من الطابور ومن بعد تشحن كانت بطاقتو تعرض «ارجع على آخر نتيجة»
+// والضغط عليه (بعد تأكيد) يترفض دايما خاطر الشحن ما يتمسحش، وواتساب يقول
+// للزبون «علّمنا قبل الشحن» والطلب تشحن خلاص. التراجع يبان غير كي حالة الطلب
+// هي بالضبط نتيجة الضغطة (نفس حارس applyQueueUndo)، وواتساب الطابور يبان غير
+// كي رسالتو تطابق حالة الطلب — المشحون عندو واتساب قائمة الطلبات بحالتو الصحيحة.
+// المستقل واليتيم (طلبو تمسح) ما يتحبسوش.
+export const canUndoFromQueue = (orders, item) => {
+  const oid = linkedOrderId(item);
+  if (!oid) return true;
+  const order = orders.find((o) => o.id === oid);
+  if (!order) return true;
+  const from = { confirmed: "confirmed", cancelled: "cancelled", unreachable: "new" }[item.status];
+  return from !== undefined && order.status === from;
+};
+export const canWhatsappFromQueue = (orders, item) => {
+  const oid = linkedOrderId(item);
+  if (!oid) return true;
+  const order = orders.find((o) => o.id === oid);
+  if (!order) return true;
+  return (["pending", "unreachable"].includes(item.status) && order.status === "new")
+    || (item.status === "confirmed" && order.status === "confirmed");
+};
 
 export function confirmationItemForOrder(order, now = new Date()) {
   const wilaya = WILAYAS.find((w) => w[0] === order.wilaya)?.[1] || order.wilaya;

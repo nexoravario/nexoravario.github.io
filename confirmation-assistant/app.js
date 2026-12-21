@@ -38,7 +38,9 @@ export const ALL_OUTCOMES = ["confirmed", "unreachable", "cancelled", "delivered
 
 // deletable=false يخفي زر المسح: لوحة التاجر تخفيه على العنصر المرتبط بطلب
 // موجود، خاطر مسحو من الطابور برك ترجعو المزامنة ولا تكسر حالة الطلب.
-export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = true) {
+// cardOpts.canUndo/showWhatsapp=false يخفيو التراجع/واتساب: اللوحة تحبسهم كي
+// حالة الطلب المرتبط تقدمت (تشحن) باش ما يبانش زر ميت ولا رسالة «قبل الشحن».
+export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = true, cardOpts = {}) {
   // غير النتائج اللي تسمح بيها حالة العنصر (NEXT_OUTCOMES) وتسمح بيها الجهة
   // العارضة معا: البطاقة النهائية ما فيهاش أزرار نتيجة تتضغط بالغالط.
   const allowed = (NEXT_OUTCOMES[item.status] || []).filter((s) => allowedOutcomes.includes(s));
@@ -48,7 +50,7 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
   // التراجع يبان غير كي آخر نتيجة هي الحالة الحالية: ضغطة غالطة على نتيجة
   // نهائية تتصلح، بصح تبديل جا من المزامنة ما يتكتبش فوقو من هنا.
   const last = item.attempts[item.attempts.length - 1];
-  const undo = last && last.outcome === item.status
+  const undo = last && last.outcome === item.status && cardOpts.canUndo !== false
     ? `<div class="row"><button type="button" class="btn" data-undo="${esc(item.id)}" aria-label="ارجع على آخر نتيجة لـ${esc(item.name)}">ارجع على آخر نتيجة (${esc(STATUSES[last.outcome])})</button></div>`
     : "";
   // وقت ونتيجة آخر محاولة كانو يتسجلو وما يبانوش (العدد برك): التاجر ما يعرفش
@@ -69,7 +71,7 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
   // التاجر يقدر يحتاج يتصل على رجوع ولا استفسار — وواتساب المؤكد يبقى
   // برسالة «طلبك مؤكد» من whatsappLink، ماشي طلب تأكيد جديد.
   const needsConfirm = ["pending", "unreachable"].includes(item.status);
-  const showWhatsapp = needsConfirm || item.status === "confirmed";
+  const showWhatsapp = (needsConfirm || item.status === "confirmed") && cardOpts.showWhatsapp !== false;
   return `<article class="card" data-card="${esc(item.id)}">
     <header><strong>${esc(item.name)}</strong><span class="badge">${esc(TYPES[item.type])} · ${esc(STATUSES[item.status])}</span></header>
     <p>${esc(item.title)} — ${esc(fmtTotal(item.total))}</p>
@@ -89,7 +91,9 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
     ${allowed.length ? `<label>السبب<select data-reason="${esc(item.id)}" aria-label="سبب نتيجة ${esc(item.name)}">${reasons}</select></label>
     ${allowed.includes("unreachable") ? `<label>وقت الرجوع إذا ما ردش<input type="datetime-local" data-callback="${esc(item.id)}" aria-label="وقت رجوع ${esc(item.name)} إذا ما ردش"></label>` : ""}
     <div class="row wrap" role="group" aria-label="نتيجة محاولة ${esc(item.name)}">${outcomes}</div>`
-    : `<p class="muted">حالة نهائية في طابور التأكيد — ما تتبدلش بنتيجة جديدة من هنا.</p>`}
+    : (NEXT_OUTCOMES[item.status] || []).length
+      ? `<p class="muted">ما كاش نتيجة تتسجل من هنا لهذي الحالة — تبديلها يكون من قائمة الطلبات.</p>`
+      : `<p class="muted">حالة نهائية في طابور التأكيد — ما تتبدلش بنتيجة جديدة من هنا.</p>`}
     ${undo}
     ${deletable ? `<div class="row"><button type="button" class="btn" data-remove="${esc(item.id)}" aria-label="امسح عنصر ${esc(item.name)} من الطابور">امسح هذا العنصر</button></div>` : ""}
   </article>`;
@@ -98,7 +102,7 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
 // outcomesFor(item) يخلي اللوحة تحبس نتائج التسليم/الرجوع على الطلبات المرتبطة بيها،
 // خاطر حالة الشحن والتسليم والمخزون والربح تتبدل من قائمة الطلبات برك.
 // headingLevel: المساعد المستقل h2، وداخل لوحة التاجر الطابور تحت h2 متاع اللوحة فيولي h3.
-export function queueHtml(items, now = new Date(), outcomesFor = () => ALL_OUTCOMES, headingLevel = 2, query = "", canDelete = () => true) {
+export function queueHtml(items, now = new Date(), outcomesFor = () => ALL_OUTCOMES, headingLevel = 2, query = "", canDelete = () => true, cardOptsFor = () => ({})) {
   const h = headingLevel === 3 ? "h3" : "h2";
   const searching = String(query ?? "").trim() !== "";
   const shown = filterItems(items, query);
@@ -112,7 +116,7 @@ export function queueHtml(items, now = new Date(), outcomesFor = () => ALL_OUTCO
     ? `<p class="muted">${searching ? "المكالمة الجاية في نتائج البحث" : "المكالمة الجاية"}: ${esc(next.name)} — ${esc(fmtWhen(next.nextCallAt))}.</p>`
     : "";
   const section = (title, list, empty) =>
-    `<section><${h}>${title} (${list.length})</${h}>${list.length ? list.map((i) => itemCardHtml(i, outcomesFor(i), canDelete(i))).join("") : `<p class="muted">${empty}</p>`}</section>`;
+    `<section><${h}>${title} (${list.length})</${h}>${list.length ? list.map((i) => itemCardHtml(i, outcomesFor(i), canDelete(i), cardOptsFor(i))).join("") : `<p class="muted">${empty}</p>`}</section>`;
   // البحث يصفّي العرض برك: الإحصائيات وتنبيه التكرار يبقاو على كل العناصر
   const note = searching ? `<p class="muted">نتائج البحث: ${shown.length} من ${items.length} — امسح البحث باش تشوف الكل.</p>` : "";
   const emptyDue = searching && !shown.length ? "ما لقينا حتى عنصر يطابق البحث." : "ما كاش حتى واحد مستحق الآن.";
