@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح أمني: تحقق من بصمة الملف قبل ما تثبت أي برنامج — NexoraVario</title><meta name="description" content="بصمة SHA-256 تقولك إذا الملف المنزل هو نفسه اللي نشرو صاحبو. خطوات التحقق في ويندوز وTermux وواش تدير إذا ما تطابقتش."><link rel="canonical" href="https://nexoravario.github.io/articles/verify-file-sha256-before-install.html">
+<meta property="og:title" content="شرح أمني: تحقق من بصمة الملف قبل ما تثبت أي برنامج"><meta property="og:description" content="بصمة SHA-256 تقولك إذا الملف المنزل هو نفسه اللي نشرو صاحبو. خطوات التحقق في ويندوز وTermux وواش تدير إذا ما تطابقتش."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/verify-file-sha256-before-install.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/verify-file-sha256.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"شرح أمني: تحقق من بصمة الملف قبل ما تثبت أي برنامج","datePublished":"2026-12-21","author":{"@type":"Organization","name":"NexoraVario"},"mainEntityOfPage":"https://nexoravario.github.io/articles/verify-file-sha256-before-install.html"}</script>
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · أمن</p><h1>شرح أمني: تحقق من بصمة الملف قبل ما تثبت أي برنامج</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-21">21 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/verify-file-sha256.svg" alt="هاتف فيه ملف وبصمة تحقق وعلامة صح قبل التثبيت" width="1200" height="675">
+<nav class="toc" aria-label="محتويات المقال"><strong>في هذا المقال</strong><ul><li><a href="#why">واش هي بصمة الملف</a></li><li><a href="#steps">خطوات التحقق</a></li><li><a href="#windows">في ويندوز</a></li><li><a href="#termux">في الهاتف وTermux</a></li><li><a href="#mismatch">إذا ما تطابقتش البصمة</a></li><li><a href="#sources">المصادر</a></li></ul></nav>
+<h2 id="why">واش هي بصمة الملف</h2>
+<p>كي تنزل برنامج من الإنترنت، الاسم والشكل ما يكفيوش باش تعرف بلي الملف هو نفسه اللي نشرو صاحبو. بصمة SHA-256 هي سلسلة طويلة من الحروف والأرقام تتحسب من محتوى الملف كامل. إذا تبدل غير حرف واحد في الملف، البصمة تتبدل. على هذي، بزاف مشاريع رسمية تحط البصمة بجنب رابط التنزيل باش تقارنها مع الملف اللي وصلك قبل ما تثبتو.</p>
+<p>البصمة ما تقولكش بلي البرنامج آمن ولا مليح، هي تقولك غير بلي الملف ما تبدلش على النسخة اللي نشرها صاحبها. لازم ثاني تنزل من الموقع الرسمي وتقرا واش راك تثبت. راجع <a href="protect-phone-accounts.html">حماية حسابات الهاتف</a> و<a href="free-github-tools-scrcpy-syncthing-keepassxc.html">أدوات مجانية مفتوحة المصدر</a> و<a href="termux-common-errors-fixes.html">أخطاء Termux الشائعة</a>.</p>
+<h2 id="steps">خطوات التحقق</h2>
+<ol><li>ادخل لصفحة التنزيل الرسمية تاع المشروع، ماشي رابط جاك في تعليق ولا رسالة مجهولة.</li><li>نزل الملف وخليه يكمل، وما تفتحوش وما تثبتوش قبل التحقق.</li><li>انسخ بصمة SHA-256 المنشورة بجنب نفس النسخة ونفس اسم الملف بالضبط.</li><li>احسب بصمة الملف اللي عندك بالأمر المناسب لنظامك لتحت.</li><li>قارن السلسلتين كاملين حرف بحرف، ماشي غير البداية والنهاية. الحروف الكبيرة والصغيرة ما تفرقش.</li></ol>
+<h2 id="windows">في ويندوز</h2>
+<p>افتح PowerShell في مجلد التنزيلات واكتب الأمر هذا مع تبديل اسم الملف:</p>
+<p><code>Get-FileHash .\program.exe -Algorithm SHA256</code></p>
+<p>الأداة هذي موجودة في ويندوز وتستعمل SHA256 كخيار افتراضي حسب توثيق مايكروسوفت الرسمي. النتيجة تبان في سطر Hash، قارنها مع البصمة المنشورة.</p>
+<h2 id="termux">في الهاتف وTermux</h2>
+<p>في Termux ولا لينكس، ادخل للمجلد اللي فيه الملف واكتب:</p>
+<p><code>sha256sum program.zip</code></p>
+<p>تخرج البصمة وبجنبها اسم الملف. إذا المشروع حط ملف بصمات جاهز، تقدر تخلي الأداة تقارن وحدها بالأمر <code>sha256sum -c SHA256SUMS.txt</code>، ولازم يبان بلي الملف سليم. إذا راك تتعلم Termux من الصفر، ابدأ من <a href="termux-intro.html">شرح Termux للمبتدئين</a>.</p>
+<h2 id="mismatch">إذا ما تطابقتش البصمة</h2>
+<ul><li>ما تثبتش الملف وما تفتحوش، حتى لو الاسم والشكل يبانو صحاح.</li><li>تأكد بلي راك تقارن مع بصمة نفس النسخة ونفس الملف، ماشي نسخة أخرى.</li><li>امسح النسخة اللي عندك وعاود التنزيل من الموقع الرسمي برك.</li><li>إذا عاودت وما تطابقتش، وقف وبلغ صاحب المشروع من قناتو الرسمية، وما تجربش روابط بديلة مجهولة.</li></ul>
+<p>هذي عادة صغيرة تحمي خدمتك وحسابات زبائنك، خاصة كي تخدم من هاتف واحد. وإذا حبيت فريق رقمي ينظم خدمتك وردودك، التجربة عندنا 2500 دينار جزائري، ومن بعد 10000 دينار جزائري في الشهر.</p>
+<h2 id="sources">المصادر</h2>
+<ul><li><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-5.1" rel="noopener">توثيق مايكروسوفت الرسمي لأداة حساب بصمة الملف</a></li><li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities" rel="noopener">دليل GNU الرسمي لأدوات بصمات SHA-2</a></li></ul>
+
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script><script src="../i18n.js?v=20261221-lang" defer></script></body></html>
