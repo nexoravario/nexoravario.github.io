@@ -36,6 +36,18 @@ export function duplicatesHtml(items) {
 
 export const ALL_OUTCOMES = ["confirmed", "unreachable", "cancelled", "delivered", "returned"];
 
+// وقت رجوع «ما ردش» كان يتعمر بمنتقي تاريخ/ساعة في كل مرة — بزاف لمسات في
+// الهاتف والتاجر في نص مكالمات. زرّان سريعان يعمرو الحقل (بعد ساعة / غدوة
+// نفس الوقت) والتاجر يبقى هو اللي يضغط «ما ردش» باش يتسجل، ولا يبدل الوقت بيدو.
+export function callbackPreset(kind, now = new Date()) {
+  const d = new Date(now);
+  if (kind === "hour") d.setHours(d.getHours() + 1);
+  else if (kind === "tomorrow") d.setDate(d.getDate() + 1);
+  else return null;
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 // deletable=false يخفي زر المسح: لوحة التاجر تخفيه على العنصر المرتبط بطلب
 // موجود، خاطر مسحو من الطابور برك ترجعو المزامنة ولا تكسر حالة الطلب.
 // cardOpts.canUndo/showWhatsapp=false يخفيو التراجع/واتساب: اللوحة تحبسهم كي
@@ -89,7 +101,11 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
       <button type="button" class="btn" data-copy-script="${esc(item.id)}" aria-label="انسخ نص مكالمة ${esc(item.name)}">انسخ نص المكالمة</button>
     </details>` : ""}
     ${allowed.length ? `<label>السبب<select data-reason="${esc(item.id)}" aria-label="سبب نتيجة ${esc(item.name)}">${reasons}</select></label>
-    ${allowed.includes("unreachable") ? `<label>وقت الرجوع إذا ما ردش<input type="datetime-local" data-callback="${esc(item.id)}" aria-label="وقت رجوع ${esc(item.name)} إذا ما ردش"></label>` : ""}
+    ${allowed.includes("unreachable") ? `<label>وقت الرجوع إذا ما ردش<input type="datetime-local" data-callback="${esc(item.id)}" aria-label="وقت رجوع ${esc(item.name)} إذا ما ردش"></label>
+    <div class="row wrap" role="group" aria-label="وقت رجوع سريع لـ${esc(item.name)}">
+      <button type="button" class="btn" data-callback-preset="hour" data-id="${esc(item.id)}" aria-label="رجوع ${esc(item.name)} بعد ساعة">بعد ساعة</button>
+      <button type="button" class="btn" data-callback-preset="tomorrow" data-id="${esc(item.id)}" aria-label="رجوع ${esc(item.name)} غدوة نفس الوقت">غدوة نفس الوقت</button>
+    </div>` : ""}
     <div class="row wrap" role="group" aria-label="نتيجة محاولة ${esc(item.name)}">${outcomes}</div>`
     : (NEXT_OUTCOMES[item.status] || []).length
       ? `<p class="muted">ما كاش نتيجة تتسجل من هنا لهذي الحالة — تبديلها يكون من قائمة الطلبات.</p>`
@@ -206,6 +222,16 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
     } catch (err) { render(err.message); }
   });
   $("#queue").addEventListener("click", async (e) => {
+    const presetBtn = e.target.closest("[data-callback-preset]");
+    if (presetBtn) {
+      const input = document.querySelector(`[data-callback="${CSS.escape(presetBtn.dataset.id)}"]`);
+      const value = callbackPreset(presetBtn.dataset.callbackPreset);
+      if (input && value) {
+        input.value = value;
+        $("#msg").textContent = `تحدد وقت الرجوع: ${fmtWhen(new Date(value).toISOString())} — اضغط «ما ردش» باش يتسجل، ولا بدلو بيدك.`;
+      }
+      return;
+    }
     const copyBtn = e.target.closest("[data-copy-script]");
     if (copyBtn) {
       const item = items.find((i) => i.id === copyBtn.dataset.copyScript);

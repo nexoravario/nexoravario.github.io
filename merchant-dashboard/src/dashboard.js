@@ -1,6 +1,6 @@
 import * as m from './merchant-core.js';
 import { createItem, dueQueue, dueSignature, filterItems } from '../confirmation-assistant/core.js';
-import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy } from '../confirmation-assistant/app.js';
+import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset } from '../confirmation-assistant/app.js';
 import { serializeBackup, parseBackup, saveItems, loadItems } from '../confirmation-assistant/storage.js';
 import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
@@ -78,6 +78,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDue
 // طابور التأكيد: إضافة يدوية (موعد ولا طلب خارج اللوحة)، نتائج، ونسخة احتياطية.
 $('#confirmAddForm').onsubmit=e=>{e.preventDefault();try{const x=data(e.target);confirmItems=[...confirmItems,createItem({type:x.type,name:x.name,phone:x.phone,title:x.title,total:Number(x.total||0),details:x.details,nextCallAt:x.nextCallAt?new Date(x.nextCallAt).toISOString():undefined})];e.target.reset();if(saveQueue())cmsg('تزاد للطابور وتسجل محليا.');render()}catch(err){cmsg(err.message)}};
 $('#confirmQueue').addEventListener('click',async e=>{
+ const presetBtn=e.target.closest('[data-callback-preset]');
+ if(presetBtn){
+  const input=document.querySelector(`[data-callback="${CSS.escape(presetBtn.dataset.id)}"]`);
+  const value=callbackPreset(presetBtn.dataset.callbackPreset);
+  if(input&&value){input.value=value;cmsg(`تحدد وقت الرجوع: ${new Date(value).toLocaleString('ar-DZ',{dateStyle:'medium',timeStyle:'short'})} — اضغط «ما ردش» باش يتسجل، ولا بدلو بيدك.`)}
+  return;
+ }
  const copyBtn=e.target.closest('[data-copy-script]');
  if(copyBtn){
   const item=confirmItems.find(i=>i.id===copyBtn.dataset.copyScript);

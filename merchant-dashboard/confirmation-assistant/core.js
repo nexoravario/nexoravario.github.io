@@ -142,6 +142,12 @@ const foldDigits=v=>String(v??"")
  .replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660))
  .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6f0))
  .replace(/\D/g,"");
+// علامات الترقيم في البحث ما هيش جزء من الكلمة: «امين، حذاء» و«(امين) حذاء»
+// و«حذاء/البليدة» و«0550000001، امين» كانو يرجعو فارغين خاطر الفاصلة/القوس
+// يلصقو في الكلمة وما يطابقو حتى حقل — والتاجر يكتب كيما يهدر، والمثال في
+// حقل البحث نفسو فيه فواصل. نقصّو الترقيم من أطراف كل كلمة ونفصلو بيه داخلها
+// (السعر/التوصيل تولي كلمتين يطابقو السبب معا)، بصح كلمة الهاتف تبقى كاملة
+// بفواصلها (0550-000-001) باش أرقامها تتقارن كرقم واحد ماشي قطع متفرقة.
 export function filterItems(items,query){
  const q=String(query??"").trim();
  if(!q)return items;
@@ -149,7 +155,15 @@ export function filterItems(items,query){
  // سؤال هاتف صافي (أرقام وفواصل برك): يقارن الرقم برك، ماشي المجموع ولا الاسم
  if(qDigits.length>=3&&/^[\d٠-٩۰-۹\s()./+-]+$/.test(q))
   return items.filter(i=>{const intl=foldDigits(i.phone);return intl.includes(qDigits)||("0"+intl.slice(3)).includes(qDigits)});
- const tokens=q.split(/\s+/).map(t=>({text:foldText(t),digits:foldDigits(t),phoneLike:/^[\d٠-٩۰-۹()./+-]+$/.test(t)}));
+ const words=[];
+ for(const raw of q.split(/\s+/)){
+  const edge=raw.replace(/^[^\p{L}\p{N}+]+|[^\p{L}\p{N}]+$/gu,"");
+  if(!edge)continue;
+  if(/^[\d٠-٩۰-۹()./+-]+$/.test(edge)){words.push(edge);continue}
+  words.push(...edge.split(/[،,;؛:.!?؟«»"“”()[\]{}<>|/\\_~^=*&#%@–—-]+/u).filter(Boolean));
+ }
+ if(!words.length)return items;
+ const tokens=words.map(t=>({text:foldText(t),digits:foldDigits(t),phoneLike:/^[\d٠-٩۰-۹()./+-]+$/.test(t)}));
  return items.filter(i=>{
   const fields=[i.name,i.title,i.details,TYPES[i.type],STATUSES[i.status],i.reason].map(foldText);
   const intl=foldDigits(i.phone),local="0"+intl.slice(3);
