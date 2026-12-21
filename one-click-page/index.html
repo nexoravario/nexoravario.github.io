@@ -81,6 +81,29 @@ textarea{resize:vertical;min-height:96px}
 footer{background:var(--navy);color:#cdd9ee;margin-top:34px;padding:26px 0;font-size:.97rem}
 footer a{color:var(--gold2)}
 footer .wrap{display:grid;gap:8px}
+.store{margin-top:30px;background:linear-gradient(165deg,var(--navy),#17305c);border-radius:26px;color:#fff;padding:30px 22px;overflow:hidden;position:relative}
+.store::after{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(212,164,55,.35),transparent 70%)}
+.store .kicker{display:inline-block;background:rgba(212,164,55,.16);color:var(--gold2);border:1px solid rgba(212,164,55,.55);border-radius:999px;padding:2px 14px;font-size:.9rem;font-weight:700;position:relative;z-index:1}
+.store h2{font-size:clamp(1.5rem,5.4vw,2.2rem);line-height:1.4;margin:12px 0 8px;position:relative;z-index:1}
+.store h2 b{color:var(--gold2)}
+.store .lead{color:#cdd9ee;max-width:620px;margin:0 0 22px;position:relative;z-index:1}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;position:relative;z-index:1}
+.flow-step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px}
+.flow-step .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a02;font-weight:900;margin-bottom:8px}
+.flow-step h3{margin:0 0 4px;font-size:1.08rem}
+.flow-step p{margin:0;color:#cdd9ee;font-size:.94rem}
+.dash{margin-top:22px;background:#fff;color:var(--ink);border-radius:18px;padding:18px;position:relative;z-index:1}
+.dash-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dash-head h3{margin:0;font-size:1.12rem}
+.dash-head .sample{background:#fff4d6;color:#7a5a00;border:1px solid #ecd28a;border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat{background:#f4f6fb;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.45rem;color:var(--navy)}
+.stat span{color:var(--mut);font-size:.9rem}
+.dash-note{color:var(--mut);font-size:.92rem;margin:12px 0 0}
+.store-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.store-ctas .btn{flex:1 1 220px;margin-top:0}
+.btn-ghostlight{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
@@ -100,7 +123,7 @@ footer .wrap{display:grid;gap:8px}
 <section class="hero">
   <div class="wrap">
     <span class="kicker">أداة مجانية · بلا حساب · بلا بطاقة</span>
-    <h1>صفحة منتجك <b>في دقيقة</b> من هاتفك</h1>
+    <h1>حوّل صورة منتجك إلى صفحة <b>تستقبل الطلبات</b> في دقيقة</h1>
     <p>املأ اسم المنتج والسعر ورقم واتساب، شوف صفحة البيع تتبنى قدامك، وحمّلها ملفا واحدا جاهزا. الزبون يعمّر استمارة الطلب، والطلب يوصلك معبأ في واتسابك. الدفع يكون عند الاستلام كيما تخدم دايما.</p>
     <div class="steps">
       <div class="step"><b>1 · عمّر</b>المنتج والسعر والصورة ورقم واتساب</div>
@@ -188,6 +211,31 @@ footer .wrap{display:grid;gap:8px}
       </section>
     </div>
   </div>
+    <section class="store" id="store-flow" aria-label="من منتج واحد إلى متجر يبيع">
+      <span class="kicker">متجرك يبدأ من صفحة وحدة</span>
+      <h2>منتجك يستاهل صفحة <b>تبيع</b> ماشي غير صورة في منشور</h2>
+      <p class="lead">الزبون يقرر في ثوان: يشوف الصورة والسعر واضحين، يعمّر طلبو بلا ما يسقسيك في التعليقات، ويوصلك الطلب منظم في واتسابك. هكذا تخدم التجارة اللي تحترم وقتك ووقت زبونك.</p>
+      <div class="flow">
+        <div class="flow-step"><span class="n">1</span><h3>زيد منتجك</h3><p>الصورة والسعر والمزايا الحقيقية، بلا مبالغة وبلا كلام فارغ.</p></div>
+        <div class="flow-step"><span class="n">2</span><h3>شارك صفحتك</h3><p>رابط واحد في منشورك وإعلانك وستوريك، والزبون يدخل يطلب مباشرة.</p></div>
+        <div class="flow-step"><span class="n">3</span><h3>أكّد الطلب</h3><p>الاسم والهاتف والولاية والبلدية يوصلوك معبّيين، تأكد قبل ما تشحن وتنقص الرجوع.</p></div>
+        <div class="flow-step"><span class="n">4</span><h3>وصّل وخلّص</h3><p>تخدم مع شركة التوصيل اللي تختارها أنت، والدفع عند الاستلام كيما يعرف زبونك.</p></div>
+      </div>
+      <div class="dash" aria-label="لوحة متابعة توضيحية">
+        <div class="dash-head"><h3>لوحة متابعة طلباتك</h3><span class="sample">مثال توضيحي — أرقام خيالية</span></div>
+        <div class="stats">
+          <div class="stat"><b>128</b><span>طلب هذا الأسبوع</span></div>
+          <div class="stat"><b>96</b><span>طلب مؤكد</span></div>
+          <div class="stat"><b>41</b><span>طلب توصّل</span></div>
+          <div class="stat"><b>75%</b><span>نسبة التأكيد</span></div>
+        </div>
+        <p class="dash-note">هذه الأرقام خيالية للتوضيح برك، ماشي نتائج وعدناك بيها. اللي نضمنوه هو النظام: صفحة واضحة، طلب منظم، وتأكيد قبل الشحن. جرّب <a href="../confirmation-assistant/">مساعد تأكيد الطلبات</a> باش تنظم تأكيداتك من اليوم.</p>
+      </div>
+      <div class="store-ctas">
+        <a class="btn btn-gold" href="#f-product">ابنِ صفحة منتجك مجانا الآن</a>
+        <a class="btn btn-ghostlight" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AD%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D9%85%D8%B7%D9%88%D8%B1%D8%A9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D9%81%D9%8A%D8%AF%D9%8A%D9%88" target="_blank" rel="noopener">الباقة المطورة: صفحة وفيديو بـ 6000 دينار جزائري</a>
+      </div>
+    </section>
 </main>
 
 <footer>
