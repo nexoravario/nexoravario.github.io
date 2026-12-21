@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صانع فيديو المنتج المجاني — NexoraVario</title>
-<meta name="description" content="اصنع فيديو عمودي متحرك لمنتجك من صورة وحدة في هاتفك مجانا، بلقطات حسب نوع المنتج، بعلامة NexoraVario ظاهرة. الصور تبقى في جهازك ولا ترفع لأي خادم. الفيديو الاحترافي النظيف بالصوت خدمة مدفوعة.">
+<meta name="description" content="اصنع فيديو عمودي متحرك لمنتجك من صورة وحدة في هاتفك مجانا، مع قائمة إضاءة عملية لتصوير المنتج ولقطات حسب نوعه، بعلامة NexoraVario ظاهرة. الصور تبقى في جهازك ولا ترفع لأي خادم. الفيديو الاحترافي النظيف بالصوت خدمة مدفوعة.">
 <meta property="og:title" content="صانع فيديو المنتج المجاني — NexoraVario">
 <meta property="og:description" content="صور منتجك زائد السعر والنص يوليو فيديو عمودي متحرك جاهز للتنزيل من هاتفك، بعلامة NexoraVario.">
 <meta property="og:type" content="website">
@@ -60,6 +60,20 @@ button:active,.btn:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 input,select,textarea{min-height:52px}
 @media(max-width:430px){.trust{grid-template-columns:1fr}.trust div{padding:8px 10px}.hero-cta .btn{flex-basis:100%}}
+/* Product photo lighting checklist 2026-12-22: original NexoraVario guidance */
+.light-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.light-item{display:flex;gap:10px;align-items:flex-start;background:rgba(8,20,46,.72);border:1px solid var(--border);border-radius:14px;padding:13px;cursor:pointer;min-width:0}
+.light-item input{width:22px;height:22px;min-height:22px;flex:0 0 auto;margin-top:4px;accent-color:var(--gold)}
+.light-item strong{display:block;color:var(--text);line-height:1.55}
+.light-item span{display:block;color:var(--muted);font-size:.93rem;line-height:1.7}
+.light-item:has(input:checked){border-color:rgba(212,175,55,.8);background:rgba(212,175,55,.09)}
+.light-progress{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.light-progress output{font-weight:800;color:var(--gold2)}
+.light-progress button{width:auto;margin:0;padding:10px 18px}
+.angle-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+.angle-row div{border:1px dashed rgba(212,175,55,.55);border-radius:12px;padding:10px 6px;color:#d7deef;font-weight:700;font-size:.9rem;line-height:1.5}
+.angle-row b{display:block;color:var(--gold2);font-size:1.05rem}
+@media(max-width:560px){.light-grid{grid-template-columns:1fr}.angle-row{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -80,6 +94,27 @@ input,select,textarea{min-height:52px}
 </div>
 <div class="steps" aria-label="خطوات الاستعمال"><span><b>1</b> ارفع الصورة</span><span><b>2</b> اختر النوع</span><span><b>3</b> شوف المعاينة</span><span><b>4</b> نزل الفيديو</span></div>
 <p class="hint">بصراحة: هذي الأداة تحرك صورتك وتقرب على التفاصيل، وما تصنعش إنسان حقيقي لابس المنتج. الإنسان الواقعي يحتاج خدمة توليد فيديو مربوطة، وتحت تلقى خطة لقطات وبرومبت تقدر تستعملهم. بلا حساب وبلا تتبع.</p>
+
+<section class="card" id="lighting" aria-label="قائمة إضاءة تصوير المنتج">
+<h2>قبل ما تصور: إضاءة نظيفة في ست خطوات</h2>
+<p>الصورة الواضحة هي نصف الفيديو. حضر ركن صغير في الدار ولا المحل، علم كل خطوة كي تكملها، ومن بعد ارفع الصور لتحت. ما تحتاجش تجهيز غالي: خلفية سادة وضوء منتشر وهاتف ثابت يكفيو للبداية.</p>
+<div class="light-grid">
+<label class="light-item"><input type="checkbox" class="light-check"><span><strong>1. خلفية نظيفة بلا تشتيت</strong><span>حط المنتج على ورقة ولا قماش سادة وخلي الخلفية تطلع بمنحنى خفيف بلا خط فاصل. نظف المنتج من الغبرة والبصمات ونحي أي حاجة ما تتباعش معاه.</span></span></label>
+<label class="light-item"><input type="checkbox" class="light-check"><span><strong>2. ضوء منتشر ماشي مباشر</strong><span>استعمل ضوء نافذة ولا مصباح وراء قماش أبيض شفاف باش يولي الظل خفيف. بعد على الشمس القاسية والفلاش المباشر، وخلي مصدر واحد هو الرئيسي.</span></span></label>
+<label class="light-item"><input type="checkbox" class="light-check"><span><strong>3. الضوء من الفوق ومن القدام</strong><span>حط الضوء الرئيسي فوق المنتج وشوية قدامو وبزاوية، وزيد ورقة بيضاء من الجهة المقابلة تعكس الضوء وتخفف الظل. جرب تبدل البلاصة قبل ما تبدل الفلتر.</span></span></label>
+<label class="light-item"><input type="checkbox" class="light-check"><span><strong>4. تباين لون يبين المنتج</strong><span>منتج غامق يبان على خلفية فاتحة، ومنتج فاتح يحتاج خلفية أغمق ولا لون هادئ مختلف. تجنب خلفية بنفس لون المنتج، وخلي لون مساعد واحد برك.</span></span></label>
+<label class="light-item"><input type="checkbox" class="light-check"><span><strong>5. إعدادات الهاتف قبل اللقطة</strong><span>نظف العدسة، استعمل 1x ولا 2x ماشي الزاوية الواسعة، واضغط مطولا على المنتج لقفل التركيز والتعرض. نقص التعرض شوية إذا كان اللمعان قوي، فعل الشبكة، وثبت الهاتف ولا استعمل المؤقت.</span></span></label>
+<label class="light-item"><input type="checkbox" class="light-check"><span><strong>6. اختبار سريع وصورة أخيرة</strong><span>صور لقطة تجريبية وكبرها: إذا شفت ظل قاسي ولا انعكاس ولا لون تبدل على الحقيقة، حرك الضوء ولا المنتج وعاود. بلا فلتر وبلا وضع تجميل، وخلي اللون كيما يشوفو الزبون.</span></span></label>
+</div>
+<div class="angle-row" aria-label="زوايا التصوير المقترحة">
+<div><b>قدامية</b>المنتج كامل وواضح</div>
+<div><b>45 درجة</b>الشكل والعمق</div>
+<div><b>من الفوق</b>الترتيب والمحتويات</div>
+<div><b>قريبة</b>القماش ولا أهم تفصيل</div>
+</div>
+<div class="light-progress"><output id="lightStatus" aria-live="polite">كملت 0 من 6 خطوات</output><button id="lightReset" class="outline" type="button">عاود القائمة</button></div>
+<p class="hint">كي تكمل، ارفع أحسن صورة قدامية هي اللولة، ومن بعد صور الزوايا والتفاصيل. هكذا الفيديو يبدا بأوضح لقطة وما يضيعش الزبون.</p>
+</section>
 
 <section class="card" id="maker" aria-label="بيانات الفيديو">
 <label for="photos">صور المنتج (من صورة حتى 6 صور)</label>
@@ -312,12 +347,18 @@ function cat(){return CATS[$("sector").value]||CATS.other}
 function shotAt(t){const main=Math.max(1,images.length)*SCENE;return Math.min(3,Math.floor(Math.min(t,main-.001)/main*4))}
 function refreshPlan(){const c=cat(),d=data();
  $("shotPlan").innerHTML="<strong>لقطات "+c.label+":</strong><br>"+c.shots.map((x,i)=>(i+1)+". "+x).join("<br>");
- $("prompt").value="Create a realistic vertical 9:16 product video from the uploaded photo of "+d.name+". Keep the exact product, colors, shape and details unchanged. Shot plan: "+c.shots.join("; ")+". Smooth camera movement, bright clean light, no invented logo, no extra text, no price text inside the generated scene. End with a clean full product shot for adding Arabic text and price later."}
+ $("prompt").value="Create a realistic vertical 9:16 product video from the uploaded photo of "+d.name+". Keep the exact product, colors, shape and details unchanged. Shot plan: "+c.shots.join("; ")+". Smooth camera movement, clean uncluttered background, soft diffused light from above and in front, natural colors with clear contrast, no harsh shadows or glare, no invented logo, no extra text, no price text inside the generated scene. End with a clean full product shot for adding Arabic text and price later."}
 const SECTORS_OLD={shop:["شوف المنتج عن قرب","الجودة تبان في التفاصيل","التوصيل حتى لباب الدار"],clothes:["القماش والخياطة عن قرب","المقاسات الحقيقية باينة","الدفع عند الاستلام"],store:["مرحبا بيك في محلنا","منتجات مختارة بعناية","زورنا ولا اطلب من دارك"],food:["الطعم يبدا من اللقطة اللولة","يتحضر طازج كل يوم","اطلب وخلي الباقي علينا"],app:["خدمة ساهلة من هاتفك","بلا تعقيد وبلا تضييع وقت","ابدأ اليوم"]};
 $("suggest").addEventListener("click",()=>{$("lines").value=cat().lines.join("\n");refreshPlan();draw(0)});$("sector").addEventListener("change",()=>{refreshPlan();draw(0)});$("copyPrompt").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("prompt").value);$("status").textContent="تنسخ البرومبت."}catch(e){$("prompt").select();$("status").textContent="حدد البرومبت وانسخو بيدك."}});
 $("size").addEventListener("change",()=>{const[a,b]=$("size").value.split("x").map(Number);W=a;H=b;cv.width=W;cv.height=H;draw(0)});
 document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/213551209693?text="+encodeURIComponent(a.dataset.msg)});
 window.addEventListener("nexora-lang",()=>{refreshPlan();draw(0)});window.NexoraVideoMaker={draw,duration,exportVideo,setImages:imgs=>{images=imgs;draw(0)},count:()=>images.length,cats:CATS,refreshPlan};
+const lightChecks=[...document.querySelectorAll(".light-check")];
+function refreshLight(){const done=lightChecks.filter(x=>x.checked).length;
+ $("lightStatus").textContent=done===lightChecks.length?"وجدت الإضاءة، ارفع أحسن صورة قدامية هي اللولة.":("كملت "+done+" من "+lightChecks.length+" خطوات")}
+lightChecks.forEach(x=>x.addEventListener("change",refreshLight));
+$("lightReset").addEventListener("click",()=>{lightChecks.forEach(x=>x.checked=false);refreshLight()});
+refreshLight();
 refreshPlan();draw(0);
 </script>
 <script src="../i18n.js?v=20261221-lang" defer></script></body>
