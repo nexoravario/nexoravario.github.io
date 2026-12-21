@@ -49,10 +49,15 @@ export function recordAttempt(item,outcome,{now=new Date(),nextCallAt=null,reaso
   if(Date.parse(nextCallAt)<=now.getTime())throw new Error("وقت الرجوع فات — اختار وقت جاي للمكالمة الجاية");
   nextCallAt=new Date(nextCallAt).toISOString();
  }
+ // السبب يخص غير ما ردش/ملغي/راجع: التاجر يختار سبب ومن بعد يضغط «مؤكد»
+ // ولا «مُسلّم» كان السبب يبقى على البطاقة («مؤكد · السبب: السعر/التوصيل»)
+ // ويتلقى في البحث كيما خسارة وهي ما هيش. المؤكد/المُسلّم بلا سبب، والسبب
+ // اللي قبل النتيجة يبقى محفوظ في prevReason باش التراجع يرجعو بالضبط.
+ const keptReason=["unreachable","cancelled","returned"].includes(outcome)?reason:"";
  // كل محاولة تحفظ الحالة اللي قبلها (prev*) باش ضغطة غالطة على «ملغي/مُسلّم»
  // تقدر تتراجع بالضبط، ماشي التاجر يخسر العنصر ولا يمسح الكل.
- return{...item,status:outcome,reason,nextCallAt:outcome==="unreachable"?nextCallAt:null,
-  attempts:[...item.attempts,{at:now.toISOString(),outcome,reason,prevStatus:item.status,prevReason:item.reason||"",prevNextCallAt:item.nextCallAt??null}]};
+ return{...item,status:outcome,reason:keptReason,nextCallAt:outcome==="unreachable"?nextCallAt:null,
+  attempts:[...item.attempts,{at:now.toISOString(),outcome,reason:keptReason,prevStatus:item.status,prevReason:item.reason||"",prevNextCallAt:item.nextCallAt??null}]};
 }
 // التراجع على آخر نتيجة برك: يرجّع الحالة/السبب/وقت الرجوع اللي كانو قبلها
 // وينحّي المحاولة، فالنسب والمحاولات يرجعو كيما كانو. إذا الحالة تبدلت من

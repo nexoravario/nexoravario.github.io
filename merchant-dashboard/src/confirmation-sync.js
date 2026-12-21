@@ -2,7 +2,7 @@
 // طلب اللوحة الجديد يدخل طابور التأكيد وحدو بمعرف ثابت (بلا إعادة كتابة وبلا تكرار)،
 // ونتيجة التأكيد ترجع لحالة الطلب. الشحن/التسليم/الرجوع يبقاو من قائمة الطلبات برك،
 // خاطر هوما اللي يحركو المخزون والربح.
-import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../confirmation-assistant/core.js";
+import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../expert-team/confirmation-assistant/core.js";
 import { WILAYAS, orderTotal, transition } from "./merchant-core.js";
 
 export const ORDER_PREFIX = "order:";
@@ -113,8 +113,12 @@ export function syncOrdersAndQueue(orders, items, now = new Date()) {
       (item.status === "confirmed" && ["delivered", "returned"].includes(ITEM_STATUS_FOR_ORDER[order.status])) ||
       (item.status === "delivered" && ITEM_STATUS_FOR_ORDER[order.status] === "returned")
     )) {
+      // تبديل اللوحة ما معاهش سبب: سبب «ما ردش» متاع محاولة قديمة كان يبقى
+      // على المؤكد، وكي يتلغى الطلب من اللوحة يولي هو «سبب الإلغاء» في ملخص
+      // الخسائر وهو كاذب. ضرك يطيح، والإلغاء/الرجوع من اللوحة يبانو «بلا سبب
+      // مسجل» بصراحة ماشي بسبب مخترع من محاولة فاتت.
       nextItems = nextItems.map((i) => (i.id === item.id
-        ? { ...i, status: ITEM_STATUS_FOR_ORDER[order.status], nextCallAt: null }
+        ? { ...i, status: ITEM_STATUS_FOR_ORDER[order.status], nextCallAt: null, reason: "" }
         : i));
     } else if (
       (item.status === "cancelled" && ["confirmed", "shipped", "delivered"].includes(order.status)) ||

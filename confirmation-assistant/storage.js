@@ -25,8 +25,12 @@ export function validateItem(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) bad("النسخة غير صالحة: عنصر ماشي كائن");
   if (!TYPES[raw.type]) bad("النسخة غير صالحة: النوع");
   if (!STATUSES[raw.status]) bad("النسخة غير صالحة: الحالة");
-  const reason = raw.reason ?? "";
-  if (!REASONS.includes(reason)) bad("النسخة غير صالحة: السبب");
+  const rawReason = raw.reason ?? "";
+  if (!REASONS.includes(rawReason)) bad("النسخة غير صالحة: السبب");
+  // السبب يخص غير ما ردش/ملغي/راجع (كيما recordAttempt): نسخة قديمة فيها
+  // «مؤكد · السبب: ما ردش» تتنظف وقت الحفظ/الاستيراد ماشي تبقى تكذب في البطاقة.
+  const reasonFor = (status, r) => (["unreachable", "cancelled", "returned"].includes(status) ? r : "");
+  const reason = reasonFor(raw.status, rawReason);
   const total = raw.total ?? 0;
   if (typeof total !== "number" || !Number.isFinite(total) || total < 0) bad("النسخة غير صالحة: المجموع");
   // ما كاش حد عددي للمحاولات هنا: التسجيل يقبل «ما ردش» بلا حد، وحد 100 كان
@@ -38,7 +42,7 @@ export function validateItem(raw) {
     if (!a || typeof a !== "object" || !STATUSES[a.outcome] || a.outcome === "pending") bad("النسخة غير صالحة: محاولة");
     const r = a.reason ?? "";
     if (!REASONS.includes(r)) bad("النسخة غير صالحة: سبب محاولة");
-    const attempt = { at: isoOrNull(a.at, "وقت محاولة") ?? bad("النسخة غير صالحة: وقت محاولة"), outcome: a.outcome, reason: r };
+    const attempt = { at: isoOrNull(a.at, "وقت محاولة") ?? bad("النسخة غير صالحة: وقت محاولة"), outcome: a.outcome, reason: reasonFor(a.outcome, r) };
     // حالة ما قبل النتيجة (للتراجع): تتقبل مدققة إذا موجودة، والنسخ القديمة
     // بلا بيها تبقى صالحة والتراجع يستنتج الحالة من المحاولة اللي قبلها.
     if (a.prevStatus !== undefined) {
@@ -47,7 +51,9 @@ export function validateItem(raw) {
     }
     if (a.prevReason !== undefined) {
       if (!REASONS.includes(a.prevReason)) bad("النسخة غير صالحة: سبب قبل النتيجة");
-      attempt.prevReason = a.prevReason;
+      // كي الحالة اللي قبلها معروفة وما عندهاش سبب (يستنى/مؤكد/مُسلّم)،
+      // السبب القديم يطيح باش التراجع ما يرجعوش على بطاقة ما يخصهاش.
+      attempt.prevReason = a.prevStatus !== undefined ? reasonFor(a.prevStatus, a.prevReason) : a.prevReason;
     }
     if (a.prevNextCallAt !== undefined) attempt.prevNextCallAt = isoOrNull(a.prevNextCallAt, "وقت رجوع قبل النتيجة");
     return attempt;
