@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صانع فيديو المنتج المجاني — NexoraVario</title>
-<meta name="description" content="اصنع فيديو عمودي متحرك لمنتجك من صورك في هاتفك مجانا، بعلامة NexoraVario ظاهرة. الصور تبقى في جهازك ولا ترفع لأي خادم. الفيديو الاحترافي النظيف بالصوت خدمة مدفوعة.">
+<meta name="description" content="اصنع فيديو عمودي متحرك لمنتجك من صورة وحدة في هاتفك مجانا، بلقطات حسب نوع المنتج، بعلامة NexoraVario ظاهرة. الصور تبقى في جهازك ولا ترفع لأي خادم. الفيديو الاحترافي النظيف بالصوت خدمة مدفوعة.">
 <meta property="og:title" content="صانع فيديو المنتج المجاني — NexoraVario">
 <meta property="og:description" content="صور منتجك زائد السعر والنص يوليو فيديو عمودي متحرك جاهز للتنزيل من هاتفك، بعلامة NexoraVario.">
 <meta property="og:type" content="website">
@@ -43,7 +43,7 @@ footer a{color:var(--gold2)}
 <header><img src="../assets/logo.svg" alt="NexoraVario"><a href="../">NexoraVario</a></header>
 <main class="wrap">
 <h1>صانع فيديو المنتج المجاني</h1>
-<p>ارفع صور منتجك، اكتب الاسم والسعر وجمل قصيرة، ويخرج لك فيديو عمودي متحرك جاهز للتنزيل. الاستعمال المجاني فيه علامة NexoraVario ظاهرة في الفيديو.</p>
+<p>ارفع صورة منتجك، اختر النوع، اكتب الاسم والسعر والفائدة، ويخرج فيديو عمودي بلقطات مرتبة حسب المنتج: جين، ساعة، روبو، تطبيق ولا منتج آخر. الاستعمال المجاني فيه علامة NexoraVario ظاهرة.</p><p class="hint">بصراحة: هذي الأداة تحرك صورتك وتقرب على التفاصيل، وما تصنعش إنسان حقيقي لابس المنتج. الإنسان الواقعي يحتاج خدمة توليد فيديو مربوطة، وتحت تلقى خطة لقطات وبرومبت تقدر تستعملهم.</p>
 <p class="hint">صورك تبقى في هاتفك: كل شيء يخدم داخل متصفحك، ولا صورة تترفع لأي خادم، وبلا حساب وبلا تتبع.</p>
 
 <section class="card" aria-label="بيانات الفيديو">
@@ -51,16 +51,23 @@ footer a{color:var(--gold2)}
 <input id="photos" type="file" accept="image/*" multiple>
 <p class="hint" id="photoCount">ما اخترت حتى صورة بعد.</p>
 
-<label for="sector">القطاع</label>
+<label for="sector">نوع المنتج</label>
 <select id="sector">
-<option value="shop">منتج تجارة إلكترونية</option>
-<option value="clothes">ملابس</option>
-<option value="store">محل</option>
-<option value="food">مطعم ولا أكل</option>
-<option value="app">تطبيق ولا خدمة</option>
+<option value="upper">ملابس علوية: تريكو ولا قميص</option>
+<option value="jeans">سروال جين</option>
+<option value="shoes">أحذية</option>
+<option value="watch">ساعة</option>
+<option value="perfume">عطر ولا تجميل</option>
+<option value="electronics">إلكترونيات</option>
+<option value="robot">روبو</option>
+<option value="app">تطبيق</option>
+<option value="home">منزل ولا مطبخ</option>
+<option value="food">أكل</option>
+<option value="other">منتج آخر</option>
 </select>
-<button id="suggest" class="outline" type="button">عمرلي جمل مقترحة للقطاع</button>
-<p class="hint">اقتراحات جاهزة تقدر تبدلها، ماشي توليد ذكاء اصطناعي حي.</p>
+<button id="suggest" class="outline" type="button">عمرلي جمل ولقطات مقترحة للنوع</button>
+<p class="hint">كي تكتب اسم المنتج نقترحو النوع وحدنا، وتقدر تبدلو. الاقتراحات جاهزة وماشي توليد ذكاء اصطناعي حي.</p>
+<div id="shotPlan" class="hint" aria-live="polite"></div>
 
 <label for="name">اسم المنتج</label>
 <input id="name" type="text" maxlength="60" placeholder="مثال: حذاء رياضي مريح">
@@ -105,6 +112,12 @@ footer a{color:var(--gold2)}
 <a id="download" class="btn gold" hidden>نزل الفيديو</a>
 </section>
 
+<section class="card" aria-label="خطة اللقطات والبرومبت">
+<h2>خطة اللقطات والبرومبت الاختياري</h2>
+<p>إذا حبيت نسخة واقعية بخدمة توليد فيديو، انسخ هذا البرومبت مع صورة منتجك. راجع المقاسات والقماش والسعر قبل النشر، وما تخليش الخدمة تبدل المنتج.</p>
+<textarea id="prompt" readonly></textarea>
+<button id="copyPrompt" class="outline" type="button">انسخ البرومبت</button>
+</section>
 <section class="card" aria-label="المسارات والأسعار">
 <h2>اختار المسار اللي يناسبك</h2>
 <p>المجاني للتجربة السريعة بعلامتنا وبلا صوت. المدفوع نخدموه لك حنا نظيف بلا علامة، بصوت واضح ولقطات مرتبة ونص يبيع.</p>
@@ -143,19 +156,49 @@ function text(str,x,y,size,color,weight,maxW,lh){ctx.direction="rtl";ctx.textAli
  ctx.font=(weight||800)+" "+size+"px 'Segoe UI',Tahoma,Arial,sans-serif";ctx.fillStyle=color;
  ctx.shadowColor="rgba(0,0,0,.75)";ctx.shadowBlur=14;const ls=wrap(str,maxW||640);
  ls.forEach((l,i)=>ctx.fillText(l,x,y+(i-(ls.length-1)/2)*(lh||size*1.35)));ctx.shadowBlur=0;return ls.length}
-function cover(img,zoom,pan,alpha){if(!img)return;ctx.save();ctx.globalAlpha=alpha;
+function cover(img,zoom,pan,alpha,fx,fy,rot){if(!img)return;ctx.save();ctx.globalAlpha=alpha;
  const s=Math.max(W/img.width,H/img.height)*zoom,w=img.width*s,h=img.height*s;
- ctx.drawImage(img,(W-w)/2+pan*(w-W)*.18,(H-h)/2,w,h);ctx.restore()}
+ ctx.translate(W/2,H/2);ctx.rotate(rot||0);ctx.translate(-W/2,-H/2);
+ ctx.drawImage(img,(W-w)/2+pan*(w-W)*.18+(fx||0)*W,(H-h)/2+(fy||0)*H,w,h);ctx.restore()}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function ease(t){return t<0?0:t>1?1:t*t*(3-2*t)}
+
+function drawFx(t,sh,sp,d){const kind=cat().fx;ctx.save();
+ if(kind==="sweep"||kind==="dial"||kind==="glow"){const x=((t*.35)%1.4-.2)*W;const g=ctx.createLinearGradient(x-160,0,x+160,0);
+  g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.5,kind==="glow"?"rgba(120,200,255,.28)":"rgba(255,240,190,.30)");g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ if(kind==="rings"){for(let i=0;i<3;i++){const r=40+((t*90+i*70)%210);ctx.globalAlpha=Math.max(0,.5-r/500);ctx.strokeStyle=d.st.soft;ctx.lineWidth=4;ctx.beginPath();ctx.arc(W/2,H*.38,r,0,7);ctx.stroke()}}
+ if(kind==="steam"){ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=7;ctx.lineCap="round";
+  for(let i=-1;i<=1;i++){ctx.beginPath();for(let y=0;y<=90;y+=10)ctx.lineTo(W/2+i*90+Math.sin((y+t*70)/28)*18,H*.42-y);ctx.stroke()}}
+ if(kind==="stitch"){ctx.strokeStyle=d.st.soft;ctx.lineWidth=4;ctx.setLineDash([14,12]);ctx.globalAlpha=.75;
+  ctx.beginPath();ctx.moveTo(W*.22,H*.18);ctx.lineTo(W*.22,H*.72);ctx.moveTo(W*.78,H*.18);ctx.lineTo(W*.78,H*.72);ctx.stroke()}
+ if(kind==="robot"){ctx.strokeStyle=d.st.soft;ctx.lineWidth=6;ctx.setLineDash([18,14]);ctx.globalAlpha=.85;
+  ctx.beginPath();ctx.moveTo(W*.15,H*.78);ctx.quadraticCurveTo(W*.5,H*.60,W*.85,H*.78);ctx.stroke();ctx.setLineDash([]);
+  for(let i=-1;i<=1;i++){ctx.globalAlpha=.45+.4*Math.abs(Math.sin(t*4+i));ctx.fillStyle=d.st.accent;ctx.beginPath();ctx.arc(W/2+i*90,H*.30,16,0,7);ctx.fill()}}
+ if(kind==="app"){ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=10;roundRect(W*.10,H*.13,W*.80,H*.62,54);ctx.stroke();
+  const r=26+18*Math.abs(Math.sin(t*3));ctx.strokeStyle=d.st.accent;ctx.lineWidth=6;ctx.beginPath();ctx.arc(W*.68,H*.48,r,0,7);ctx.stroke();
+  ctx.fillStyle=d.st.accent;ctx.beginPath();ctx.arc(W*.68,H*.48,10,0,7);ctx.fill()}
+ ctx.restore();
+ // shot label chip
+ ctx.save();ctx.globalAlpha=.92;ctx.fillStyle="rgba(0,0,0,.68)";const label=cat().shots[sh];
+ ctx.font="700 30px 'Segoe UI',Tahoma,Arial,sans-serif";const w=Math.min(W-50,ctx.measureText(label).width+48);
+ roundRect(W/2-w/2,H*.245,w,54,27);ctx.fill();text(label,W/2,H*.245+28,30,d.st.soft,700,W-80);ctx.restore()}
 function draw(t){const d=data(),n=Math.max(1,images.length),main=n*SCENE;
  ctx.globalAlpha=1;ctx.fillStyle=d.st.bg;ctx.fillRect(0,0,W,H);
  if(images.length){const tt=Math.min(t,main-.001),i=Math.floor(tt/SCENE),local=(tt-i*SCENE)/SCENE;
-  const zoom=1.04+.10*ease(local),pan=(i%2?1:-1)*(local-.5);
-  cover(images[i],zoom,pan,1);
+  const sh=shotAt(t),sp=ease((Math.min(tt,main-.001)/main*4)-sh),cv2=$("sector").value;
+  let zoom=[1.03,1.28,1.18,1.08][sh]+.05*sp,pan=[0,-.4,.5,0][sh]*(.5+sp*.5),fx=0,fy=0,rot=0;
+  if(cv2==="jeans"){fy=[.10,-.05,-.16,0][sh]*(0.4+sp*.6);zoom=[1.05,1.45,1.25,1.08][sh]}
+  if(cv2==="upper"){fx=[0,-.06,.06,0][sh];fy=[0,.08,0,0][sh]}
+  if(cv2==="shoes"){rot=[0,-.035,.02,0][sh]*sp;fy=[0,0,-.14,0][sh]}
+  if(cv2==="watch"){zoom=[1.05,1.55,1.35,1.10][sh];fy=[0,.05,-.12,0][sh]}
+  if(cv2==="app"){zoom=[.92,1.12,1.25,.98][sh];fy=[0,.10,-.08,0][sh]}
+  if(cv2==="robot"){fx=[-.05,0,.05,0][sh]*sp}
+  cover(images[i],zoom,pan,1,fx,fy,rot);
   const ft=tt-(i+1)*SCENE+FADE;
   if(i+1<n&&ft>0)cover(images[i+1],1.04,0,ease(ft/FADE));
-  if(t>=main)cover(images[n-1],1.12,0,1);
+  if(t>=main)cover(images[n-1],1.10,0,1);
+  drawFx(t,sh,sp,d);
  }else{text("اختر صور منتجك",W/2,H/2-60,54,d.st.soft,800,620);text("الفيديو يبان هنا",W/2,H/2+30,36,"#ffffff",700,620)}
  const g=ctx.createLinearGradient(0,H*.42,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.88)");
  ctx.fillStyle=g;ctx.fillRect(0,H*.42,W,H*.58);
@@ -167,7 +210,7 @@ function draw(t){const d=data(),n=Math.max(1,images.length),main=n*SCENE;
  if(d.badge){ctx.font="800 34px 'Segoe UI',Tahoma,Arial,sans-serif";const bw=Math.min(W-60,ctx.measureText(d.badge).width+52);
   ctx.save();ctx.fillStyle="rgba(0,0,0,.72)";roundRect(W/2-bw/2,H*.082+52,bw,62,31);ctx.fill();
   ctx.strokeStyle=d.st.accent;ctx.lineWidth=3;ctx.stroke();text(d.badge,W/2,H*.082+84,34,d.st.soft,800,W-90);ctx.restore()}
- if(d.price){const label=d.price+" دينار جزائري";ctx.font="800 44px 'Segoe UI',Tahoma,Arial,sans-serif";
+ if(d.price&&+d.price>0){const label=d.price+" دينار جزائري";ctx.font="800 44px 'Segoe UI',Tahoma,Arial,sans-serif";
   const w=Math.min(640,ctx.measureText(label).width+64),pop=1+.05*Math.sin(Math.min(1,Math.max(0,(t-.3)/.5))*Math.PI);
   ctx.save();ctx.translate(W/2,H*.795);ctx.scale(pop,pop);ctx.fillStyle=d.st.accent;roundRect(-w/2,-44,w,88,44);ctx.fill();
   text(label,0,2,44,d.st.bg==="#0b0b0d"?"#0b0b0d":"#141000",800,620);ctx.restore()}
@@ -191,7 +234,7 @@ async function loadFiles(files){images=[];for(const f of[...files].slice(0,6)){
    images.push(await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u}))}}
  $("photoCount").textContent=images.length?("اخترت "+images.length+" صورة. تبقى في هاتفك برك."):"ما اخترت حتى صورة بعد.";draw(0)}
 $("photos").addEventListener("change",e=>loadFiles(e.target.files));
-["name","price","lines","cta","style","badge"].forEach(id=>$(id).addEventListener("input",()=>{if(!playing)draw(0)}));
+["name","price","lines","cta","style","badge"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="name"){const v=$("name").value;const guess=/جين|سروال/.test(v)?"jeans":/ساعة/.test(v)?"watch":/روبو|روبوت/.test(v)?"robot":/تطبيق/.test(v)?"app":/عطر/.test(v)?"perfume":/حذاء|صباط/.test(v)?"shoes":/تريكو|قميص|هودي/.test(v)?"upper":null;if(guess)$("sector").value=guess}refreshPlan();if(!playing)draw(0)}));
 function animate(onDone){playing=true;const total=duration(),start=performance.now();
  return new Promise(res=>{const iv=setInterval(()=>{const t=(performance.now()-start)/1000;
    if(t>=total){clearInterval(iv);draw(total-.01);playing=false;if(onDone)onDone();res();return}
@@ -217,12 +260,30 @@ async function exportVideo(){if(!images.length){$("status").textContent="اخت�
  $("export").disabled=false;$("play").disabled=false;
  return{size:blob.size,type,ext,seconds:duration()}}
 $("export").addEventListener("click",exportVideo);
-const SECTORS={shop:["شوف المنتج عن قرب","الجودة تبان في التفاصيل","التوصيل حتى لباب الدار"],clothes:["القماش والخياطة عن قرب","المقاسات الحقيقية باينة","الدفع عند الاستلام"],store:["مرحبا بيك في محلنا","منتجات مختارة بعناية","زورنا ولا اطلب من دارك"],food:["الطعم يبدا من اللقطة اللولة","يتحضر طازج كل يوم","اطلب وخلي الباقي علينا"],app:["خدمة ساهلة من هاتفك","بلا تعقيد وبلا تضييع وقت","ابدأ اليوم"]};
-$("suggest").addEventListener("click",()=>{$("lines").value=(SECTORS[$("sector").value]||SECTORS.shop).join("\n");draw(0)});
+
+const CATS={
+upper:{label:"ملابس علوية",shots:["لقطة قدامية كاملة","تقريب على الرقبة والكتاف","انزلاق جانبي يبين القماش","رجوع للقطة الكاملة والمقاسات"],lines:["شوف القماش والخياطة عن قرب","المقاسات الحقيقية باينة","الدفع عند الاستلام"],fx:"sweep"},
+jeans:{label:"سروال جين",shots:["نزول من الخصر حتى الرجل","تقريب على الجيب والخياطة","انزلاق على طول الرجل","كشف المقاسات والسعر"],lines:["الخصر والجيب والخياطة عن قرب","قصّة مريحة للبس كل يوم","الدفع عند الاستلام"],fx:"stitch"},
+shoes:{label:"أحذية",shots:["لقطة جانبية كاملة","دوران وهمي بانزلاق الصورة","تقريب على النعل والتفاصيل","رجوع للسعر والمقاسات"],lines:["شوف الشكل من الجنب","النعل والتفاصيل عن قرب","الدفع عند الاستلام"],fx:"sweep"},
+watch:{label:"ساعة",shots:["تقريب على وجه الساعة","مسح ضوئي على المينا","تفاصيل الحزام والقفل","كشف الوقت والسعر"],lines:["المينا يلمع في اللقطة اللولة","الحزام والتفاصيل عن قرب","الدفع عند الاستلام"],fx:"dial"},
+perfume:{label:"عطر وتجميل",shots:["لقطة القارورة كاملة","مسح ضوئي على الزجاج","حلقات رش خفيفة","كشف الاسم والسعر"],lines:["حضور يبان من اللقطة اللولة","تفاصيل القارورة عن قرب","الدفع عند الاستلام"],fx:"rings"},
+electronics:{label:"إلكترونيات",shots:["لقطة الجهاز كاملة","توهج الشاشة ولا المؤشر","تقريب على الأزرار والمنافذ","كشف الفائدة والسعر"],lines:["شوف الجهاز يخدم قدامك","الأزرار والتفاصيل عن قرب","الدفع عند الاستلام"],fx:"glow"},
+robot:{label:"روبو",shots:["لقطة الروبو كاملة","مسار حركة مرسوم قدامو","أضواء الحساسات تنبض","لقطة المهمة والسعر"],lines:["يتحرك وينجز المهمة","الحساسات والتفاصيل عن قرب","اطلب وخلي الباقي عليه"],fx:"robot"},
+app:{label:"تطبيق",shots:["إطار هاتف حول الشاشة","نزول على الشاشة كيما التصفح","دوائر لمس على المزايا","بطاقة الميزة وزر التنزيل"],lines:["خدمة ساهلة من هاتفك","المزايا باينة بلا تعقيد","نزل التطبيق وابدأ اليوم"],fx:"app"},
+home:{label:"منزل ومطبخ",shots:["لقطة الاستعمال كاملة","انزلاق يبين بلاصتو في الدار","تقريب على الخامة والتفاصيل","كشف الفائدة والسعر"],lines:["يبدل ركن كامل في دارك","الخامة والتفاصيل عن قرب","الدفع عند الاستلام"],fx:"sweep"},
+food:{label:"أكل",shots:["لقطة قريبة تفتح الشهية","بخار خفيف يطلع","تقريب على المكونات","كشف السعر والطلب"],lines:["الطعم يبدا من اللقطة اللولة","يتحضر طازج كل يوم","اطلب وخلي الباقي علينا"],fx:"steam"},
+other:{label:"منتج آخر",shots:["لقطة كاملة واضحة","تقريب على أهم تفصيل","انزلاق جانبي هادئ","كشف الفائدة والسعر"],lines:["شوف المنتج عن قرب","الجودة تبان في التفاصيل","الدفع عند الاستلام"],fx:"sweep"}};
+function cat(){return CATS[$("sector").value]||CATS.other}
+function shotAt(t){const main=Math.max(1,images.length)*SCENE;return Math.min(3,Math.floor(Math.min(t,main-.001)/main*4))}
+function refreshPlan(){const c=cat(),d=data();
+ $("shotPlan").innerHTML="<strong>لقطات "+c.label+":</strong><br>"+c.shots.map((x,i)=>(i+1)+". "+x).join("<br>");
+ $("prompt").value="Create a realistic vertical 9:16 product video from the uploaded photo of "+d.name+". Keep the exact product, colors, shape and details unchanged. Shot plan: "+c.shots.join("; ")+". Smooth camera movement, bright clean light, no invented logo, no extra text, no price text inside the generated scene. End with a clean full product shot for adding Arabic text and price later."}
+const SECTORS_OLD={shop:["شوف المنتج عن قرب","الجودة تبان في التفاصيل","التوصيل حتى لباب الدار"],clothes:["القماش والخياطة عن قرب","المقاسات الحقيقية باينة","الدفع عند الاستلام"],store:["مرحبا بيك في محلنا","منتجات مختارة بعناية","زورنا ولا اطلب من دارك"],food:["الطعم يبدا من اللقطة اللولة","يتحضر طازج كل يوم","اطلب وخلي الباقي علينا"],app:["خدمة ساهلة من هاتفك","بلا تعقيد وبلا تضييع وقت","ابدأ اليوم"]};
+$("suggest").addEventListener("click",()=>{$("lines").value=cat().lines.join("\n");refreshPlan();draw(0)});$("sector").addEventListener("change",()=>{refreshPlan();draw(0)});$("copyPrompt").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("prompt").value);$("status").textContent="تنسخ البرومبت."}catch(e){$("prompt").select();$("status").textContent="حدد البرومبت وانسخو بيدك."}});
 $("size").addEventListener("change",()=>{const[a,b]=$("size").value.split("x").map(Number);W=a;H=b;cv.width=W;cv.height=H;draw(0)});
 document.querySelectorAll(".wa").forEach(a=>{a.href="https://wa.me/213551209693?text="+encodeURIComponent(a.dataset.msg)});
-window.NexoraVideoMaker={draw,duration,exportVideo,setImages:imgs=>{images=imgs;draw(0)},count:()=>images.length};
-draw(0);
+window.NexoraVideoMaker={draw,duration,exportVideo,setImages:imgs=>{images=imgs;draw(0)},count:()=>images.length,cats:CATS,refreshPlan};
+refreshPlan();draw(0);
 </script>
 </body>
 </html>
