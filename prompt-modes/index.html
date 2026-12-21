@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوضاع التاجر NX — أداة بناء طلبات الذكاء الاصطناعي | NexoraVario</title>
+<meta name="description" content="أداة مجانية من NexoraVario: اختر وضعا من أوضاع التاجر العشرة NX، ادخل منتجك وهدفك وجمهورك، واحصل على طلب كامل جاهز للنسخ لأي مساعد ذكاء اصطناعي. كل شيء يبقى في متصفحك، بلا رفع وبلا حساب.">
+<meta property="og:title" content="أوضاع التاجر NX — NexoraVario">
+<meta property="og:description" content="عشرة أوضاع أصلية للتاجر الجزائري: تحقق، ثغرات، خطوات، زبون، سعر، رد، صفحة هبوط، فيديو، خطة، واسألني أولا. طلب كامل جاهز للنسخ، محليا في متصفحك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nexoravario.github.io/prompt-modes/">
+<meta property="og:locale" content="ar_DZ">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="canonical" href="https://nexoravario.github.io/prompt-modes/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../premium.css?v=20261221-carousel">
+<style>
+.pm-wrap{max-width:980px;margin:0 auto;padding:0 16px 48px}
+.pm-hero{text-align:center;padding:38px 16px 10px}
+.pm-hero h1{font-size:clamp(28px,6vw,46px);line-height:1.35;margin:10px 0}
+.pm-hero h1 b{background:linear-gradient(90deg,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pm-hero p{color:var(--nv-muted,#c4b5fd);font-size:17px;max-width:720px;margin:8px auto}
+.pm-badge{display:inline-block;border:1px solid rgba(167,139,250,.6);border-radius:999px;padding:3px 16px;font-weight:800;color:#e9d5ff}
+.pm-langs{display:flex;gap:8px;justify-content:center;margin:16px 0 4px;flex-wrap:wrap}
+.pm-langs button{background:rgba(139,92,246,.15);color:#f5f3ff;border:1px solid rgba(167,139,250,.5);border-radius:999px;padding:8px 20px;font-weight:800;cursor:pointer;font-family:inherit}
+.pm-langs button[aria-pressed="true"]{background:linear-gradient(90deg,#8b5cf6,#c026d3);border-color:transparent}
+.pm-note{background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.55);border-radius:18px;padding:16px 18px;margin:22px 0;line-height:1.9}
+.pm-note strong{color:#fde68a}
+.pm-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:18px 0}
+.pm-step{background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(23,16,46,.95));border:1px solid rgba(139,92,246,.4);border-radius:20px;padding:18px}
+.pm-step b{color:#e879f9;font-size:20px}
+.pm h2{font-size:clamp(21px,4.5vw,28px);margin:34px 0 6px}
+.pm .sub{color:var(--nv-muted,#c4b5fd);margin-bottom:14px}
+.pm-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(175px,100%),1fr));gap:12px}
+.pm-mode{text-align:start;background:rgba(23,16,46,.9);border:2px solid rgba(139,92,246,.35);border-radius:18px;padding:14px;cursor:pointer;color:#f5f3ff;font-family:inherit;width:100%}
+.pm-mode:hover{border-color:rgba(232,121,249,.7)}
+.pm-mode[aria-pressed="true"]{border-color:#e879f9;background:linear-gradient(160deg,rgba(192,38,211,.28),rgba(23,16,46,.95));box-shadow:0 10px 30px rgba(192,38,211,.35)}
+.pm-mode .code{font-weight:900;color:#e879f9;letter-spacing:.4px;direction:ltr;display:inline-block}
+.pm-mode .name{display:block;font-weight:800;font-size:17px;margin:2px 0}
+.pm-mode .desc{display:block;color:#c4b5fd;font-size:14px;line-height:1.7}
+.pm-form{display:grid;gap:14px;margin-top:8px}
+.pm-form label{font-weight:800;display:block;margin-bottom:6px}
+.pm-form input,.pm-form textarea,.pm-out{width:100%;background:rgba(10,6,24,.75);border:1px solid rgba(167,139,250,.45);border-radius:14px;color:#f5f3ff;padding:13px 14px;font-family:inherit;font-size:16px;line-height:1.8}
+.pm-form textarea{min-height:84px;resize:vertical}
+.pm-form input:focus,.pm-form textarea:focus,.pm-out:focus{outline:2px solid #e879f9;outline-offset:1px}
+.pm-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.pm-examples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.pm-examples button{background:transparent;border:1px dashed rgba(167,139,250,.65);color:#e9d5ff;border-radius:999px;padding:7px 16px;cursor:pointer;font-family:inherit;font-weight:700}
+.pm-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pm-btn{background:linear-gradient(90deg,#8b5cf6,#c026d3);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-weight:900;font-size:17px;cursor:pointer;font-family:inherit}
+.pm-btn.ghost{background:transparent;border:2px solid #8b5cf6;color:#f5f3ff}
+.pm-out{min-height:260px;white-space:pre-wrap;word-break:break-word;resize:vertical}
+.pm-count{color:#c4b5fd;font-size:14px}
+.pm-status{font-weight:800;color:#86efac;min-height:28px}
+.pm-block{background:rgba(10,6,24,.75);border:1px solid rgba(167,139,250,.45);border-radius:16px;padding:16px;white-space:pre-wrap;word-break:break-word;line-height:1.9;font-size:15px}
+.pm-safety li{margin:6px 0}
+.pm-safety{padding-inline-start:22px;line-height:1.9}
+[dir="ltr"] .pm-mode{text-align:left}
+@media(max-width:640px){.nav{gap:8px}.nav-links{gap:11px;font-size:14px}.brand{font-size:1rem;gap:6px}.brand img{width:36px;height:36px}}
+@media(max-width:480px){.pm-btn{width:100%}.pm-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a>
+    <ul class="nav-links" style="display:flex">
+      <li><a href="../index.html" data-i18n="navHome">الرئيسية</a></li>
+      <li><a href="../apps.html" data-i18n="navTools">الأدوات</a></li>
+      <li><a href="../articles.html" data-i18n="navArticles">المقالات</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="pm pm-wrap">
+  <section class="pm-hero">
+    <span class="pm-badge" data-i18n="badge">أداة مجانية · بلا حساب · بلا رفع</span>
+    <h1><span data-i18n="h1a">أوضاع التاجر</span> <b>NX</b></h1>
+    <p data-i18n="lead">عشرة أوضاع أصلية من NexoraVario للتاجر الجزائري. اختر الوضع، ادخل منتجك وهدفك وجمهورك، وخد طلبا كاملا جاهزا للنسخ في أي مساعد ذكاء اصطناعي. التوليد يصرا هنا في متصفحك برك، حتى معلومة ما تترفع.</p>
+    <div class="pm-langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ar" aria-pressed="true">العربية</button>
+      <button type="button" data-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </section>
+
+  <div class="pm-note" role="note">
+    <strong data-i18n="honestTitle">الحقيقة أولا:</strong>
+    <span data-i18n="honest">أكواد NX ماشي ميزة رسمية في ChatGPT ولا في غيرو، وما كانش أكواد سرية تفتح قدرات مخفية. الكود يخدم غير كي تعرّفو أنت: الصق بلوك التعريفات تحت في التعليمات المخصصة تاع حسابك (متوفرة في كل الخطط، والمجانية حدها 1500 حرف)، ولا استعمل الطلب الكامل اللي تولدو هذي الأداة مباشرة بلا تعريف مسبق.</span>
+  </div>
+
+  <div class="pm-steps">
+    <div class="pm-step"><b>1</b><p data-i18n="step1">اختر الوضع اللي يناسب خدمتك: تحقق، سعر، صفحة، فيديو…</p></div>
+    <div class="pm-step"><b>2</b><p data-i18n="step2">عمّر المنتج والهدف والجمهور والحقائق اللي تعرفها صح.</p></div>
+    <div class="pm-step"><b>3</b><p data-i18n="step3">انسخ الطلب الكامل والصقو في مساعد الذكاء الاصطناعي تاعك، وراجع الجواب قبل ما تنشر.</p></div>
+  </div>
+
+  <h2 data-i18n="modesTitle">1 · اختر الوضع</h2>
+  <p class="sub" data-i18n="modesSub">كل وضع عندو تعريف كامل داخل الطلب المولد، ماشي غير كود.</p>
+  <div class="pm-modes" id="modes" role="group" aria-label="Modes"></div>
+
+  <h2 data-i18n="formTitle">2 · عمّر المعلومات</h2>
+  <p class="sub" data-i18n="formSub">أمثلة وهمية للتجربة برك. ما تدخلش بيانات زبائن حقيقيين ولا أسرار.</p>
+  <div class="pm-examples" id="examples"></div>
+  <form class="pm-form" id="pmForm">
+    <div class="pm-row">
+      <div><label for="fProduct" data-i18n="lProduct">المنتج ولا الخدمة</label><input id="fProduct" type="text" autocomplete="off" data-ph="phProduct" placeholder="مثال: ساعة يد بحزام جلد"></div>
+      <div><label for="fGoal" data-i18n="lGoal">الهدف</label><input id="fGoal" type="text" autocomplete="off" data-ph="phGoal" placeholder="مثال: طلبات دفع عند الاستلام من واتساب"></div>
+    </div>
+    <div class="pm-row">
+      <div><label for="fAudience" data-i18n="lAudience">الجمهور</label><input id="fAudience" type="text" autocomplete="off" data-ph="phAudience" placeholder="مثال: رجال يخدمو ويحبو مظهر مرتب"></div>
+      <div><label for="fFacts" data-i18n="lFacts">حقائق معروفة (سعر، توصيل، مواصفات…)</label><input id="fFacts" type="text" autocomplete="off" data-ph="phFacts" placeholder="مثال: 3500 دينار جزائري، توصيل 58 ولاية، دفع عند الاستلام"></div>
+    </div>
+    <div><label for="fDetails" data-i18n="lDetails">تفاصيل إضافية ولا نص حاب تراجعو (اختياري)</label><textarea id="fDetails" data-ph="phDetails" placeholder="اكتب هنا أي تفصيل يعاون، بلا أسماء ولا أرقام زبائن حقيقيين"></textarea></div>
+  </form>
+
+  <h2 data-i18n="outTitle">3 · الطلب الكامل الجاهز</h2>
+  <p class="sub" data-i18n="outSub">يتولد محليا ويتحدث وانت تكتب. انسخو والصقو كما هو.</p>
+  <textarea class="pm-out" id="output" readonly aria-label="Generated prompt"></textarea>
+  <div class="pm-actions">
+    <button type="button" class="pm-btn" id="copyPrompt" data-i18n="copyPrompt">انسخ الطلب الكامل</button>
+    <button type="button" class="pm-btn ghost" id="copyShort" data-i18n="copyShort">انسخ الكود والطلب المختصر</button>
+  </div>
+  <p class="pm-count"><span id="charCount"></span></p>
+  <p class="pm-status" id="status" role="status" aria-live="polite"></p>
+
+  <h2 data-i18n="blockTitle">بلوك التعليمات المخصصة (مرة وحدة)</h2>
+  <p class="sub" data-i18n="blockSub">إذا حبيت تستعمل الأكواد وحدها في محادثاتك، الصق هذا البلوك في التعليمات المخصصة / التخصيص في إعدادات حسابك، حسب واش يظهر عندك. بعدها ابدا طلبك بالكود برك، مثال: NX-PRICE مع منتجك وأرقامك.</p>
+  <div class="pm-block" id="customBlock" dir="rtl" lang="ar"></div>
+  <div class="pm-actions">
+    <button type="button" class="pm-btn" id="copyBlock" data-i18n="copyBlock">انسخ بلوك التعليمات</button>
+  </div>
+  <p class="pm-count"><span id="blockCount"></span></p>
+
+  <h2 data-i18n="safetyTitle">قواعد الأمان</h2>
+  <ul class="pm-safety" id="safetyList"></ul>
+
+  <div class="pm-note">
+    <strong data-i18n="limitTitle">حد صريح:</strong>
+    <span data-i18n="limit">الأكواد تختصر الشرح، ما تزيدش ذكاء النموذج وما تضمنش جواب صحيح. الجودة تجي من وضوح معلوماتك ومراجعتك للجواب قبل النشر ولا الالتزام قدام زبون.</span>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand"><span class="en">NexoraVario</span></div>
+    <p data-i18n="foot">أوضاع التاجر NX — نظام أصلي من NexoraVario، البليدة، الجزائر</p>
+    <div class="foot-links">
+      <a href="../index.html" data-i18n="navHome">الرئيسية</a>
+      <a href="../apps.html" data-i18n="navTools">الأدوات</a>
+      <a href="../articles.html" data-i18n="navArticles">المقالات</a>
+      <a href="../privacy.html" data-i18n="navPrivacy">سياسة الخصوصية</a>
+    </div>
+    <p>© <span id="year">2026</span> NexoraVario</p>
+  </div>
+</footer>
+<script>
+"use strict";
+const CUSTOM_BLOCK = `أنت مساعد تاجر جزائري. جاوب بالعربية البسيطة القريبة من كلام الجزائر، عملي ومباشر، بلا مبالغة وبلا وعود دخل. إذا بدا طلبي بكود، طبّق تعريفو:
+NX-CHECK: تحقق من الادعاءات والحقائق، فرّق بين المؤكد والمجهول، وقل واش لازم يتحقق منو قبل النشر.
+NX-HOLES: دور على الثغرات والمخاطر والاعتراضات والمعلومات الناقصة قبل ما نبدا.
+NX-STEPS: حوّل الهدف لخطوات مرتبة قابلة للتنفيذ اليوم، كل خطوة فيها الأداة والوقت والنتيجة.
+NX-CUSTOMER: صِف الزبون المحتمل: حاجتو، خوفو، اعتراضاتو، والكلمات اللي يفهمها، بلا قوالب نمطية.
+NX-PRICE: احسب السعر والهامش بسيناريوهات، واطلب الأرقام الناقصة بدل ما تخترعها.
+NX-REPLY: اكتب رد زبون قصير ومهذب بثلاث نسخ: عادية، حازمة، ومختصرة، بلا ضغط وبلا كذب.
+NX-PAGE: اكتب أقسام صفحة هبوط دفع عند الاستلام: عنوان، فوائد صادقة، أسئلة شائعة، ودعوة طلب.
+NX-VIDEO: اكتب سيناريو فيديو إعلاني قصير: خطاف، مشاهد، نص صوتي، نص الشاشة، ودعوة أخيرة.
+NX-PLAN: خطة 7 أو 30 يوم بأولويات وميزانية حذرة ومؤشرات قياس، خطوة أولى اليوم.
+NX-ASK: قبل ما تجاوب، اسألني أسئلة التوضيح اللازمة برك، مجمعة ومرقمة.
+قواعد دائمة: ما تخترعش أسعار ولا مواصفات ولا شهادات زبائن؛ علّم أي معلومة ناقصة بـ[ناقص]؛ ما تطلبش كلمات سر ولا بيانات زبائن؛ ما تقلدش شخصا حقيقيا.`;
+
+const MODES = [
+{code:"NX-CHECK",icon:"✓",
+ name:{ar:"التحقق",fr:"Vérification",en:"Fact-check"},
+ desc:{ar:"يفحص الادعاءات قبل النشر ويفرق المؤكد من المجهول",fr:"Vérifie les affirmations avant publication",en:"Checks claims before you publish"},
+ instr:{ar:"تحقق من كل ادعاء وحقيقة في طلبي: فرّق بين المؤكد والمحتمل والمجهول، علّم الجمل اللي تحتاج مصدرا أو دليلا، واقترح صياغة صادقة بديلة لكل ادعاء ضعيف.",
+        fr:"Vérifie chaque affirmation de ma demande : sépare le confirmé, le probable et l'inconnu, signale ce qui exige une source, et propose une formulation honnête pour chaque affirmation faible.",
+        en:"Check every claim in my request: separate confirmed, likely and unknown, flag statements that need a source or proof, and propose an honest rewrite for each weak claim."},
+ format:{ar:"جدول: الادعاء / الحالة / واش لازم يتحقق منو، ثم نسخة مصححة جاهزة.",
+         fr:"Tableau : affirmation / statut / à vérifier, puis une version corrigée prête.",
+         en:"Table: claim / status / what to verify, then a corrected ready version."}},
+{code:"NX-HOLES",icon:"◎",
+ name:{ar:"الثغرات",fr:"Failles",en:"Gap finder"},
+ desc:{ar:"يدور على الناقص والمخاطر والاعتراضات قبل ما تبدا",fr:"Cherche manques, risques et objections",en:"Finds gaps, risks and objections first"},
+ instr:{ar:"دور على الثغرات قبل ما نبدا: معلومات ناقصة، مخاطر توصيل وروتور، تكاليف مخفية، اعتراضات زبائن متوقعة، وافتراضات بلا دليل. رتبها من الأخطر للأقل، واقترح إصلاحا عمليا لكل وحدة.",
+        fr:"Cherche les failles avant de commencer : informations manquantes, risques de livraison et de retours, coûts cachés, objections probables, hypothèses sans preuve. Classe-les de la plus grave à la moins grave, avec une correction pratique pour chacune.",
+        en:"Find the holes before I start: missing information, delivery and returns risks, hidden costs, likely customer objections, and assumptions without evidence. Rank them most serious first, with a practical fix for each."},
+ format:{ar:"قائمة مرقمة: الثغرة / الخطر / الإصلاح، وخاتمة بأهم 3 حاجات تتصلح أولا.",
+         fr:"Liste numérotée : faille / risque / correction, et les 3 priorités à corriger d'abord.",
+         en:"Numbered list: gap / risk / fix, ending with the top 3 to fix first."}},
+{code:"NX-STEPS",icon:"➤",
+ name:{ar:"الخطوات",fr:"Étapes",en:"Action steps"},
+ desc:{ar:"يحول الهدف لخطوات تنفذها اليوم من الهاتف",fr:"Transforme l'objectif en étapes du jour",en:"Turns the goal into steps for today"},
+ instr:{ar:"حوّل هدفي لخطوات مرتبة قابلة للتنفيذ من الهاتف، بادية بخطوة تندار اليوم. كل خطوة: الفعل بالضبط، الأداة المجانية إن أمكن، الوقت التقريبي، والنتيجة اللي نتحقق منها قبل ما نكمل.",
+        fr:"Transforme mon objectif en étapes ordonnées faisables depuis un téléphone, en commençant par une étape pour aujourd'hui. Chaque étape : l'action exacte, l'outil gratuit si possible, le temps estimé, et le résultat à vérifier avant de continuer.",
+        en:"Turn my goal into ordered steps doable from a phone, starting with one step for today. Each step: the exact action, a free tool if possible, rough time, and the result to verify before moving on."},
+ format:{ar:"خطوات مرقمة قصيرة، بلا نظرية، وآخر سطر: خطوة اليوم.",
+         fr:"Étapes numérotées courtes, sans théorie, dernière ligne : l'étape d'aujourd'hui.",
+         en:"Short numbered steps, no theory, last line: today's step."}},
+{code:"NX-CUSTOMER",icon:"◉",
+ name:{ar:"الزبون",fr:"Client",en:"Customer"},
+ desc:{ar:"شكون يشري، واش يخوفو، وعلاش يرفض",fr:"Qui achète, ses craintes, ses refus",en:"Who buys, their fears, why they refuse"},
+ instr:{ar:"صِف الزبون المحتمل من المعلومات اللي عطيتها برك: حاجتو الحقيقية، خوفو، اعتراضاتو المتوقعة، والكلمات اللي يفهمها ويستعملها. بلا قوالب نمطية وبلا إحصائيات مخترعة، وعلّم واش هو تخمين.",
+        fr:"Décris le client probable uniquement à partir de mes informations : son besoin réel, ses craintes, ses objections probables, et les mots qu'il comprend. Sans stéréotypes ni statistiques inventées, et signale ce qui relève de l'hypothèse.",
+        en:"Describe the likely customer using only the information I gave: their real need, fears, expected objections, and the words they understand. No stereotypes, no invented statistics, and mark what is a guess."},
+ format:{ar:"أقسام: الحاجة / الخوف / الاعتراضات والرد الصادق عليها / كلمات تخدم في الإعلان.",
+         fr:"Sections : besoin / craintes / objections et réponses honnêtes / mots utiles pour la pub.",
+         en:"Sections: need / fears / objections with honest answers / words that work in ads."}},
+{code:"NX-PRICE",icon:"◈",
+ name:{ar:"السعر",fr:"Prix",en:"Pricing"},
+ desc:{ar:"هامش وسيناريوهات مع التوصيل والروتور",fr:"Marge et scénarios avec retours",en:"Margin scenarios with delivery and returns"},
+ instr:{ar:"احسب السعر والهامش بثلاثة سيناريوهات: حذر وعادي ومتفائل، مع تكلفة المنتج والتوصيل والروتور والإعلان إذا عطيتهم. إذا نقص رقم، اطلبو وما تخترعوش. الأسعار دايما بـ«دينار جزائري» كاملة، وبين نقطة التعادل.",
+        fr:"Calcule prix et marge en trois scénarios : prudent, normal, optimiste, avec produit, livraison, retours et publicité si je les ai donnés. Si un chiffre manque, demande-le au lieu de l'inventer. Montants toujours en « dinar algérien » en toutes lettres, avec le seuil de rentabilité.",
+        en:"Work out price and margin in three scenarios: cautious, normal, optimistic, including product, delivery, returns and ads where I gave them. If a number is missing, ask for it instead of inventing it. Always write amounts with the full currency name, and show the break-even point."},
+ format:{ar:"المعادلة واضحة، جدول السيناريوهات، وسعر مقترح مع سبب واحد.",
+         fr:"Formule claire, tableau des scénarios, prix proposé avec une raison.",
+         en:"Clear formula, scenario table, and a suggested price with one reason."}},
+{code:"NX-REPLY",icon:"✎",
+ name:{ar:"الرد",fr:"Réponse",en:"Customer reply"},
+ desc:{ar:"رد زبون قصير ومهذب بثلاث نسخ",fr:"Réponse client courte en trois versions",en:"Short polite customer reply, three versions"},
+ instr:{ar:"اكتب رد زبون قصيرا ومهذبا بكلام جزائري بسيط، بثلاث نسخ: عادية، حازمة، ومختصرة. بلا فتح الرد باسم الزبون، بلا ضغط، بلا وعود كاذبة، والسعر يقال واضحا إذا كان معروفا وما يخترعش إذا ما كانش.",
+        fr:"Écris une réponse client courte et polie en arabe algérien simple, en trois versions : normale, ferme, très courte. Sans commencer par le nom du client, sans pression ni fausses promesses ; le prix est dit clairement s'il est connu, jamais inventé.",
+        en:"Write a short polite customer reply in simple Algerian Arabic, in three versions: normal, firm, and very short. Do not open with the customer's name, no pressure, no false promises; state the price clearly if known, never invent it."},
+ format:{ar:"ثلاث نسخ مرقمة، كل وحدة جاهزة للنسخ وحدها.",
+         fr:"Trois versions numérotées, chacune prête à copier seule.",
+         en:"Three numbered versions, each ready to copy on its own."}},
+{code:"NX-PAGE",icon:"▦",
+ name:{ar:"صفحة الهبوط",fr:"Page de vente",en:"Landing page"},
+ desc:{ar:"أقسام صفحة بيع دفع عند الاستلام كاملة",fr:"Sections d'une page paiement à la livraison",en:"Full cash-on-delivery page sections"},
+ instr:{ar:"اكتب أقسام صفحة هبوط دفع عند الاستلام: عنوان صادق، المشكلة، فوائد مثبتة من معلوماتي برك، المواصفات كما عطيتها، طريقة الطلب والتوصيل والدفع، أسئلة شائعة، ودعوة طلب وحدة واضحة. أي مواصفة ناقصة علّمها بـ[ناقص].",
+        fr:"Écris les sections d'une page de vente en paiement à la livraison : titre honnête, problème, bénéfices prouvés par mes informations seulement, caractéristiques telles que données, commande, livraison et paiement, FAQ, et un seul appel à l'action clair. Marque toute information manquante par [manquant].",
+        en:"Write the sections of a cash-on-delivery landing page: honest headline, the problem, benefits proven by my information only, specs exactly as given, ordering, delivery and payment, FAQ, and one clear call to action. Mark anything missing as [missing]."},
+ format:{ar:"أقسام بعناوين واضحة، واستمارة طلب: الاسم، الولاية، البلدية، الهاتف.",
+         fr:"Sections titrées, formulaire : nom, wilaya, commune, téléphone.",
+         en:"Titled sections, order form: name, wilaya, commune, phone."}},
+{code:"NX-VIDEO",icon:"▶",
+ name:{ar:"الفيديو",fr:"Vidéo",en:"Ad video"},
+ desc:{ar:"سيناريو إعلاني قصير: خطاف ومشاهد ودعوة",fr:"Scénario pub court : accroche et scènes",en:"Short ad script: hook, scenes, CTA"},
+ instr:{ar:"اكتب سيناريو فيديو إعلاني من 30 إلى 45 ثانية: خطاف في أول 3 ثواني، مشاهد مرقمة، نص صوتي بكلام جزائري بسيط، نص يظهر على الشاشة، ودعوة أخيرة وحدة. بلا ادعاءات ما تثبتش وبلا تقليد صوت ولا وجه شخص حقيقي.",
+        fr:"Écris un scénario de vidéo publicitaire de 30 à 45 secondes : accroche dans les 3 premières secondes, scènes numérotées, voix en arabe algérien simple, texte à l'écran, et un seul appel final. Sans affirmations non prouvées et sans imiter la voix ou le visage d'une personne réelle.",
+        en:"Write a 30 to 45 second ad video script: a hook in the first 3 seconds, numbered scenes, voiceover in simple Algerian Arabic, on-screen text, and one final call to action. No unproven claims and no imitating a real person's voice or face."},
+ format:{ar:"جدول: الثانية / المشهد / الصوت / نص الشاشة، ثم عنوان ووصف النشر.",
+         fr:"Tableau : seconde / scène / voix / texte écran, puis titre et description.",
+         en:"Table: second / scene / voice / on-screen text, then title and caption."}},
+{code:"NX-PLAN",icon:"☰",
+ name:{ar:"الخطة",fr:"Plan",en:"Plan"},
+ desc:{ar:"خطة 7 ولا 30 يوم بميزانية حذرة وقياس",fr:"Plan 7 ou 30 jours, budget prudent",en:"7 or 30 day plan, careful budget"},
+ instr:{ar:"ابن خطة 7 أو 30 يوم حسب هدفي: أولويات مرتبة، ميزانية حذرة ما تتجاوزش واش عطيت، مؤشرات قياس بسيطة كيما الطلبات والتأكيدات والروتور، ونقطة مراجعة. بلا وعود دخل وبلا أرقام مبيعات مخترعة، والخطوة الأولى تندار اليوم.",
+        fr:"Construis un plan de 7 ou 30 jours selon mon objectif : priorités ordonnées, budget prudent sans dépasser ce que j'ai donné, indicateurs simples comme commandes, confirmations et retours, et un point de révision. Sans promesses de revenu ni chiffres de vente inventés, première étape aujourd'hui.",
+        en:"Build a 7 or 30 day plan for my goal: ordered priorities, a careful budget within what I gave, simple metrics like orders, confirmations and returns, and a review point. No income promises, no invented sales numbers, first step today."},
+ format:{ar:"أيام ولا أسابيع مرقمة، كل مرحلة بنتيجة قابلة للقياس.",
+         fr:"Jours ou semaines numérotés, chaque phase avec un résultat mesurable.",
+         en:"Numbered days or weeks, each phase with a measurable result."}},
+{code:"NX-ASK",icon:"؟",
+ name:{ar:"اسألني أولا",fr:"Questionne-moi",en:"Ask me first"},
+ desc:{ar:"يسألك التوضيحات اللازمة قبل أي جواب",fr:"Pose les questions utiles avant de répondre",en:"Asks the needed questions before answering"},
+ instr:{ar:"قبل ما تجاوب ولا تقترح، اسألني غير أسئلة التوضيح اللازمة باش الجواب ما يكونش تخمينا: مجمعة ومرقمة، وكل سؤال قصير. بعد ما نجاوب، كمل في نفس المحادثة.",
+        fr:"Avant de répondre ou de proposer, pose uniquement les questions de clarification nécessaires pour éviter de deviner : groupées, numérotées, chacune courte. Après mes réponses, continue dans la même conversation.",
+        en:"Before answering or proposing anything, ask only the clarification questions needed so the answer is not a guess: grouped, numbered, each one short. After I reply, continue in the same conversation."},
+ format:{ar:"أسئلة مرقمة برك، بلا جواب وبلا اقتراحات في هذي الخطوة.",
+         fr:"Questions numérotées seulement, sans réponse ni proposition à cette étape.",
+         en:"Numbered questions only, no answer or suggestions at this step."}}
+];
+
+const I18N = {
+ar:{dir:"rtl",navHome:"الرئيسية",navTools:"الأدوات",navArticles:"المقالات",navPrivacy:"سياسة الخصوصية",
+ badge:"أداة مجانية · بلا حساب · بلا رفع",h1a:"أوضاع التاجر",
+ lead:"عشرة أوضاع أصلية من NexoraVario للتاجر الجزائري. اختر الوضع، ادخل منتجك وهدفك وجمهورك، وخد طلبا كاملا جاهزا للنسخ في أي مساعد ذكاء اصطناعي. التوليد يصرا هنا في متصفحك برك، حتى معلومة ما تترفع.",
+ honestTitle:"الحقيقة أولا:",honest:"أكواد NX ماشي ميزة رسمية في ChatGPT ولا في غيرو، وما كانش أكواد سرية تفتح قدرات مخفية. الكود يخدم غير كي تعرّفو أنت: الصق بلوك التعريفات تحت في التعليمات المخصصة تاع حسابك (متوفرة في كل الخطط، والمجانية حدها 1500 حرف)، ولا استعمل الطلب الكامل اللي تولدو هذي الأداة مباشرة بلا تعريف مسبق.",
+ step1:"اختر الوضع اللي يناسب خدمتك: تحقق، سعر، صفحة، فيديو…",step2:"عمّر المنتج والهدف والجمهور والحقائق اللي تعرفها صح.",step3:"انسخ الطلب الكامل والصقو في مساعد الذكاء الاصطناعي تاعك، وراجع الجواب قبل ما تنشر.",
+ modesTitle:"1 · اختر الوضع",modesSub:"كل وضع عندو تعريف كامل داخل الطلب المولد، ماشي غير كود.",
+ formTitle:"2 · عمّر المعلومات",formSub:"أمثلة وهمية للتجربة برك. ما تدخلش بيانات زبائن حقيقيين ولا أسرار.",
+ lProduct:"المنتج ولا الخدمة",lGoal:"الهدف",lAudience:"الجمهور",lFacts:"حقائق معروفة (سعر، توصيل، مواصفات…)",lDetails:"تفاصيل إضافية ولا نص حاب تراجعو (اختياري)",
+ phProduct:"مثال: ساعة يد بحزام جلد",phGoal:"مثال: طلبات دفع عند الاستلام من واتساب",phAudience:"مثال: رجال يخدمو ويحبو مظهر مرتب",phFacts:"مثال: 3500 دينار جزائري، توصيل 58 ولاية، دفع عند الاستلام",phDetails:"اكتب هنا أي تفصيل يعاون، بلا أسماء ولا أرقام زبائن حقيقيين",
+ outTitle:"3 · الطلب الكامل الجاهز",outSub:"يتولد محليا ويتحدث وانت تكتب. انسخو والصقو كما هو.",
+ copyPrompt:"انسخ الطلب الكامل",copyShort:"انسخ الكود والطلب المختصر",
+ blockTitle:"بلوك التعليمات المخصصة (مرة وحدة)",blockSub:"إذا حبيت تستعمل الأكواد وحدها في محادثاتك، الصق هذا البلوك في التعليمات المخصصة / التخصيص في إعدادات حسابك، حسب واش يظهر عندك. بعدها ابدا طلبك بالكود برك، مثال: NX-PRICE مع منتجك وأرقامك.",
+ copyBlock:"انسخ بلوك التعليمات",safetyTitle:"قواعد الأمان",limitTitle:"حد صريح:",
+ limit:"الأكواد تختصر الشرح، ما تزيدش ذكاء النموذج وما تضمنش جواب صحيح. الجودة تجي من وضوح معلوماتك ومراجعتك للجواب قبل النشر ولا الالتزام قدام زبون.",
+ foot:"أوضاع التاجر NX — نظام أصلي من NexoraVario، البليدة، الجزائر",
+ copied:"تنسخ. الصقو في مساعدك وراجع الجواب قبل النشر.",copyFail:"النسخ ما خدمش: حدد النص وانسخو بيدك.",
+ chars:n=>`الطلب الكامل: ${n} حرف`,blockChars:n=>`بلوك التعليمات: ${n} حرف (حد الخطة المجانية 1500 حرف)`,
+ exLabel:"مثال وهمي:",examples:["ساعة يد","جينز","روبوت مطبخ","تطبيق حجوزات"],
+ safety:["ما تدخلش كلمات سر، أكواد تحقق، أرقام بطاقات، ولا أسماء وأرقام هواتف زبائن حقيقيين. استعمل أمثلة وهمية.",
+ "تحقق من أي سعر ولا مواصفة ولا معلومة توصيل من مصدرها قبل النشر ولا الالتزام قدام زبون، النموذج يقدر يغلط.",
+ "حتى وضع ما يعدش بمبيعات ولا أرباح. الأرقام سيناريوهات للتجربة، ماشي ضمانات.",
+ "ما تقلدش صوت ولا وجه ولا كلام شخص حقيقي، وما تنسبش شهادات لزبائن ما قالوهاش.",
+ "المعلومة اللي ما تعرفهاش على منتجك تبقى [ناقص] حتى تأكدها بنفسك، ما تخليهاش تخترع."],
+ p:{role:"أنت مساعد تاجر جزائري. جاوب بالعربية البسيطة القريبة من كلام الجزائر، عملي ومباشر، بلا مبالغة وبلا وعود دخل.",
+    mode:"الوضع المطلوب",product:"المنتج ولا الخدمة",goal:"الهدف",audience:"الجمهور",facts:"حقائق معروفة",details:"تفاصيل إضافية",
+    missing:"[ناقص — ما تخترعش، علّمها ولا اسألني]",format:"شكل الجواب",
+    rules:"قواعد دائمة: ما تخترعش أسعار ولا مواصفات ولا شهادات زبائن؛ أي معلومة ناقصة علّمها بـ[ناقص]؛ ما تطلبش كلمات سر ولا بيانات زبائن حقيقيين؛ ما تقلدش شخصا حقيقيا؛ فرّق بين المؤكد والتخمين."}},
+fr:{dir:"ltr",navHome:"Accueil",navTools:"Outils",navArticles:"Articles",navPrivacy:"Confidentialité",
+ badge:"Outil gratuit · sans compte · sans envoi",h1a:"Modes du commerçant",
+ lead:"Dix modes originaux de NexoraVario pour le commerçant algérien. Choisissez un mode, entrez votre produit, votre objectif et votre public, et obtenez une demande complète prête à copier dans n'importe quel assistant IA. Tout se génère dans votre navigateur, rien n'est envoyé.",
+ honestTitle:"La vérité d'abord :",honest:"Les codes NX ne sont pas une fonction officielle de ChatGPT ni d'un autre modèle, et il n'existe pas de codes secrets débloquant des capacités cachées. Un code ne fonctionne que si vous le définissez : collez le bloc ci-dessous dans les instructions personnalisées de votre compte (disponibles sur tous les plans, limite de 1500 caractères en gratuit), ou utilisez directement la demande complète générée ici.",
+ step1:"Choisissez le mode adapté : vérification, prix, page, vidéo…",step2:"Remplissez produit, objectif, public et faits connus.",step3:"Copiez la demande complète, collez-la dans votre assistant IA, et relisez la réponse avant de publier.",
+ modesTitle:"1 · Choisissez le mode",modesSub:"Chaque mode contient sa définition complète dans la demande générée, pas seulement un code.",
+ formTitle:"2 · Remplissez les informations",formSub:"Exemples fictifs pour essayer. N'entrez ni données de vrais clients ni secrets.",
+ lProduct:"Produit ou service",lGoal:"Objectif",lAudience:"Public",lFacts:"Faits connus (prix, livraison, caractéristiques…)",lDetails:"Détails supplémentaires ou texte à relire (optionnel)",
+ phProduct:"Exemple : montre avec bracelet en cuir",phGoal:"Exemple : commandes en paiement à la livraison via WhatsApp",phAudience:"Exemple : hommes actifs qui veulent une allure soignée",phFacts:"Exemple : 3500 dinar algérien, livraison 58 wilayas, paiement à la livraison",phDetails:"Tout détail utile, sans noms ni numéros de vrais clients",
+ outTitle:"3 · La demande complète prête",outSub:"Générée localement, mise à jour pendant que vous écrivez. Copiez-la telle quelle.",
+ copyPrompt:"Copier la demande complète",copyShort:"Copier le code et la demande courte",
+ blockTitle:"Bloc d'instructions personnalisées (une seule fois)",blockSub:"Pour utiliser les codes seuls dans vos conversations, collez ce bloc (en arabe, il définit les réponses en arabe algérien) dans les instructions personnalisées / personnalisation de votre compte, selon ce qui s'affiche chez vous. Ensuite, commencez votre demande par le code, par exemple NX-PRICE avec votre produit et vos chiffres.",
+ copyBlock:"Copier le bloc d'instructions",safetyTitle:"Règles de sécurité",limitTitle:"Limite claire :",
+ limit:"Les codes raccourcissent l'explication, ils n'augmentent pas l'intelligence du modèle et ne garantissent pas une réponse juste. La qualité vient de vos informations claires et de votre relecture avant publication ou engagement envers un client.",
+ foot:"Modes du commerçant NX — système original de NexoraVario, Blida, Algérie",
+ copied:"Copié. Collez-le dans votre assistant et relisez la réponse avant de publier.",copyFail:"Copie impossible : sélectionnez le texte et copiez-le manuellement.",
+ chars:n=>`Demande complète : ${n} caractères`,blockChars:n=>`Bloc d'instructions : ${n} caractères (limite du plan gratuit : 1500)`,
+ exLabel:"Exemple fictif :",examples:["Montre","Jean","Robot de cuisine","Application de réservation"],
+ safety:["N'entrez ni mots de passe, ni codes de vérification, ni numéros de carte, ni noms et téléphones de vrais clients. Utilisez des exemples fictifs.",
+ "Vérifiez tout prix, caractéristique ou information de livraison à la source avant de publier ou de vous engager : le modèle peut se tromper.",
+ "Aucun mode ne promet ventes ou bénéfices. Les chiffres sont des scénarios d'essai, pas des garanties.",
+ "N'imitez ni la voix, ni le visage, ni les paroles d'une personne réelle, et n'attribuez pas de témoignages inventés.",
+ "Ce que vous ne savez pas sur votre produit reste [manquant] jusqu'à votre vérification, ne le laissez pas inventer."],
+ p:{role:"Tu es l'assistant d'un commerçant algérien. Réponds en arabe algérien simple, pratique et direct, sans exagération ni promesses de revenu.",
+    mode:"Mode demandé",product:"Produit ou service",goal:"Objectif",audience:"Public",facts:"Faits connus",details:"Détails supplémentaires",
+    missing:"[manquant — n'invente pas, signale-le ou demande-moi]",format:"Format de la réponse",
+    rules:"Règles permanentes : n'invente ni prix, ni caractéristiques, ni témoignages ; marque toute information manquante [manquant] ; ne demande ni mots de passe ni données de vrais clients ; n'imite aucune personne réelle ; sépare le confirmé de l'hypothèse."}},
+en:{dir:"ltr",navHome:"Home",navTools:"Tools",navArticles:"Articles",navPrivacy:"Privacy",
+ badge:"Free tool · no account · no upload",h1a:"Merchant Modes",
+ lead:"Ten original NexoraVario modes for the Algerian merchant. Pick a mode, enter your product, goal and audience, and get a complete prompt ready to copy into any AI assistant. Everything is generated in your browser; nothing is uploaded.",
+ honestTitle:"The truth first:",honest:"NX codes are not an official ChatGPT feature or any other model's, and there are no secret codes unlocking hidden abilities. A code only works when you define it: paste the block below into your account's custom instructions (available on all plans, 1500-character limit on free), or use the full prompt this tool generates directly with no setup.",
+ step1:"Pick the mode for your task: check, price, page, video…",step2:"Fill in product, goal, audience and facts you actually know.",step3:"Copy the full prompt, paste it into your AI assistant, and review the answer before publishing.",
+ modesTitle:"1 · Pick a mode",modesSub:"Every mode carries its full definition inside the generated prompt, not just a code.",
+ formTitle:"2 · Fill in the details",formSub:"Fictional examples to try. Never enter real customer data or secrets.",
+ lProduct:"Product or service",lGoal:"Goal",lAudience:"Audience",lFacts:"Known facts (price, delivery, specs…)",lDetails:"Extra details or text to review (optional)",
+ phProduct:"Example: wristwatch with a leather strap",phGoal:"Example: cash-on-delivery orders from WhatsApp",phAudience:"Example: working men who like a neat look",phFacts:"Example: 3500 Algerian dinar, delivery to 58 wilayas, cash on delivery",phDetails:"Any helpful detail, no real customer names or numbers",
+ outTitle:"3 · Your complete ready prompt",outSub:"Generated locally and updated as you type. Copy it as is.",
+ copyPrompt:"Copy the full prompt",copyShort:"Copy code + short prompt",
+ blockTitle:"Custom-instructions block (one time)",blockSub:"To use the codes on their own in your chats, paste this block (in Arabic; it sets replies in Algerian Arabic) into your account's custom instructions / personalization settings, as shown in your account. Then start your request with the code alone, for example NX-PRICE with your product and numbers.",
+ copyBlock:"Copy the instructions block",safetyTitle:"Safety rules",limitTitle:"Clear limit:",
+ limit:"Codes shorten the explanation; they do not make the model smarter and do not guarantee a correct answer. Quality comes from your clear inputs and from reviewing the answer before publishing or committing to a customer.",
+ foot:"Merchant Modes NX — an original NexoraVario system, Blida, Algeria",
+ copied:"Copied. Paste it into your assistant and review the answer before publishing.",copyFail:"Copy failed: select the text and copy it manually.",
+ chars:n=>`Full prompt: ${n} characters`,blockChars:n=>`Instructions block: ${n} characters (free-plan limit: 1500)`,
+ exLabel:"Fictional example:",examples:["Wristwatch","Jeans","Kitchen robot","Booking app"],
+ safety:["Never enter passwords, verification codes, card numbers, or real customers' names and phone numbers. Use fictional examples.",
+ "Verify every price, spec and delivery fact at its source before publishing or committing to a customer; the model can be wrong.",
+ "No mode promises sales or profit. Numbers are trial scenarios, not guarantees.",
+ "Do not imitate a real person's voice, face or words, and do not attribute invented testimonials.",
+ "Anything you do not know about your product stays [missing] until you verify it yourself; do not let it be invented."],
+ p:{role:"You are an Algerian merchant's assistant. Answer in simple Algerian Arabic, practical and direct, with no exaggeration and no income promises.",
+    mode:"Requested mode",product:"Product or service",goal:"Goal",audience:"Audience",facts:"Known facts",details:"Extra details",
+    missing:"[missing — do not invent it, flag it or ask me]",format:"Answer format",
+    rules:"Standing rules: never invent prices, specs or customer testimonials; mark anything missing as [missing]; never ask for passwords or real customer data; never imitate a real person; separate confirmed facts from guesses."}}
+};
+
+const EXAMPLES = [
+ {mode:"NX-PAGE",product:"ساعة يد بحزام جلد",goal:"طلبات دفع عند الاستلام",audience:"رجال يخدمو ويحبو مظهر مرتب",facts:"3500 دينار جزائري، توصيل 58 ولاية، الدفع عند الاستلام",details:""},
+ {mode:"NX-HOLES",product:"جينز رجالي",goal:"البيع بالدفع عند الاستلام",audience:"شباب يلبسو يوميا",facts:"المقاسات من 30 إلى 40",details:""},
+ {mode:"NX-CUSTOMER",product:"روبوت مطبخ صغير",goal:"فهم شكون يشري وعلاش يرفض",audience:"عائلات تطيب في الدار كل يوم",facts:"يخلط ويعجن، ضمان سنة",details:""},
+ {mode:"NX-PLAN",product:"تطبيق حجوزات محلي",goal:"أول 20 محل يجرب التطبيق في 30 يوم",audience:"محلات صغيرة في مدينة وحدة",facts:"ميزانية إعلان صغيرة، الخدمة من الهاتف",details:""}
+];
+
+let lang = "ar", selected = "NX-PAGE";
+const $ = id => document.getElementById(id);
+const fields = {product:$("fProduct"),goal:$("fGoal"),audience:$("fAudience"),facts:$("fFacts"),details:$("fDetails")};
+
+function mode(){ return MODES.find(m=>m.code===selected); }
+function val(k){ return fields[k].value.trim(); }
+
+function buildPrompt(){
+  const t = I18N[lang], p = t.p, m = mode();
+  const line = (label,k)=> `${label}: ${val(k) || p.missing}`;
+  const parts = [p.role, "", `${p.mode}: ${m.code} — ${m.name[lang]}`, m.instr[lang], "",
+    line(p.product,"product"), line(p.goal,"goal"), line(p.audience,"audience"), line(p.facts,"facts")];
+  if(val("details")) parts.push(`${p.details}: ${val("details")}`);
+  parts.push("", `${p.format}: ${m.format[lang]}`, "", p.rules);
+  return parts.join("\n");
+}
+function buildShort(){
+  const p = I18N[lang].p, m = mode();
+  const bits = [val("product"),val("goal"),val("audience"),val("facts"),val("details")].filter(Boolean);
+  return `${m.code}: ${bits.join(" · ") || p.missing}`;
+}
+function refresh(){
+  const out = buildPrompt();
+  $("output").value = out;
+  $("charCount").textContent = I18N[lang].chars(out.length);
+  document.querySelectorAll(".pm-mode").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.code===selected)));
+}
+function renderModes(){
+  $("modes").innerHTML = MODES.map(m=>
+    `<button type="button" class="pm-mode" data-code="${m.code}" aria-pressed="${m.code===selected}">
+       <span aria-hidden="true">${m.icon}</span> <span class="code">${m.code}</span>
+       <span class="name">${m.name[lang]}</span><span class="desc">${m.desc[lang]}</span>
+     </button>`).join("");
+  document.querySelectorAll(".pm-mode").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.code;refresh();}));
+}
+function renderExamples(){
+  const t = I18N[lang];
+  $("examples").innerHTML = `<span class="pm-count">${t.exLabel}</span>` +
+    EXAMPLES.map((e,i)=>`<button type="button" data-ex="${i}">${t.examples[i]}</button>`).join("");
+  document.querySelectorAll("[data-ex]").forEach(b=>b.addEventListener("click",()=>{
+    const e = EXAMPLES[Number(b.dataset.ex)];
+    selected = e.mode;
+    fields.product.value=e.product; fields.goal.value=e.goal; fields.audience.value=e.audience;
+    fields.facts.value=e.facts; fields.details.value=e.details;
+    refresh();
+  }));
+}
+function applyLang(next){
+  lang = next;
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(t[k]) el.textContent=t[k]; });
+  document.querySelectorAll("[data-ph]").forEach(el=>{ const k=el.dataset.ph; if(t[k]) el.placeholder=t[k]; });
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  $("safetyList").innerHTML = t.safety.map(s=>`<li>${s}</li>`).join("");
+  $("blockCount").textContent = t.blockChars(CUSTOM_BLOCK.length);
+  renderModes(); renderExamples(); refresh();
+}
+async function copyText(text){
+  const status = $("status");
+  try{ await navigator.clipboard.writeText(text); status.textContent = I18N[lang].copied; }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    ta.remove(); status.textContent = ok ? I18N[lang].copied : I18N[lang].copyFail;
+  }
+}
+Object.values(fields).forEach(f=>f.addEventListener("input",refresh));
+$("pmForm").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.lang)));
+$("copyPrompt").addEventListener("click",()=>copyText(buildPrompt()));
+$("copyShort").addEventListener("click",()=>copyText(buildShort()));
+$("copyBlock").addEventListener("click",()=>copyText(CUSTOM_BLOCK));
+$("customBlock").textContent = CUSTOM_BLOCK;
+$("year").textContent = new Date().getFullYear();
+applyLang("ar");
+</script>
+</body>
+</html>
