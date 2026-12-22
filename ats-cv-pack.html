@@ -21,4 +21,4 @@
 const stop=new Set('في من إلى على عن مع أو و the and for with to of a an in'.split(' '));
 const words=s=>[...new Set(s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w)))];
 document.getElementById('check').onclick=()=>{const j=words(job.value),s=new Set(words(skills.value));if(!j.length){result.textContent='الصق وصف المنصب أولا';return}const hit=j.filter(w=>s.has(w)),miss=j.filter(w=>!s.has(w)).slice(0,12);result.textContent='التوافق الأولي '+Math.round(hit.length/j.length*100)+' بالمئة. كلمات موجودة: '+(hit.slice(0,12).join('، ')||'لا شيء')+'. كلمات تراجعها إذا كانت عندك فعلا: '+(miss.join('، ')||'لا شيء')};
-</script><script src="i18n.js?v=20261222-lang2" defer></script></body></html>
+</script><script src="i18n.js?v=20261222-lang3" defer></script></body></html>

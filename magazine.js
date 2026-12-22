@@ -16,5 +16,8 @@
     document.querySelectorAll('main section.block').forEach(function(s){var any=[].slice.call(s.querySelectorAll('.card,.link-card,.faq-item')).some(function(c){return !c.hidden;});s.hidden=!!q&&!any;});
     status.textContent=q?('نتائج البحث عن «'+input.value.trim()+'»: '+n+' — امسح البحث لعرض كل الموقع'):'';status.hidden=!q;}
   if(form){form.addEventListener('submit',function(e){e.preventDefault();filter();document.querySelector('main').scrollIntoView({behavior:reduced?'auto':'smooth'});});input.addEventListener('input',filter);}
-  var d=document.getElementById('today');if(d)d.textContent=new Intl.DateTimeFormat('ar-DZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  var d=document.getElementById('today');
+  function today(lang){if(d)d.textContent=new Intl.DateTimeFormat(lang==='fr'?'fr-DZ':'ar-DZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());}
+  today(new URLSearchParams(location.search).get('lang')||localStorage.getItem('nexora-lang')||'ar');
+  window.addEventListener('nexora-lang',function(e){today(e.detail);});
 })();
