@@ -2,7 +2,7 @@
 // طلب اللوحة الجديد يدخل طابور التأكيد وحدو بمعرف ثابت (بلا إعادة كتابة وبلا تكرار)،
 // ونتيجة التأكيد ترجع لحالة الطلب. الشحن/التسليم/الرجوع يبقاو من قائمة الطلبات برك،
 // خاطر هوما اللي يحركو المخزون والربح.
-import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../expert-team/confirmation-assistant/core.js";
+import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../confirmation-assistant/core.js";
 import { WILAYAS, orderTotal, transition } from "./merchant-core.js";
 
 export const ORDER_PREFIX = "order:";
@@ -82,6 +82,8 @@ const ITEM_STATUS_FOR_ORDER = {
 //   نسب التسليم/الرجوع ما تتحسبش، وتنبيه الأرقام المكررة يبقى شاعل على زبون
 //   تسلم طلبو. مؤكد->ملغي من اللوحة يبقى تعارضا يتنبه، ما يتكتبش فوق التأكيد.
 // - تعارض نهائي (مثلا عنصر ملغي وطلب مؤكد) ما يتبدل حتى واحد ويتحسب باش يتنبه.
+//   كل تركيبة محسومة ما تطابقش تتحسب: راجع×مشحون/مُسلّم/ملغي ومُسلّم×مشحون/ملغي
+//   وملغي×راجع كانو صامتين — التاجر يحسب الربح مُسلّم والطابور يقول راجع.
 export function syncOrdersAndQueue(orders, items, now = new Date()) {
   let nextOrders = orders;
   let nextItems = items;
@@ -121,9 +123,10 @@ export function syncOrdersAndQueue(orders, items, now = new Date()) {
         ? { ...i, status: ITEM_STATUS_FOR_ORDER[order.status], nextCallAt: null, reason: "" }
         : i));
     } else if (
-      (item.status === "cancelled" && ["confirmed", "shipped", "delivered"].includes(order.status)) ||
+      (item.status === "cancelled" && ["confirmed", "shipped", "delivered", "returned"].includes(order.status)) ||
       (item.status === "confirmed" && order.status === "cancelled") ||
-      (["delivered", "returned"].includes(item.status) && ["new", "confirmed"].includes(order.status))
+      (["delivered", "returned"].includes(item.status) && ["new", "confirmed", "shipped", "cancelled"].includes(order.status)) ||
+      (item.status === "returned" && order.status === "delivered")
     ) {
       conflicts++;
     }

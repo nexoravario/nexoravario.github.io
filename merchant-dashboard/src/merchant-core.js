@@ -2,6 +2,9 @@
 export const WILAYAS=[[1,"أدرار"],[2,"الشلف"],[3,"الأغواط"],[4,"أم البواقي"],[5,"باتنة"],[6,"بجاية"],[7,"بسكرة"],[8,"بشار"],[9,"البليدة"],[10,"البويرة"],[11,"تمنراست"],[12,"تبسة"],[13,"تلمسان"],[14,"تيارت"],[15,"تيزي وزو"],[16,"الجزائر"],[17,"الجلفة"],[18,"جيجل"],[19,"سطيف"],[20,"سعيدة"],[21,"سكيكدة"],[22,"سيدي بلعباس"],[23,"عنابة"],[24,"قالمة"],[25,"قسنطينة"],[26,"المدية"],[27,"مستغانم"],[28,"المسيلة"],[29,"معسكر"],[30,"ورقلة"],[31,"وهران"],[32,"البيض"],[33,"إليزي"],[34,"برج بوعريريج"],[35,"بومرداس"],[36,"الطارف"],[37,"تندوف"],[38,"تيسمسيلت"],[39,"الوادي"],[40,"خنشلة"],[41,"سوق أهراس"],[42,"تيبازة"],[43,"ميلة"],[44,"عين الدفلى"],[45,"النعامة"],[46,"عين تموشنت"],[47,"غرداية"],[48,"غليزان"],[49,"تيميمون"],[50,"برج باجي مختار"],[51,"أولاد جلال"],[52,"بني عباس"],[53,"عين صالح"],[54,"عين قزام"],[55,"تقرت"],[56,"جانت"],[57,"المغير"],[58,"المنيعة"]];
 export const STATUSES={new:"جديد",confirmed:"مؤكد",shipped:"مشحون",delivered:"مُسلّم",returned:"راجع",cancelled:"ملغي"};
 export const TRANSITIONS={new:["confirmed","cancelled"],confirmed:["shipped","cancelled"],shipped:["delivered","returned"],delivered:["returned"],returned:[],cancelled:[]};
+// مفاتيح موروثة (constructor/__proto__) تتعدى بحثا عاديا في STATUSES وتدخل
+// حالة مخترعة تكسر TRANSITIONS والعرض — التحقق على مفاتيح الكائن نفسو برك.
+const has=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k);
 const num=(v,label,{int=false,min=0}={})=>{if(typeof v!=="number"||!Number.isFinite(v)||v<min||(int&&!Number.isInteger(v)))throw new Error(label+" غير صحيح");return v};
 const str=(v,label)=>{if(typeof v!=="string"||!v.trim())throw new Error(label+" لازم");return v.trim()};
 // نفس تطبيع مساعد التأكيد: أرقام عربية (٠٥٥٠…) و+213 (0)5… و2135… تتقبل،
@@ -19,10 +22,10 @@ export function createOrder(x,product,fees={}){
  if(!product)throw new Error("المنتج ما كاش");
  const wilaya=num(x.wilaya,"الولاية",{int:true,min:1}); if(wilaya>58)throw new Error("الولاية غير صحيحة");
  const deliveryFee=x.deliveryFee??fees[wilaya]; if(deliveryFee===undefined)throw new Error("دخل سعر توصيل هذي الولاية أولا");
- const status=x.status||"new"; if(!STATUSES[status])throw new Error("الحالة غير صحيحة");
+ const status=x.status||"new"; if(!has(STATUSES,status))throw new Error("الحالة غير صحيحة");
  return{id:str(x.id||crypto.randomUUID(),"المعرف"),customer:str(x.customer,"اسم الزبون"),phone:normalizePhone(x.phone),productId:product.id,productName:product.name,quantity:num(x.quantity??1,"الكمية",{int:true,min:1}),wilaya,commune:String(x.commune||"").trim(),status,unitPrice:num(x.unitPrice??product.price,"السعر"),unitCost:num(x.unitCost??product.cost,"التكلفة"),deliveryFee:num(deliveryFee,"التوصيل"),returnFee:num(x.returnFee??0,"سعر الرجوع"),adCost:num(x.adCost??0,"الإعلان"),otherCost:num(x.otherCost??0,"مصاريف أخرى"),notes:String(x.notes||"")};
 }
-export function transition(order,next){if(!(TRANSITIONS[order.status]||[]).includes(next))throw new Error("تبديل حالة غير مسموح");return{...order,status:next}}
+export function transition(order,next){if(!(has(TRANSITIONS,order.status)?TRANSITIONS[order.status]:[]).includes(next))throw new Error("تبديل حالة غير مسموح");return{...order,status:next}}
 // Stock entered is base stock. Confirmed/shipped reserve it, delivered consumes it.
 // New/cancelled/returned do not consume it. Editing base stock is merchant's responsibility.
 export function availableStock(product,orders){return product.stock-orders.filter(o=>o.productId===product.id&&["confirmed","shipped","delivered"].includes(o.status)).reduce((s,o)=>s+o.quantity,0)}

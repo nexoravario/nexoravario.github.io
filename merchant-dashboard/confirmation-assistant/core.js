@@ -5,6 +5,11 @@ export const REASONS=["","رقم غالط","ما ردش","بدل رايو","ال
 // حدود الحقول مصدر واحد للإنشاء والحفظ معا: بلا هذا، اسم طويل يتزاد في
 // الذاكرة ومن بعد الحفظ يرفضو برسالة «التخزين ممتلئ» المضللة، والتفاصيل تتقص بصمت.
 export const FIELD_LIMITS={id:100,name:200,title:300,details:1000};
+// مفاتيح موروثة (constructor/__proto__/toString) ترجع قيما صادقة من
+// Object.prototype: بحث عادي TYPES[x] كان يقبلها نوعا/حالة، والعنصر المسموم
+// المستورد يعطل رسم الطابور كامل (NEXT_OUTCOMES[status] دالة ماشي مصفوفة)
+// ويبقى محفوظا محليا. التحقق لازم يكون على مفاتيح الكائن نفسو برك.
+const has=(o,k)=>typeof k==="string"&&Object.hasOwn(o,k);
 const req=(v,l,max)=>{if(typeof v!=="string"||!v.trim())throw new Error(l+" لازم");const t=v.trim();if(max&&t.length>max)throw new Error(`${l} طويل بزاف — الحد ${max} حرف، قصّرو وعاود`);return t};
 // أرقام تتلصق من واتساب/فيسبوك تجي بأرقام عربية (٠٥٥٠…) ولا +213 (0)5… ولا 2135…:
 // نحوّلو الأرقام العربية ونحّيو الفواصل، ومن بعد نفس التحقق الصارم (5/6/7 + 8 أرقام).
@@ -17,7 +22,7 @@ export function normalizePhone(v){
  if(!m)throw new Error("رقم هاتف جزائري غير صحيح");return "+213"+m[1];
 }
 export function createItem(x={},now=new Date()){
- if(!TYPES[x.type])throw new Error("النوع غير صحيح");
+ if(!has(TYPES,x.type))throw new Error("النوع غير صحيح");
  const total=x.total??0; if(typeof total!=="number"||!Number.isFinite(total)||total<0)throw new Error("المجموع غير صحيح");
  const details=String(x.details||"").trim();
  if(details.length>FIELD_LIMITS.details)throw new Error(`التفاصيل طويلة بزاف — الحد ${FIELD_LIMITS.details} حرف، قصّرها وعاود`);
@@ -37,9 +42,9 @@ export const NEXT_OUTCOMES={
  returned:[],cancelled:[],
 };
 export function recordAttempt(item,outcome,{now=new Date(),nextCallAt=null,reason=""}={}){
- if(!STATUSES[outcome]||outcome==="pending")throw new Error("نتيجة غير صحيحة");
- if(!(NEXT_OUTCOMES[item.status]||[]).includes(outcome))
-  throw new Error(`ما تقدرش تبدل «${STATUSES[item.status]||item.status}» إلى «${STATUSES[outcome]}» من طابور التأكيد`);
+ if(!has(STATUSES,outcome)||outcome==="pending")throw new Error("نتيجة غير صحيحة");
+ if(!(has(NEXT_OUTCOMES,item.status)?NEXT_OUTCOMES[item.status]:[]).includes(outcome))
+  throw new Error(`ما تقدرش تبدل «${has(STATUSES,item.status)?STATUSES[item.status]:item.status}» إلى «${STATUSES[outcome]}» من طابور التأكيد`);
  if(reason&&!REASONS.includes(reason))throw new Error("السبب غير صحيح");
  if(outcome==="unreachable"){
   if(!nextCallAt)throw new Error("حدد وقت الرجوع للمكالمة");
@@ -69,7 +74,7 @@ export function undoLastAttempt(item,now=new Date()){
   throw new Error("الحالة تبدلت من بعد آخر نتيجة — التراجع من هنا يقدر يكتب فوق تبديل آخر، تحقق بنفسك");
  const before=attempts[attempts.length-2];
  const prevStatus=last.prevStatus??before?.outcome??"pending";
- if(!STATUSES[prevStatus])throw new Error("الحالة اللي قبل النتيجة ما هيش معروفة — ما نتراجعوش بلا ما نعرفو وين نرجعو");
+ if(!has(STATUSES,prevStatus))throw new Error("الحالة اللي قبل النتيجة ما هيش معروفة — ما نتراجعوش بلا ما نعرفو وين نرجعو");
  const prevReason=last.prevReason??before?.reason??"";
  if(!REASONS.includes(prevReason))throw new Error("سبب الحالة اللي قبل النتيجة غير صحيح");
  // نسخ قديمة بلا prevNextCallAt: اللي يرجع يستنى/ما ردش يولي مستحق الآن

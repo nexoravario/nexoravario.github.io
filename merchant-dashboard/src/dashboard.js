@@ -1,13 +1,13 @@
 import * as m from './merchant-core.js';
 import { createItem, dueQueue, dueSignature, filterItems } from '../confirmation-assistant/core.js';
 import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset } from '../confirmation-assistant/app.js';
-import { serializeBackup, parseBackup, saveItems, loadItems } from '../confirmation-assistant/storage.js';
+import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual } from '../confirmation-assistant/storage.js';
 import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
 let state; try{state=JSON.parse(localStorage.getItem(KEY))||{products:[],orders:[],fees:{}}}catch{state={products:[],orders:[],fees:{}}}
 // طابور التأكيد: نفس الحفظ المحلي متاع المساعد المستقل، بلا مصدر ثاني يتعارض معاه.
 const loadedQueue=loadItems(localStorage);
-let confirmItems=loadedQueue.items, confirmConflicts=0, confirmQuery='', lastDueSig=null;
+let confirmItems=loadedQueue.items, confirmConflicts=0, confirmQuery='', lastDueSig=null, externalPending=false;
 const sigNow=()=>dueSignature(filterItems(confirmItems,confirmQuery));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>new Intl.NumberFormat('ar-DZ').format(v)+' دينار جزائري';
@@ -30,6 +30,7 @@ const outcomesForQueueItem=item=>outcomesFor(item,state.orders);
 // التراجع/واتساب البطاقة يتبعو حالة الطلب: المشحون ما يعرضش تراجعا ميتا ولا «قبل الشحن»
 const cardOptsForQueueItem=item=>({canUndo:canUndoFromQueue(state.orders,item),showWhatsapp:canWhatsappFromQueue(state.orders,item)});
 function render(){
+ externalPending=false;
  syncQueue();
  const s=m.summarize(state.orders);
  $('#stats').innerHTML=[['الطلبات',s.orders],['قيد الخدمة',s.pending],['المدخول المُسلّم',money(s.revenue)],['الربح بعد الرجوع',money(s.profit)],['المُسلّمة',s.delivered],['الراجعة',s.returned],['نسبة الرجوع',Math.round(s.returnRate*100)+'%'],['خسارة الرجوع',money(s.returnLoss)]].map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
@@ -44,7 +45,7 @@ function render(){
  document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{try{state.orders=state.orders.map(o=>o.id===el.dataset.status?m.transition(o,el.value):o);save();render();msg('')}catch(e){msg(e.message)}});
  $('#confirmStats').innerHTML=metricsHtml(confirmItems);
  $('#confirmDups').innerHTML=duplicatesHtml(confirmItems)
-  +(confirmConflicts?`<p class="warn" role="alert">تنبيه: ${confirmConflicts} تعارض بين حالة الطلب في اللوحة ونتيجة التأكيد — ما بدلنا حتى جهة، تحقق بنفسك قبل الشحن.</p>`:'');
+  +(confirmConflicts?`<p class="warn" role="alert">تنبيه: ${confirmConflicts} تعارض بين حالة الطلب في اللوحة ونتيجة التأكيد — ما بدلنا حتى جهة — تحقق في قائمة الطلبات وصحح الحالة الغالطة بنفسك.</p>`:'');
  $('#confirmQueue').innerHTML=queueHtml(confirmItems,new Date(),outcomesForQueueItem,3,confirmQuery,canDeleteQueueItem,cardOptsForQueueItem);
  lastDueSig=sigNow();
  $('#dueJump').textContent=`طابور التأكيد — ${dueQueue(confirmItems).length} مستحق الآن`;
@@ -64,6 +65,9 @@ $('#confirmSearch').addEventListener('input',e=>{confirmQuery=e.target.value;$('
 // الخلفية) نعاودو عرض الطابور وعدد المستحقين غير كي تبدلو، بلا ما نمسو
 // نماذج المنتج/الطلب، ونتأجلو كي التاجر في نص خدمة داخل بطاقة.
 const refreshDue=()=>{
+ // تبديل جا من المساعد المستقل ولا تبويب آخر والتاجر كان في نص خدمة:
+ // البيانات تحدثت وقتها، والعرض يتجدد غير كي يخلص اللي في يدو.
+ if(externalPending&&!queueBusy($('#confirmQueue'),document.activeElement)){render();cmsg('تبدل طابور التأكيد في صفحة أخرى وتحدث العرض هنا.');return}
  const sig=sigNow();
  if(sig===lastDueSig)return;
  if(queueBusy($('#confirmQueue'),document.activeElement))return;
@@ -75,6 +79,19 @@ const refreshDue=()=>{
 };
 setInterval(refreshDue,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDue()});
+// نفس حفظ الطابور مفتوح في المساعد المستقل ولا تبويب آخر: إضافة من الجهة
+// الأخرى كانت تتمسح بصمت كي اللوحة تحفظ نسختها القديمة. حدث storage يوصل
+// هنا برك كي جهة أخرى تبدل، فنحدثو البيانات في الحين والعرض إذا ما كانش
+// التاجر في نص خدمة داخل بطاقة. المزامنة في render ترجع عناصر طلبات اللوحة.
+window.addEventListener('storage',e=>{
+ const r=parseExternalChange(e.key,e.newValue);
+ if(!r)return;
+ if(r.corrupted){cmsg('⚠ تبدل حفظ الطابور في صفحة أخرى بقيمة خاسرة — ما بدلنا والو هنا. عاود حمّل الصفحة ولا استورد نسخة احتياطية.');return}
+ if(itemsEqual(confirmItems,r.items))return;
+ confirmItems=r.items;
+ if(queueBusy($('#confirmQueue'),document.activeElement)){externalPending=true;cmsg('تبدل طابور التأكيد في صفحة أخرى — البيانات تحدثت وما تتمسحش، والعرض يتجدد كي تكمل اللي في يدك.')}
+ else{render();cmsg(`تبدل طابور التأكيد في صفحة أخرى — ولى فيه ${confirmItems.length} عنصر هنا ثاني.`)}
+});
 // طابور التأكيد: إضافة يدوية (موعد ولا طلب خارج اللوحة)، نتائج، ونسخة احتياطية.
 $('#confirmAddForm').onsubmit=e=>{e.preventDefault();try{const x=data(e.target);confirmItems=[...confirmItems,createItem({type:x.type,name:x.name,phone:x.phone,title:x.title,total:Number(x.total||0),details:x.details,nextCallAt:x.nextCallAt?new Date(x.nextCallAt).toISOString():undefined})];e.target.reset();if(saveQueue())cmsg('تزاد للطابور وتسجل محليا.');render()}catch(err){cmsg(err.message)}};
 $('#confirmQueue').addEventListener('click',async e=>{

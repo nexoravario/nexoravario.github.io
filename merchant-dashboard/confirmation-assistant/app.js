@@ -1,7 +1,7 @@
 // واجهة هاتف RTL مستقلة لمساعد التأكيد — يدوية برك: ما تتصل، ما تبعث، ما تربط توصيل.
 // الحفظ في localStorage متاع هذا المتصفح برك + تصدير/استيراد نسخة احتياطية؛ ما كاش خادم.
 import { TYPES, STATUSES, REASONS, NEXT_OUTCOMES, createItem, recordAttempt, undoLastAttempt, removeItem, dueQueue, dueSignature, sortedRest, nextUpcoming, duplicatePhones, metrics, whatsappLink, callScript, filterItems } from "./core.js";
-import { serializeBackup, parseBackup, saveItems, loadItems, clearItems } from "./storage.js";
+import { serializeBackup, parseBackup, saveItems, loadItems, clearItems, parseExternalChange, itemsEqual } from "./storage.js";
 
 export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = (r) => `${Math.round(r * 100)}%`;
@@ -171,10 +171,12 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
   let items = loaded.items;
   let query = "";
   let lastDueSig = null;
+  let externalPending = false;
   const $ = (s) => document.querySelector(s);
   // التوقيع على المعروض برك (بعد البحث): مستحق خارج البحث ما يعاودش الرسم بلا فايدة
   const sigNow = () => dueSignature(filterItems(items, query));
   const render = (msg = "") => {
+    externalPending = false;
     $("#stats").innerHTML = metricsHtml(items);
     $("#dups").innerHTML = duplicatesHtml(items);
     $("#queue").innerHTML = queueHtml(items, new Date(), undefined, 2, query);
@@ -191,6 +193,13 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
   // بعد ما كانت في الخلفية، وين المؤقتات تتباطأ في الهاتف) نتحققو من
   // المستحقين ونعاودو عرض الطابور غير كي تبدلو، ونتأجلو كي التاجر في نص خدمة.
   const refreshDue = () => {
+    // تبديل جا من صفحة أخرى والتاجر كان في نص خدمة: البيانات تحدثت في
+    // الذاكرة وقتها (باش حفظو الجاي ما يمسحش إضافة الجهة الأخرى)، والعرض
+    // يتجدد هنا غير كي يخلص اللي في يدو.
+    if (externalPending && !queueBusy($("#queue"), document.activeElement)) {
+      render("تبدل الطابور في صفحة أخرى وتحدث العرض هنا.");
+      return;
+    }
     const sig = sigNow();
     if (sig === lastDueSig) return;
     if (queueBusy($("#queue"), document.activeElement)) return;
@@ -202,6 +211,26 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
   };
   setInterval(refreshDue, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshDue(); });
+  // نفس الحفظ مفتوح في لوحة التاجر ولا تبويب آخر: إضافة من الجهة الأخرى
+  // كانت تتمسح بصمت كي هذي الصفحة تحفظ نسختها القديمة. حدث storage يوصل
+  // هنا برك كي جهة أخرى تبدل، فنحدثو البيانات في الحين والعرض إذا ما كانش
+  // التاجر في نص خدمة داخل بطاقة.
+  window.addEventListener("storage", (e) => {
+    const r = parseExternalChange(e.key, e.newValue);
+    if (!r) return;
+    if (r.corrupted) {
+      $("#msg").textContent = "⚠ تبدل حفظ الطابور في صفحة أخرى بقيمة خاسرة — ما بدلنا والو هنا. عاود حمّل الصفحة ولا استورد نسخة احتياطية.";
+      return;
+    }
+    if (itemsEqual(items, r.items)) return;
+    items = r.items;
+    if (queueBusy($("#queue"), document.activeElement)) {
+      externalPending = true;
+      $("#msg").textContent = "تبدل الطابور في صفحة أخرى — البيانات تحدثت وما تتمسحش، والعرض يتجدد كي تكمل اللي في يدك.";
+    } else {
+      render(`تبدل الطابور في صفحة أخرى — ولى فيه ${items.length} عنصر هنا ثاني.`);
+    }
+  });
   // كل تغيير يتسجل محليا؛ إذا التخزين رفض (ممتلئ/محظور) نقولوها صراحة ماشي بصمت.
   const persist = (msg) => {
     try { saveItems(localStorage, items); render(msg); }

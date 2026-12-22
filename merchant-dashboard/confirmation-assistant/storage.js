@@ -10,6 +10,9 @@ const MAX_ITEMS = 5000;
 const MAX_TEXT = 2_000_000; // ~2MB، يكفي آلاف الطلبات ويحبس ملفات ضخمة
 
 const bad = (msg) => { throw new Error(msg); };
+// مفاتيح موروثة (constructor/__proto__) تتعدى بحثا عاديا في TYPES/STATUSES
+// وتدخل عنصرا مسموما يعطل رسم الطابور ويبقى في الحفظ المحلي — ملكية صريحة برك.
+const has = (o, k) => typeof k === "string" && Object.hasOwn(o, k);
 const str = (v, label, max) => {
   if (typeof v !== "string" || !v.trim() || v.trim().length > max) bad(`النسخة غير صالحة: ${label}`);
   return v.trim();
@@ -23,8 +26,8 @@ const isoOrNull = (v, label) => {
 // يبني عنصرا نظيفا بحقول معروفة برك — أي حقل زائد/غريب يطيح، ما يدخلش للتطبيق.
 export function validateItem(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) bad("النسخة غير صالحة: عنصر ماشي كائن");
-  if (!TYPES[raw.type]) bad("النسخة غير صالحة: النوع");
-  if (!STATUSES[raw.status]) bad("النسخة غير صالحة: الحالة");
+  if (!has(TYPES, raw.type)) bad("النسخة غير صالحة: النوع");
+  if (!has(STATUSES, raw.status)) bad("النسخة غير صالحة: الحالة");
   const rawReason = raw.reason ?? "";
   if (!REASONS.includes(rawReason)) bad("النسخة غير صالحة: السبب");
   // السبب يخص غير ما ردش/ملغي/راجع (كيما recordAttempt): نسخة قديمة فيها
@@ -39,14 +42,14 @@ export function validateItem(raw) {
   // المحلي إذا فات حصة المتصفح يتنبه في الواجهة والتصدير يبقى ممكنا.
   if (!Array.isArray(raw.attempts)) bad("النسخة غير صالحة: المحاولات");
   const attempts = raw.attempts.map((a) => {
-    if (!a || typeof a !== "object" || !STATUSES[a.outcome] || a.outcome === "pending") bad("النسخة غير صالحة: محاولة");
+    if (!a || typeof a !== "object" || !has(STATUSES, a.outcome) || a.outcome === "pending") bad("النسخة غير صالحة: محاولة");
     const r = a.reason ?? "";
     if (!REASONS.includes(r)) bad("النسخة غير صالحة: سبب محاولة");
     const attempt = { at: isoOrNull(a.at, "وقت محاولة") ?? bad("النسخة غير صالحة: وقت محاولة"), outcome: a.outcome, reason: reasonFor(a.outcome, r) };
     // حالة ما قبل النتيجة (للتراجع): تتقبل مدققة إذا موجودة، والنسخ القديمة
     // بلا بيها تبقى صالحة والتراجع يستنتج الحالة من المحاولة اللي قبلها.
     if (a.prevStatus !== undefined) {
-      if (!STATUSES[a.prevStatus]) bad("النسخة غير صالحة: حالة قبل النتيجة");
+      if (!has(STATUSES, a.prevStatus)) bad("النسخة غير صالحة: حالة قبل النتيجة");
       attempt.prevStatus = a.prevStatus;
     }
     if (a.prevReason !== undefined) {
@@ -114,4 +117,29 @@ export function loadItems(storage) {
 
 export function clearItems(storage) {
   storage.removeItem(STORAGE_KEY);
+}
+
+// سطحان مفتوحان معا (المساعد + لوحة التاجر، ولا زوج تبويبات) على نفس الحفظ:
+// اللي يحفظ ثانيا كان يكتب فوق إضافة الأول بصمت خاطر نسختو في الذاكرة قديمة.
+// حدث `storage` يوصل للصفحات الأخرى برك (ماشي اللي حفظت)، فنقراو القيمة
+// الجديدة مدققة كيما الاستيراد: مفتاح آخر يتجاهل، مسح في الجهة الأخرى يولي
+// قائمة فارغة، وقيمة خاسرة ما تبدل والو هنا وتتنبه في الواجهة.
+export function parseExternalChange(key, newValue) {
+  if (key !== STORAGE_KEY) return null;
+  if (newValue === null || newValue === undefined || newValue === "") return { items: [], corrupted: false };
+  try {
+    return { items: parseBackup(newValue), corrupted: false };
+  } catch {
+    return { items: null, corrupted: true };
+  }
+}
+
+// مقارنة بعد التنظيف/التدقيق: حفظ جاي من الجهة الأخرى بنفس العناصر بالضبط
+// (مثلا مزامنة اللوحة عاودت حفظت نفس الشي) ما يعاودش الرسم ولا يزعج التاجر.
+export function itemsEqual(a, b) {
+  try {
+    return JSON.stringify(validateItems(a)) === JSON.stringify(validateItems(b));
+  } catch {
+    return false;
+  }
 }
