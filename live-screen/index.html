@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NexoraVario Live</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b14;color:#fff;font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;overflow:hidden}
+.slide{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 8vw;background:radial-gradient(900px 600px at 50% 0%,#14365e 0%,#070b14 62%)}
+.slide.on{display:flex}
+.brand{font-size:clamp(22px,6vw,44px);letter-spacing:1px;color:#7dd3fc;font-weight:800;margin-bottom:5vh}
+h1{font-size:clamp(38px,11vw,86px);line-height:1.35;font-weight:900}
+.sub{margin-top:4vh;font-size:clamp(22px,6.5vw,46px);line-height:1.7;color:#dbeafe}
+.price{margin-top:5vh;background:#f59e0b;color:#111827;border-radius:999px;padding:2.2vh 7vw;font-size:clamp(26px,8vw,58px);font-weight:900}
+.cta{margin-top:5vh;border:3px solid #22c55e;color:#bbf7d0;border-radius:24px;padding:2vh 6vw;font-size:clamp(22px,6.5vw,44px);font-weight:800;line-height:1.6}
+.dots{position:fixed;bottom:4vh;left:0;right:0;display:flex;gap:10px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#334155}
+.dot.on{background:#38bdf8}
+.hint{position:fixed;top:3vh;left:0;right:0;text-align:center;color:#64748b;font-size:15px}
+</style>
+</head>
+<body>
+<div class="hint">اضغط على الشاشة للتبديل</div>
+
+<section class="slide on">
+  <div class="brand">NexoraVario</div>
+  <h1>لايف نسقسيو<br>ونجاوبو</h1>
+  <div class="sub">فيديو كرياتيف وصفحة بيع<br>والعينة قبل الخلاص</div>
+  <div class="cta">اكتب سؤالك في التعليقات</div>
+</section>
+
+<section class="slide">
+  <div class="brand">NexoraVario</div>
+  <h1>فيديو كرياتيف<br>للبرودوي تاعك</h1>
+  <div class="sub">ابعث تصويرة البرودوي والسومة<br>ولقطات قصار تع 4 5 ثواني</div>
+  <div class="price">2500 دينار جزائري</div>
+  <div class="cta">اكتب عينة في التعليقات</div>
+</section>
+
+<section class="slide">
+  <div class="brand">NexoraVario</div>
+  <h1>صفحة بيع<br>مع فيديو كرياتيف</h1>
+  <div class="sub">الزبون يطلب من الصفحة<br>والطلب يوصلك واجد</div>
+  <div class="price">3000 دينار جزائري</div>
+  <div class="cta">اكتب صفحة في التعليقات</div>
+</section>
+
+<section class="slide">
+  <div class="brand">NexoraVario</div>
+  <h1>العينة<br>قبل الخلاص</h1>
+  <div class="sub">تشوف الخدمة بعينيك<br>ومن بعد تقرر</div>
+  <div class="cta">اكتب عينة في التعليقات<br>ونتواصلو معاك</div>
+</section>
+
+<div class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<script>
+let i=0,timer;
+const s=[...document.querySelectorAll('.slide')],d=[...document.querySelectorAll('.dot')];
+function show(n){i=(n+s.length)%s.length;s.forEach((e,k)=>e.classList.toggle('on',k===i));d.forEach((e,k)=>e.classList.toggle('on',k===i))}
+function auto(){clearInterval(timer);timer=setInterval(()=>show(i+1),9000)}
+document.body.addEventListener('click',()=>{show(i+1);auto()});
+auto();
+setTimeout(()=>document.querySelector('.hint').style.display='none',3500);
+</script>
+</body>
+</html>
