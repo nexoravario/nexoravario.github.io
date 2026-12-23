@@ -8,6 +8,15 @@ const APP_ID = "nexora-confirmation-assistant";
 const VERSION = 1;
 const MAX_ITEMS = 5000;
 const MAX_TEXT = 2_000_000; // ~2MB، يكفي آلاف الطلبات ويحبس ملفات ضخمة
+// حد الحروف يخدم بعد ما الملف يتقرا كامل في ذاكرة الهاتف: ملف غالط ضخم
+// (فيديو تبدل اسمو .json) كان يعلّق الصفحة قبل ما يترفض. نفحصو حجم الملف
+// قبل القراءة، بسقف بايتات ما يكسر حتى نسخة شرعية: نص ≤2M حرف ما يفوتش
+// 6MB في UTF-8 (3 بايتات للحرف كحد أقصى)، والعربية 2 برك.
+export const MAX_IMPORT_FILE_BYTES = 6_000_000;
+export function assertImportFileSize(size) {
+  if (typeof size === "number" && Number.isFinite(size) && size > MAX_IMPORT_FILE_BYTES)
+    bad("الملف كبير بزاف — اختار ملف النسخة الاحتياطية الصحيح");
+}
 
 const bad = (msg) => { throw new Error(msg); };
 // مفاتيح موروثة (constructor/__proto__) تتعدى بحثا عاديا في TYPES/STATUSES

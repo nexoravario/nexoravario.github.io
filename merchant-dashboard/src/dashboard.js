@@ -1,7 +1,7 @@
 import * as m from './merchant-core.js';
-import { createItem, dueQueue, dueSignature, filterItems } from '../confirmation-assistant/core.js';
-import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset, nextFocusTarget, restoreQueueFocus } from '../confirmation-assistant/app.js';
-import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual } from '../confirmation-assistant/storage.js';
+import { createItem, dueQueue, dueSignature, filterItems } from '../expert-team/confirmation-assistant/core.js';
+import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset, nextFocusTarget, restoreQueueFocus } from '../expert-team/confirmation-assistant/app.js';
+import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual, assertImportFileSize } from '../expert-team/confirmation-assistant/storage.js';
 import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
 let state; try{state=JSON.parse(localStorage.getItem(KEY))||{products:[],orders:[],fees:{}}}catch{state={products:[],orders:[],fees:{}}}
@@ -55,7 +55,7 @@ $('#productForm').onsubmit=e=>{e.preventDefault();try{const x=data(e.target);['p
 $('#feeForm').onsubmit=e=>{e.preventDefault();const x=data(e.target);state.fees[x.wilaya]=Number(x.fee);save();render()};
 $('#orderForm').onsubmit=e=>{e.preventDefault();try{const x=data(e.target);['quantity','wilaya','adCost','returnFee','otherCost'].forEach(k=>x[k]=Number(x[k]));const p=state.products.find(p=>p.id===x.productId);const o=m.createOrder(x,p,state.fees);if(x.quantity>m.availableStock(p,state.orders))throw new Error('الكمية أكبر من المخزون المتاح');state.orders.push(o);save();render();msg('')}catch(x){msg(x.message)}};
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+m.ordersToCSV(state.orders)],{type:'text/csv;charset=utf-8'}));a.download='nexora-orders.csv';a.click();URL.revokeObjectURL(a.href)};
-$('#import').onchange=async e=>{try{const incoming=m.ordersFromCSV(await e.target.files[0].text(),state.products);const ids=new Set(state.orders.map(o=>o.id));if(incoming.some(o=>ids.has(o.id)))throw new Error('فيه طلبات موجودة من قبل');state.orders.push(...incoming);save();render();msg('')}catch(x){msg(x.message)}e.target.value=''};
+$('#import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertImportFileSize(file.size);const incoming=m.ordersFromCSV(await file.text(),state.products);const ids=new Set(state.orders.map(o=>o.id));if(incoming.some(o=>ids.has(o.id)))throw new Error('فيه طلبات موجودة من قبل');state.orders.push(...incoming);save();render();msg('')}catch(x){msg(x.message)}e.target.value=''};
 $('#demo').onclick=()=>{if(state.products.length&&!confirm('تبدل البيانات الحالية ببيانات خيالية؟'))return;const p=m.createProduct({id:'demo-p',name:'منتج تجريبي خيالي',price:2500,cost:1400,stock:20});state={products:[p],fees:{9:600,16:800},orders:[]};confirmItems=withoutLinkedItems(confirmItems);
  [['زبون خيالي 1','0550123456',9,'delivered'],['زبون خيالي 2','0660123456',16,'shipped'],['زبون خيالي 3','0770123456',9,'returned'],['زبون خيالي 4','0550654321',9,'new']].forEach(([customer,phone,wilaya,status],i)=>state.orders.push({...m.createOrder({id:'demo-'+i,customer,phone,wilaya,quantity:1,adCost:250,returnFee:400},p,state.fees),status}));save();saveQueue();render();cmsg('الطلب الخيالي الجديد دخل طابور التأكيد وحدو — جرب تأكدو من هنا.')};
 $('#clear').onclick=()=>{if(confirm('تمسح كل بيانات اللوحة المحلية وعناصر طلباتها من الطابور؟ المواعيد المستقلة تبقى.')){state={products:[],orders:[],fees:{}};confirmItems=withoutLinkedItems(confirmItems);save();saveQueue();render();cmsg('تمسحت بيانات اللوحة وعناصر طلباتها من الطابور.')}};
@@ -150,6 +150,7 @@ $('#confirmQueue').addEventListener('click',async e=>{
 $('#confirmExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serializeBackup(confirmItems)],{type:'application/json'}));a.download=`confirmation-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(a.href);cmsg(`تصدّرت نسخة طابور فيها ${confirmItems.length} عنصر. احفظها في بلاصة آمنة — فيها أرقام زبائنك.`)};
 $('#confirmImport').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
  try{
+  assertImportFileSize(file.size); // ملف ضخم يترفض قبل ما يتقرا في ذاكرة الهاتف
   const imported=parseBackup(await file.text()); // يرمي قبل ما يمس البيانات الحالية
   if(!confirm(`تستورد ${imported.length} عنصر وتبدّل بيهم ${confirmItems.length} الحاليين؟ الطلبات الجديدة في اللوحة ترجع للطابور وحدها.`)){cmsg('تلغى الاستيراد، بياناتك ما تبدلتش.');return}
   confirmItems=imported; const ok=saveQueue(); render();

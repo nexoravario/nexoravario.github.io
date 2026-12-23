@@ -68,8 +68,15 @@ function parseCSV(text){
 }
 const unprotect=v=>v.startsWith("'")&&FORMULA.test(v.slice(1))?v.slice(1):v;
 function csvNum(v,label,int=false){const t=String(v).trim();if(!(int?/^\d+$/: /^\d+(?:\.\d+)?$/).test(t))throw new Error(label+" في CSV غير صحيح");return Number(t)}
+// نفس حدود نسخة الطابور الاحتياطية (2M حرف/5000 عنصر): CSV بلا حد كان
+// يقبل 20,000 طلب، اللوحة ترسمهم الكل في الهاتف وحفظ الطابور يفشل فوق
+// 5000 — التاجر يخسر الاستيراد كامل بعد ما علّق هاتفو. الرفض قبل التحليل
+// وبسطر واضح يقسم بيه الملف، ماشي تعليق وبعدو فشل حفظ.
+const MAX_CSV_TEXT=2_000_000,MAX_CSV_ROWS=5000;
 export function ordersFromCSV(text,products){
+ if(typeof text!=="string"||text.length>MAX_CSV_TEXT)throw new Error("ملف CSV كبير بزاف — قسمو على ملفات أصغر وعاود");
  const rows=parseCSV(text); if(!rows.length||rows[0].join(",")!==CSV_COLUMNS.join(","))throw new Error("عناوين CSV ما يطابقوش ملفنا");
+ if(rows.length-1>MAX_CSV_ROWS)throw new Error(`ملف CSV فيه أكثر من ${MAX_CSV_ROWS} طلب — قسمو على ملفات أصغر وعاود`);
  const seen=new Set();
  return rows.slice(1).map((r,i)=>{if(r.length!==CSV_COLUMNS.length)throw new Error(`سطر ${i+2} ناقص`);
   const x=Object.fromEntries(CSV_COLUMNS.map((k,j)=>[k,unprotect(r[j])]));

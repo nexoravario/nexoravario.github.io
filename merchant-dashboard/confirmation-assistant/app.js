@@ -1,7 +1,7 @@
 // واجهة هاتف RTL مستقلة لمساعد التأكيد — يدوية برك: ما تتصل، ما تبعث، ما تربط توصيل.
 // الحفظ في localStorage متاع هذا المتصفح برك + تصدير/استيراد نسخة احتياطية؛ ما كاش خادم.
 import { TYPES, STATUSES, REASONS, NEXT_OUTCOMES, createItem, recordAttempt, undoLastAttempt, removeItem, dueQueue, dueSignature, sortedRest, nextUpcoming, duplicatePhones, metrics, whatsappLink, callScript, filterItems } from "./core.js";
-import { serializeBackup, parseBackup, saveItems, loadItems, clearItems, parseExternalChange, itemsEqual } from "./storage.js";
+import { serializeBackup, parseBackup, saveItems, loadItems, clearItems, parseExternalChange, itemsEqual, assertImportFileSize } from "./storage.js";
 
 export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = (r) => `${Math.round(r * 100)}%`;
@@ -364,6 +364,7 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
     const file = e.target.files[0]; e.target.value = "";
     if (!file) return;
     try {
+      assertImportFileSize(file.size); // ملف ضخم يترفض قبل ما يتقرا في ذاكرة الهاتف
       const imported = parseBackup(await file.text()); // يرمي قبل ما يمس البيانات الحالية
       if (!confirm(`تستورد ${imported.length} عنصر وتبدّل بيهم ${items.length} الحاليين؟`)) { render("تلغى الاستيراد، بياناتك ما تبدلتش."); return; }
       items = imported; persist(`استوردت ${imported.length} عنصر وتسجلو محليا.`);
