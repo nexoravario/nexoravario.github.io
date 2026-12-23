@@ -1,6 +1,6 @@
 import * as m from './merchant-core.js';
 import { createItem, dueQueue, dueSignature, filterItems } from '../confirmation-assistant/core.js';
-import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset } from '../confirmation-assistant/app.js';
+import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset, nextFocusTarget, restoreQueueFocus } from '../confirmation-assistant/app.js';
 import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual } from '../confirmation-assistant/storage.js';
 import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
@@ -113,9 +113,11 @@ $('#confirmQueue').addEventListener('click',async e=>{
  if(undoBtn){
   const item=confirmItems.find(i=>i.id===undoBtn.dataset.undo); if(!item)return;
   if(!confirm(`ترجع على آخر نتيجة متاع ${item.name}؟ المحاولة تتمسح، والحالة ترجع كيما كانت قبلها في الطابور والطلب المرتبط بيها.`))return;
+  const before=confirmItems;
   try{
    const r=applyQueueUndo(state.orders,confirmItems,item.id);
    state.orders=r.orders; confirmItems=r.items; save(); const ok=saveQueue(); render();
+   restoreQueueFocus($('#confirmQueue'),nextFocusTarget(before,confirmItems,item.id,new Date(),confirmQuery));
    if(ok)cmsg('تراجعت على آخر نتيجة وتسجل محليا.');
   }catch(err){cmsg(err.message)}
   return;
@@ -124,9 +126,11 @@ $('#confirmQueue').addEventListener('click',async e=>{
  if(removeBtn){
   const item=confirmItems.find(i=>i.id===removeBtn.dataset.remove); if(!item)return;
   if(!confirm(`تمسح عنصر ${item.name} (${item.phone}) من الطابور؟ ما يرجعش إلا بنسخة احتياطية مصدّرة.`))return;
+  const before=confirmItems;
   try{
    const r=applyQueueRemove(state.orders,confirmItems,item.id);
    confirmItems=r.items; const ok=saveQueue(); render();
+   restoreQueueFocus($('#confirmQueue'),nextFocusTarget(before,confirmItems,item.id,new Date(),confirmQuery));
    if(ok)cmsg('تمسح العنصر من الطابور وتسجل محليا.');
   }catch(err){cmsg(err.message)}
   return;
@@ -135,9 +139,11 @@ $('#confirmQueue').addEventListener('click',async e=>{
  const id=btn.dataset.id;
  const reason=document.querySelector(`[data-reason="${CSS.escape(id)}"]`)?.value||'';
  const cb=document.querySelector(`[data-callback="${CSS.escape(id)}"]`)?.value;
+ const before=confirmItems;
  try{
   const r=applyQueueOutcome(state.orders,confirmItems,id,btn.dataset.action,{reason,nextCallAt:cb?new Date(cb).toISOString():null});
   state.orders=r.orders; confirmItems=r.items; save(); const ok=saveQueue(); render();
+  restoreQueueFocus($('#confirmQueue'),nextFocusTarget(before,confirmItems,id,new Date(),confirmQuery));
   if(ok)cmsg('تسجلت النتيجة محليا، وحالة الطلب في اللوحة تبعتها إذا كان مربوط بيها.');
  }catch(err){cmsg(err.message)}
 });

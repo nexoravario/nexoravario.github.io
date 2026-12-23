@@ -158,13 +158,27 @@ const foldDigits=v=>String(v??"")
 // حقل البحث نفسو فيه فواصل. نقصّو الترقيم من أطراف كل كلمة ونفصلو بيه داخلها
 // (السعر/التوصيل تولي كلمتين يطابقو السبب معا)، بصح كلمة الهاتف تبقى كاملة
 // بفواصلها (0550-000-001) باش أرقامها تتقارن كرقم واحد ماشي قطع متفرقة.
+// صيغ الهاتف اللي يقبلها الإدخال (00213… و+213 (0)…) لازم تخدم في البحث ثاني:
+// الرقم يتلصق من سجل المكالمات ولا واتساب بصيغة 00213 ولا (0)، والبحث كان
+// يقارن الأرقام كيما هي برك فيرجع فارغا والتاجر يحسب العنصر ما كاش.
+// نحوّلو سؤال الهاتف لنفس الصيغة الدولية قبل المقارنة، بلا ما نوسعو التطابق:
+// 00213 وحدها ولا 2130 وحدها ما يوليو «213» اللي تطابق كل الأرقام الجزائرية.
+const phoneQueryVariants=digits=>{
+ const variants=new Set([digits]);
+ let d=digits;
+ if(d.startsWith("00213")&&d.length>5){d=d.slice(2);variants.add(d)}
+ if(d.startsWith("2130")&&/[567]/.test(d[4]||""))variants.add("213"+d.slice(4));
+ return [...variants];
+};
+const phoneMatches=(intl,local,digits)=>
+ phoneQueryVariants(digits).some(v=>v.length>=3&&(intl.includes(v)||local.includes(v)));
 export function filterItems(items,query){
  const q=String(query??"").trim();
  if(!q)return items;
  const qDigits=foldDigits(q);
  // سؤال هاتف صافي (أرقام وفواصل برك): يقارن الرقم برك، ماشي المجموع ولا الاسم
  if(qDigits.length>=3&&/^[\d٠-٩۰-۹\s()./+-]+$/.test(q))
-  return items.filter(i=>{const intl=foldDigits(i.phone);return intl.includes(qDigits)||("0"+intl.slice(3)).includes(qDigits)});
+  return items.filter(i=>{const intl=foldDigits(i.phone);return phoneMatches(intl,"0"+intl.slice(3),qDigits)});
  const words=[];
  for(const raw of q.split(/\s+/)){
   const edge=raw.replace(/^[^\p{L}\p{N}+]+|[^\p{L}\p{N}]+$/gu,"");
@@ -178,7 +192,7 @@ export function filterItems(items,query){
   const fields=[i.name,i.title,i.details,TYPES[i.type],STATUSES[i.status],i.reason].map(foldText);
   const intl=foldDigits(i.phone),local="0"+intl.slice(3);
   return tokens.every(t=>
-   (t.phoneLike&&t.digits.length>=3&&(intl.includes(t.digits)||local.includes(t.digits)))
+   (t.phoneLike&&t.digits.length>=3&&phoneMatches(intl,local,t.digits))
    ||fields.some(f=>f.includes(t.text)));
  });
 }

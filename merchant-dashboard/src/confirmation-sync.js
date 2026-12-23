@@ -143,6 +143,15 @@ export function applyQueueOutcome(orders, items, itemId, outcome, opts = {}) {
   if (oid && (outcome === "delivered" || outcome === "returned")) {
     throw new Error("الشحن والتسليم والرجوع يتبدلو من قائمة الطلبات، ماشي من طابور التأكيد");
   }
+  // «ما ردش» على طلب تقدم في اللوحة (مؤكد/مشحون/مُسلّم/راجع/ملغي) كانت
+  // تتقبل في العمق مع أن outcomesFor يخفي الزر: العنصر يرجع مستحقا بوقت
+  // رجوع فيعاود التاجر يتصل يطلب تأكيد طلب محسوم، والمحاولة ما تتراجعش
+  // خاطر canUndoFromQueue يشترط طلبا جديدا. اليتيم والمستقل ما يتحبسوش.
+  if (oid && outcome === "unreachable") {
+    const order = orders.find((o) => o.id === oid);
+    if (order && order.status !== "new")
+      throw new Error("حالة الطلب في اللوحة تقدمت — «ما ردش» تتسجل غير على طلب جديد، تحقق من قائمة الطلبات أولا");
+  }
   const updated = recordAttempt(item, outcome, opts); // يرمي قبل ما يمس حتى حاجة
   const nextItems = items.map((i) => (i.id === itemId ? updated : i));
   let nextOrders = orders;

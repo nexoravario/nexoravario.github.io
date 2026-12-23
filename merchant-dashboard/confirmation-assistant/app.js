@@ -84,7 +84,7 @@ export function itemCardHtml(item, allowedOutcomes = ALL_OUTCOMES, deletable = t
   // برسالة «طلبك مؤكد» من whatsappLink، ماشي طلب تأكيد جديد.
   const needsConfirm = ["pending", "unreachable"].includes(item.status);
   const showWhatsapp = (needsConfirm || item.status === "confirmed") && cardOpts.showWhatsapp !== false;
-  return `<article class="card" data-card="${esc(item.id)}">
+  return `<article class="card" data-card="${esc(item.id)}" tabindex="-1">
     <header><strong>${esc(item.name)}</strong><span class="badge">${esc(TYPES[item.type])} · ${esc(STATUSES[item.status])}</span></header>
     <p>${esc(item.title)} — ${esc(fmtTotal(item.total))}</p>
     ${item.details ? `<p class="muted">${esc(item.details)}</p>` : ""}
@@ -157,6 +157,42 @@ export function queueBusy(root, active = null) {
   if (active && root.contains?.(active)) return true;
   if (root.querySelector?.("details.script[open]")) return true;
   return [...(root.querySelectorAll?.("[data-reason],[data-callback]") || [])].some((el) => el.value);
+}
+
+// تسجيل نتيجة يعاود رسم الطابور كامل: الزر المضغوط يتمسح، التركيز يرجع
+// لأول الصفحة، والبطاقة تهبط لقسم «الباقي» — في قائمة طويلة التاجر يضيع
+// بلاصتو ويعاود يقلب من الفوق بعد كل مكالمة. الهدف بعد النتيجة: اتصال
+// المستحق اللي بعدو في ترتيب قبل الضغطة (ويلف لأول مستحق بقى إذا كان هو
+// الأخير)، وكي ما يبقى حتى مستحق يبقى التركيز على نفس البطاقة باش التراجع
+// يبقى قريبا. التراجع يرجع العنصر مستحقا فيبقى التركيز على اتصالو هو،
+// والخدمة على بطاقة من «الباقي» ما تقفزش بالتاجر لقسم المستحقين.
+export function nextFocusTarget(before, after, actedId, now = new Date(), query = "") {
+  const beforeDue = dueQueue(filterItems(before, query), now).map((i) => i.id);
+  const afterShown = filterItems(after, query);
+  const afterDue = new Set(dueQueue(afterShown, now).map((i) => i.id));
+  const actedShown = afterShown.some((i) => i.id === actedId);
+  if (afterDue.has(actedId) && !beforeDue.includes(actedId)) return { id: actedId, kind: "call" };
+  if (!beforeDue.includes(actedId)) {
+    if (actedShown) return { id: actedId, kind: "card" };
+    const first = beforeDue.find((id) => afterDue.has(id));
+    return first ? { id: first, kind: "call" } : null;
+  }
+  const idx = beforeDue.indexOf(actedId);
+  const next = [...beforeDue.slice(idx + 1), ...beforeDue.slice(0, idx)].find((id) => afterDue.has(id));
+  if (next) return { id: next, kind: "call" };
+  return actedShown ? { id: actedId, kind: "card" } : null;
+}
+
+// يركز على الهدف بعد إعادة الرسم (المتصفح يمرر ليه وحدو فتبقى بلاصة
+// التاجر في القائمة). البحث بـ dataset ماشي selector مبني من المعرف،
+// خاطر معرف مستورد يقدر فيه علامات تكسر الـ selector.
+export function restoreQueueFocus(root, target) {
+  if (!root || !target) return false;
+  const card = [...(root.querySelectorAll?.("[data-card]") || [])].find((el) => el.dataset?.card === target.id);
+  if (!card) return false;
+  const el = target.kind === "call" ? card.querySelector?.('a[href^="tel:"]') || card : card;
+  el.focus?.();
+  return true;
 }
 
 export const demoItems = (now = new Date()) => [
@@ -276,10 +312,12 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
       if (!item) return;
       const last = item.attempts[item.attempts.length - 1];
       if (!confirm(`ترجع على آخر نتيجة (${STATUSES[last?.outcome] || ""}) متاع ${item.name}؟ المحاولة تتمسح والحالة ترجع كيما كانت قبلها.`)) return;
+      const before = items;
       try {
         items = items.map((i) => (i.id === item.id ? undoLastAttempt(i) : i));
         persist("تراجعت على آخر نتيجة وتسجل محليا.");
-      } catch (err) { render(err.message); }
+        restoreQueueFocus($("#queue"), nextFocusTarget(before, items, item.id, new Date(), query));
+      } catch (err) { render(err.message); restoreQueueFocus($("#queue"), { id: item.id, kind: "card" }); }
       return;
     }
     const removeBtn = e.target.closest("[data-remove]");
@@ -287,10 +325,12 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
       const item = items.find((i) => i.id === removeBtn.dataset.remove);
       if (!item) return;
       if (!confirm(`تمسح عنصر ${item.name} (${item.phone}) من الطابور؟ ما يرجعش إلا بنسخة احتياطية مصدّرة.`)) return;
+      const before = items;
       try {
         items = removeItem(items, item.id);
         persist("تمسح العنصر من الطابور وتسجل محليا.");
-      } catch (err) { render(err.message); }
+        restoreQueueFocus($("#queue"), nextFocusTarget(before, items, item.id, new Date(), query));
+      } catch (err) { render(err.message); restoreQueueFocus($("#queue"), { id: item.id, kind: "card" }); }
       return;
     }
     const btn = e.target.closest("[data-action]");
@@ -298,12 +338,14 @@ if (typeof document !== "undefined" && document.querySelector("#addForm")) {
     const id = btn.dataset.id;
     const reason = document.querySelector(`[data-reason="${CSS.escape(id)}"]`)?.value || "";
     const cb = document.querySelector(`[data-callback="${CSS.escape(id)}"]`)?.value;
+    const before = items;
     try {
       items = items.map((i) => (i.id === id
         ? recordAttempt(i, btn.dataset.action, { reason, nextCallAt: cb ? new Date(cb).toISOString() : null })
         : i));
       persist("تسجلت النتيجة محليا.");
-    } catch (err) { render(err.message); }
+      restoreQueueFocus($("#queue"), nextFocusTarget(before, items, id, new Date(), query));
+    } catch (err) { render(err.message); restoreQueueFocus($("#queue"), { id, kind: "card" }); }
   });
   $("#demo").addEventListener("click", () => { items = [...items, ...demoItems()]; persist("تزادت بيانات خيالية للتجربة برك."); });
   $("#clear").addEventListener("click", () => {
