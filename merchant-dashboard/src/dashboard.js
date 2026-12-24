@@ -4,10 +4,11 @@ import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, call
 import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual, assertImportFileSize } from '../expert-team/confirmation-assistant/storage.js';
 import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
-let state; try{state=JSON.parse(localStorage.getItem(KEY))||{products:[],orders:[],fees:{}}}catch{state={products:[],orders:[],fees:{}}}
+const loadedState=m.loadDashboardState(localStorage,KEY);
+let state=loadedState.state;
 // طابور التأكيد: نفس الحفظ المحلي متاع المساعد المستقل، بلا مصدر ثاني يتعارض معاه.
 const loadedQueue=loadItems(localStorage);
-let confirmItems=loadedQueue.items, confirmConflicts=0, confirmQuery='', lastDueSig=null, externalPending=false;
+let confirmItems=loadedQueue.items, confirmConflicts=0, confirmQuery='', lastDueSig=null, externalPending=false, externalDashboardPending=false;
 const sigNow=()=>dueSignature(filterItems(confirmItems,confirmQuery));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>new Intl.NumberFormat('ar-DZ').format(v)+' دينار جزائري';
@@ -18,7 +19,7 @@ const saveQueue=()=>{try{saveItems(localStorage,confirmItems);return true}catch{
 // المزامنة قبل كل عرض: طلب جديد يدخل الطابور، وحالة متبدلة في أي جهة تتبعها الجهة الأخرى.
 function syncQueue(){
  const prevOrders=state.orders, prevItems=confirmItems;
- const r=syncOrdersAndQueue(state.orders,confirmItems);
+ const r=syncOrdersAndQueue(state.orders,confirmItems,new Date(),state.products);
  state.orders=r.orders; confirmItems=r.items; confirmConflicts=r.conflicts;
  if(r.orders!==prevOrders)save();
  if(r.items!==prevItems)saveQueue();
@@ -30,7 +31,7 @@ const outcomesForQueueItem=item=>outcomesFor(item,state.orders);
 // التراجع/واتساب البطاقة يتبعو حالة الطلب: المشحون ما يعرضش تراجعا ميتا ولا «قبل الشحن»
 const cardOptsForQueueItem=item=>({canUndo:canUndoFromQueue(state.orders,item),showWhatsapp:canWhatsappFromQueue(state.orders,item)});
 function render(){
- externalPending=false;
+ externalPending=false; externalDashboardPending=false;
  syncQueue();
  const s=m.summarize(state.orders);
  $('#stats').innerHTML=[['الطلبات',s.orders],['قيد الخدمة',s.pending],['المدخول المُسلّم',money(s.revenue)],['الربح بعد الرجوع',money(s.profit)],['المُسلّمة',s.delivered],['الراجعة',s.returned],['نسبة الرجوع',Math.round(s.returnRate*100)+'%'],['خسارة الرجوع',money(s.returnLoss)]].map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
@@ -42,7 +43,7 @@ function render(){
  <div>المجموع <b>${money(m.orderTotal(o))}</b> · الربح المحسوب ${money(m.orderProfit(o))}</div>${o.notes?`<div class="meta">${esc(o.notes)}</div>`:''}
  <div class="actions">${m.TRANSITIONS[o.status].length?`<select data-status="${esc(o.id)}" aria-label="بدل حالة طلب ${esc(o.customer)}"><option value="">بدل الحالة…</option>${m.TRANSITIONS[o.status].map(x=>`<option value="${x}">${m.STATUSES[x]}</option>`).join('')}</select>`:''}
  <a class="btn" target="_blank" rel="noopener" href="${esc(m.whatsappLink(o))}" aria-label="واتساب ${esc(o.customer)}">واتساب الزبون</a></div></article>`).join(''):'<p class="hint">ما كاش طلبات بعد.</p>';
- document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{try{state.orders=state.orders.map(o=>o.id===el.dataset.status?m.transition(o,el.value):o);save();render();msg('')}catch(e){msg(e.message)}});
+ document.querySelectorAll('[data-status]').forEach(el=>el.onchange=()=>{try{const order=state.orders.find(o=>o.id===el.dataset.status);if(el.value==='confirmed')m.assertConfirmableStock(order,state.orders,state.products);state.orders=state.orders.map(o=>o.id===el.dataset.status?m.transition(o,el.value):o);save();render();msg('')}catch(e){render();msg(e.message)}});
  $('#confirmStats').innerHTML=metricsHtml(confirmItems);
  $('#confirmDups').innerHTML=duplicatesHtml(confirmItems)
   +(confirmConflicts?`<p class="warn" role="alert">تنبيه: ${confirmConflicts} تعارض بين حالة الطلب في اللوحة ونتيجة التأكيد — ما بدلنا حتى جهة — تحقق في قائمة الطلبات وصحح الحالة الغالطة بنفسك.</p>`:'');
@@ -64,10 +65,12 @@ $('#confirmSearch').addEventListener('input',e=>{confirmQuery=e.target.value;$('
 // اللوحة تبقى مفتوحة ووقت الرجوع يفوت: كل 30 ثانية (وعند الرجوع للصفحة من
 // الخلفية) نعاودو عرض الطابور وعدد المستحقين غير كي تبدلو، بلا ما نمسو
 // نماذج المنتج/الطلب، ونتأجلو كي التاجر في نص خدمة داخل بطاقة.
+const dashboardBusy=()=>queueBusy($('#confirmQueue'),document.activeElement)
+ ||!!document.activeElement?.closest?.('form,#orders select');
 const refreshDue=()=>{
  // تبديل جا من المساعد المستقل ولا تبويب آخر والتاجر كان في نص خدمة:
  // البيانات تحدثت وقتها، والعرض يتجدد غير كي يخلص اللي في يدو.
- if(externalPending&&!queueBusy($('#confirmQueue'),document.activeElement)){render();cmsg('تبدل طابور التأكيد في صفحة أخرى وتحدث العرض هنا.');return}
+ if((externalPending||externalDashboardPending)&&!dashboardBusy()){render();msg('تبدلت بيانات اللوحة ولا الطابور في صفحة أخرى وتحدث العرض هنا.');return}
  const sig=sigNow();
  if(sig===lastDueSig)return;
  if(queueBusy($('#confirmQueue'),document.activeElement))return;
@@ -84,6 +87,20 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDue
 // هنا برك كي جهة أخرى تبدل، فنحدثو البيانات في الحين والعرض إذا ما كانش
 // التاجر في نص خدمة داخل بطاقة. المزامنة في render ترجع عناصر طلبات اللوحة.
 window.addEventListener('storage',e=>{
+ // تبويب آخر مفتوح على اللوحة نفسها: بلا هذا، حفظ من هنا بنسخة قديمة كان
+ // يكتب فوق منتجات/طلبات/أسعار التبويب الآخر بصمت (المستمع كان للطابور برك).
+ if(e.key===KEY){
+  const r=m.parseDashboardState(e.newValue);
+  const empty=!r.state.products.length&&!r.state.orders.length&&!Object.keys(r.state.fees).length;
+  if(r.corrupted&&!r.dropped&&empty){msg('⚠ تبدل حفظ اللوحة في صفحة أخرى بقيمة خاسرة — ما بدلنا والو هنا. عاود حمّل الصفحة ولا استورد CSV الطلبات إذا عندك.');return}
+  if(JSON.stringify(state)===JSON.stringify(r.state))return;
+  state=r.state;
+  if(r.corrupted){try{localStorage.setItem(KEY+':corrupt',e.newValue)}catch{}}
+  const warn=r.corrupted?` ⚠ وطاح ${r.dropped} سجل خاسر من التبديل — تحقق من منتجاتك وطلباتك.`:'';
+  if(dashboardBusy()){externalDashboardPending=true;msg('تبدلت بيانات اللوحة في صفحة أخرى — البيانات تحدثت وما تتمسحش، والعرض يتجدد كي تكمل اللي في يدك.'+warn)}
+  else{render();msg(`تبدلت بيانات اللوحة في صفحة أخرى — ولات ${state.products.length} منتج و${state.orders.length} طلب هنا ثاني.`+warn)}
+  return;
+ }
  const r=parseExternalChange(e.key,e.newValue);
  if(!r)return;
  if(r.corrupted){cmsg('⚠ تبدل حفظ الطابور في صفحة أخرى بقيمة خاسرة — ما بدلنا والو هنا. عاود حمّل الصفحة ولا استورد نسخة احتياطية.');return}
@@ -141,7 +158,7 @@ $('#confirmQueue').addEventListener('click',async e=>{
  const cb=document.querySelector(`[data-callback="${CSS.escape(id)}"]`)?.value;
  const before=confirmItems;
  try{
-  const r=applyQueueOutcome(state.orders,confirmItems,id,btn.dataset.action,{reason,nextCallAt:cb?new Date(cb).toISOString():null});
+  const r=applyQueueOutcome(state.orders,confirmItems,id,btn.dataset.action,{reason,nextCallAt:cb?new Date(cb).toISOString():null,products:state.products});
   state.orders=r.orders; confirmItems=r.items; save(); const ok=saveQueue(); render();
   restoreQueueFocus($('#confirmQueue'),nextFocusTarget(before,confirmItems,id,new Date(),confirmQuery));
   if(ok)cmsg('تسجلت النتيجة محليا، وحالة الطلب في اللوحة تبعتها إذا كان مربوط بيها.');
@@ -157,5 +174,6 @@ $('#confirmImport').onchange=async e=>{const file=e.target.files[0];e.target.val
   if(ok)cmsg(`استوردت ${imported.length} عنصر وتسجلو محليا.`);
  }catch(err){cmsg('الاستيراد ترفض: '+err.message+' — بياناتك الحالية ما تمسّتش.')}};
 render();
+if(loadedState.corrupted)msg(`⚠ لقينا جزء خاسر في بيانات اللوحة المحلية: احتفظنا بالنسخة الأصلية وحدها وما كتبناش فوقها${loadedState.dropped?`، وطاح ${loadedState.dropped} سجل خاسر`:'، وبدينا فارغين'}. الصحيح بقى كيما هو — تحقق من منتجاتك وطلباتك وأسعار التوصيل، واستورد CSV الطلبات إذا عندك.`);
 if(loadedQueue.corrupted)cmsg('⚠ لقينا بيانات طابور محلية خاسرة: احتفظنا بيها وحدها وبدينا فارغين. استورد نسخة احتياطية إذا عندك.');
 else if(confirmItems.length)cmsg(`رجعنا ${confirmItems.length} عنصر طابور من الحفظ المحلي.`);

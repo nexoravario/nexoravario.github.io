@@ -29,6 +29,18 @@ export function transition(order,next){if(!(has(TRANSITIONS,order.status)?TRANSI
 // Stock entered is base stock. Confirmed/shipped reserve it, delivered consumes it.
 // New/cancelled/returned do not consume it. Editing base stock is merchant's responsibility.
 export function availableStock(product,orders){return product.stock-orders.filter(o=>o.productId===product.id&&["confirmed","shipped","delivered"].includes(o.status)).reduce((s,o)=>s+o.quantity,0)}
+// التأكيد هو نقطة حجز المخزون، بصح حتى جهة ما كانت تفحصو: نموذج الطلب يفحص
+// الكمية ضد المتاح وقت الإنشاء، والطلب الجديد ما يحجزش — زوج طلبات جدد كل واحد
+// بكمية المخزون كامل يتأكدو معا والمتاح يولي سالبا، والتاجر يشحن منتجا ما كاش.
+// الحارس هنا يخدم قائمة الطلبات وطابور التأكيد والمزامنة معا، قبل ما يتمس أي شيء.
+export function assertConfirmableStock(order,orders,products){
+ if(!order||order.status!=="new"||!Array.isArray(products))return;
+ const product=products.find(p=>p.id===order.productId);
+ if(!product)throw new Error("منتج هذا الطلب ما كاش في المخزون — تحقق من المنتجات قبل ما تأكد");
+ const available=availableStock(product,orders);
+ if(order.quantity>available)
+  throw new Error(`المخزون ما يكفيش للتأكيد: الكمية ${order.quantity} والمتاح ${Math.max(available,0)} من «${product.name}» — ألغي طلبا مؤكدا آخر ولا صحح المخزون الأساسي قبل ما تأكد، باش ما تشحنش منتجا ما كاش`);
+}
 export function orderTotal(o){return o.unitPrice*o.quantity+o.deliveryFee}
 // Delivery fee is treated as pass-through and excluded from product profit.
 export function orderProfit(o){
@@ -52,6 +64,69 @@ export function whatsappLink(o){
  const commune=oneLine(o.commune,80);
  const text=`سلام ${oneLine(o.customer,80)}\nطلبك: ${oneLine(o.productName,160)} × ${o.quantity}\nالولاية: ${oneLine(w,80)}${commune?" - "+commune:""}\nالمجموع عند الاستلام: ${orderTotal(o)} دينار جزائري\nالحالة: ${STATUSES[o.status]}`;
  return `https://wa.me/${o.phone.slice(1)}?text=${encodeURIComponent(text)}`;
+}
+// تحميل حفظ اللوحة المحلي مدققا، كيما حفظ الطابور: قبل، JSON خاسر كان يبدا
+// فارغا بصمت وأول حفظ يكتب فوق بيانات التاجر، وشكل خاسر (منتجات ماشي قائمة،
+// حالة طلب constructor، سعر توصيل سالب) كان يكسر عرض اللوحة كامل في الهاتف.
+// ضرك كل سجل يتدقق وحدو بنفس قواعد الإنشاء: الصحيح يبقى، الخاسر يطيح ويتحسب
+// باش الواجهة تنبه، والنسخة الأصلية تتحفظ في مفتاح :corrupt ماشي تتمسح بصمت.
+const plain=v=>v&&typeof v==="object"&&!Array.isArray(v);
+// تحليل نقي بلا كتابة: يخدم التحميل الأول وتبديل جا من تبويب آخر (حدث
+// storage) بنفس التدقيق — تبويبان مفتوحان على اللوحة كان الثاني فيهم يحفظ
+// نسختو القديمة ويكتب فوق منتجات/طلبات الأول بصمت، خاطر المستمع كان
+// للطابور برك. البيانات تتحدث في الحين والعرض يتأجل كي التاجر في نص خدمة.
+export function parseDashboardState(raw){
+ const empty=()=>({products:[],orders:[],fees:{}});
+ if(raw===null||raw===undefined||raw==="")return{state:empty(),corrupted:false,dropped:0};
+ let data=null,dropped=0,corrupted=false;
+ try{data=JSON.parse(raw)}catch{corrupted=true}
+ if(!plain(data)){corrupted=true;data={}}
+ const products=[],productIds=new Set();
+ if(data.products!==undefined&&!Array.isArray(data.products))corrupted=true;
+ for(const rawProduct of Array.isArray(data.products)?data.products:[]){
+  try{
+   if(!plain(rawProduct)||typeof rawProduct.id!=="string"||!rawProduct.id.trim())throw new Error("معرف منتج");
+   const product=createProduct(rawProduct);
+   if(productIds.has(product.id))throw new Error("منتج مكرر");
+   productIds.add(product.id);products.push(product);
+  }catch{corrupted=true;dropped++}
+ }
+ const fees={};
+ if(data.fees!==undefined&&!plain(data.fees))corrupted=true;
+ for(const [wilaya,fee] of Object.entries(plain(data.fees)?data.fees:{})){
+  const code=/^\d+$/.test(wilaya)?Number(wilaya):NaN;
+  try{
+   if(!Number.isInteger(code)||code<1||code>58||Object.hasOwn(fees,code))throw new Error("ولاية");
+   fees[code]=num(fee,"التوصيل");
+  }catch{corrupted=true;dropped++}
+ }
+ const orders=[],orderIds=new Set();
+ if(data.orders!==undefined&&!Array.isArray(data.orders))corrupted=true;
+ for(const rawOrder of Array.isArray(data.orders)?data.orders:[]){
+  try{
+   if(!plain(rawOrder)||typeof rawOrder.id!=="string"||!rawOrder.id.trim())throw new Error("معرف طلب");
+   if(typeof rawOrder.productId!=="string")throw new Error("منتج الطلب");
+   for(const field of ["commune","notes","productName"])
+    if(rawOrder[field]!==undefined&&typeof rawOrder[field]!=="string")throw new Error(field);
+   const product=products.find(p=>p.id===rawOrder.productId.trim());
+   if(!product)throw new Error("منتج الطلب ما كاش");
+   const order=createOrder(rawOrder,product,{});
+   if(orderIds.has(order.id))throw new Error("طلب مكرر");
+   orderIds.add(order.id);
+   orders.push({...order,productName:rawOrder.productName?.trim()||product.name});
+  }catch{corrupted=true;dropped++}
+ }
+ return{state:{products,orders,fees},corrupted,dropped};
+}
+export function loadDashboardState(storage,key){
+ const raw=storage.getItem(key);
+ const result=parseDashboardState(raw);
+ if(result.corrupted){
+  // إذا حفظ النسخة الخاسرة فشل (تخزين ممتلئ) ما نمسحوش الأصل: الاستثناء
+  // يوقف قبل removeItem، فتبقى البيانات الأصلية في بلاصتها للاسترجاع.
+  try{storage.setItem(key+":corrupt",raw);storage.removeItem(key)}catch{/* الأصل يبقى */}
+ }
+ return result;
 }
 export const CSV_COLUMNS=["id","customer","phone","productId","productName","quantity","wilaya","commune","status","unitPrice","unitCost","deliveryFee","returnFee","adCost","otherCost","notes"];
 const FORMULA=/^(?:[\t\r]|\s*[=+\-@])/;

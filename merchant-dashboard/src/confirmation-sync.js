@@ -2,8 +2,8 @@
 // طلب اللوحة الجديد يدخل طابور التأكيد وحدو بمعرف ثابت (بلا إعادة كتابة وبلا تكرار)،
 // ونتيجة التأكيد ترجع لحالة الطلب. الشحن/التسليم/الرجوع يبقاو من قائمة الطلبات برك،
 // خاطر هوما اللي يحركو المخزون والربح.
-import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../confirmation-assistant/core.js";
-import { WILAYAS, orderTotal, transition } from "./merchant-core.js";
+import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../expert-team/confirmation-assistant/core.js";
+import { WILAYAS, orderTotal, transition, assertConfirmableStock } from "./merchant-core.js";
 
 export const ORDER_PREFIX = "order:";
 export const linkedOrderId = (item) =>
@@ -84,7 +84,7 @@ const ITEM_STATUS_FOR_ORDER = {
 // - تعارض نهائي (مثلا عنصر ملغي وطلب مؤكد) ما يتبدل حتى واحد ويتحسب باش يتنبه.
 //   كل تركيبة محسومة ما تطابقش تتحسب: راجع×مشحون/مُسلّم/ملغي ومُسلّم×مشحون/ملغي
 //   وملغي×راجع كانو صامتين — التاجر يحسب الربح مُسلّم والطابور يقول راجع.
-export function syncOrdersAndQueue(orders, items, now = new Date()) {
+export function syncOrdersAndQueue(orders, items, now = new Date(), products = null) {
   let nextOrders = orders;
   let nextItems = items;
   let added = 0, conflicts = 0;
@@ -109,7 +109,16 @@ export function syncOrdersAndQueue(orders, items, now = new Date()) {
       continue;
     }
     if (order.status === "new" && (item.status === "confirmed" || item.status === "cancelled")) {
-      nextOrders = nextOrders.map((o) => (o.id === order.id ? transition(o, item.status) : o));
+      // تأكيد جا من المساعد المستقل يحجز المخزون ثاني: إذا ما يكفيش ما نأكدوش
+      // الطلب بصمت فوق مخزون سالب — يتحسب تعارضا يتنبه بيه التاجر ويقرر بنفسو
+      // (يلغي مؤكدا آخر ولا يصحح المخزون)، والعنصر يبقى مؤكدا كيما سجلو.
+      // الفحص على nextOrders باش تأكيدين في نفس المزامنة يشوفو حجز بعضاهم.
+      let blocked = false;
+      if (item.status === "confirmed" && products) {
+        try { assertConfirmableStock(order, nextOrders, products); } catch { blocked = true; }
+      }
+      if (blocked) conflicts++;
+      else nextOrders = nextOrders.map((o) => (o.id === order.id ? transition(o, item.status) : o));
     } else if (ITEM_STATUS_FOR_ORDER[order.status] && (
       ["pending", "unreachable"].includes(item.status) ||
       (item.status === "confirmed" && ["delivered", "returned"].includes(ITEM_STATUS_FOR_ORDER[order.status])) ||
@@ -151,6 +160,13 @@ export function applyQueueOutcome(orders, items, itemId, outcome, opts = {}) {
     const order = orders.find((o) => o.id === oid);
     if (order && order.status !== "new")
       throw new Error("حالة الطلب في اللوحة تقدمت — «ما ردش» تتسجل غير على طلب جديد، تحقق من قائمة الطلبات أولا");
+  }
+  // التأكيد من الطابور يحجز المخزون: طلب ثاني بكمية المخزون كامل كان يتأكد
+  // فوق الأول والمتاح يولي سالبا. نرفضو قبل تسجيل المحاولة، والعنصر يبقى
+  // يستنى باش التاجر يقرر (يلغي مؤكدا آخر ولا يصحح المخزون) ومن بعد يعاود.
+  if (oid && outcome === "confirmed" && opts.products) {
+    const order = orders.find((o) => o.id === oid);
+    if (order) assertConfirmableStock(order, orders, opts.products);
   }
   const updated = recordAttempt(item, outcome, opts); // يرمي قبل ما يمس حتى حاجة
   const nextItems = items.map((i) => (i.id === itemId ? updated : i));

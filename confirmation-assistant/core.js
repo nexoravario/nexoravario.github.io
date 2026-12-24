@@ -77,10 +77,11 @@ export function undoLastAttempt(item,now=new Date()){
  if(!has(STATUSES,prevStatus))throw new Error("الحالة اللي قبل النتيجة ما هيش معروفة — ما نتراجعوش بلا ما نعرفو وين نرجعو");
  const prevReason=last.prevReason??before?.reason??"";
  if(!REASONS.includes(prevReason))throw new Error("سبب الحالة اللي قبل النتيجة غير صحيح");
- // نسخ قديمة بلا prevNextCallAt: اللي يرجع يستنى/ما ردش يولي مستحق الآن
- // والتاجر يعاود يحدد، ماشي نخترعو وقت رجوع ما كانش مسجل.
- const prevNextCallAt="prevNextCallAt" in last?last.prevNextCallAt
-  :["pending","unreachable"].includes(prevStatus)?now.toISOString():null;
+ // نسخ قديمة بلا prevNextCallAt، ولا prevNextCallAt فارغ صراحة واللي قبلها
+ // يستنى/ما ردش: يولي مستحق الآن والتاجر يعاود يحدد، ماشي يرجع بلا وقت
+ // ويضيع من «مستحق الآن» أبدا ولا نخترعو وقت رجوع ما كانش مسجل.
+ const rawPrevNextCallAt="prevNextCallAt" in last?last.prevNextCallAt:null;
+ const prevNextCallAt=rawPrevNextCallAt??(["pending","unreachable"].includes(prevStatus)?now.toISOString():null);
  if(prevNextCallAt!==null&&Number.isNaN(Date.parse(prevNextCallAt)))throw new Error("وقت الرجوع اللي قبل النتيجة غير صحيح");
  return{...item,status:prevStatus,reason:prevReason,nextCallAt:prevNextCallAt,attempts:attempts.slice(0,-1)};
 }
@@ -90,9 +91,14 @@ export function removeItem(items,id){
  if(!items.some(i=>i.id===id))throw new Error("العنصر ما كاش في الطابور");
  return items.filter(i=>i.id!==id);
 }
+// عنصر يستنى/ما ردش بلا وقت رجوع صحيح (نسخة قديمة ولا مستوردة) كان ما يدخلش
+// «مستحق الآن» أبدا ويضيع في «الباقي» بلا ما يتنبه التاجر: بلا وقت معناها
+// اتصل الآن، كيما وقت الاتصال الأولي الفارغ. المؤكد/النهائي بلا وقت ما همش
+// مستحقين — هذوك ما عادش عندهم مكالمة.
 export function dueQueue(items,now=new Date()){
- return items.filter(i=>["pending","unreachable"].includes(i.status)&&i.nextCallAt&&new Date(i.nextCallAt)<=now)
-  .sort((a,b)=>new Date(a.nextCallAt)-new Date(b.nextCallAt)||a.createdAt.localeCompare(b.createdAt));
+ const t=i=>{const v=Date.parse(i.nextCallAt);return Number.isNaN(v)?null:v};
+ return items.filter(i=>["pending","unreachable"].includes(i.status)&&(t(i)===null||t(i)<=now.getTime()))
+  .sort((a,b)=>(t(a)??0)-(t(b)??0)||a.createdAt.localeCompare(b.createdAt));
 }
 // توقيع المستحقين: الصفحة تبقى مفتوحة في هاتف التاجر ووقت الرجوع يفوت،
 // والعرض القديم يبقى يقول «الباقي / المكالمة الجاية» في الماضي حتى يعاود
@@ -145,9 +151,21 @@ export function duplicatePhones(items){
 // يرجع فارغا. نفككو الحروف (NFD) ونحّيو علامات الأكسون اللاتينية برك
 // (U+0300–U+036F) ومن بعد نعاودو التركيب (NFC) باش الهمزة العربية ترجع
 // حرفا واحدا ويخدم عليها التطبيع اللي تحت كيما قبل.
+// «ال» التعريف ثاني: التاجر يكتب «الحذاء/البليدة/الملغي» والطلب مكتوب
+// «حذاء/بليدة/ملغي» (ولا العكس) فكان البحث يرجع فارغا والعنصر قدامو.
+// نحّيو «ال» من أول كل كلمة كي يبقى بعدها 3 حروف على الأقل — «الآن/اليد/
+// الله» ما تتمسش خاطر الباقي قصير — والطرفين يتطبعو بنفس الطريقة.
+// أرقام المقاس واللون تتكتب عربية (٤٢) في الطلب ولاتينية (42) في البحث ولا
+// العكس، والحروف المغاربية (ڨالمة/ڥارس/چانت) تتكتب بالعادية (قالمة/فارس/
+// جانت) من كيبورد آخر — الصيغتين كانو يرجعو فارغين. نحوّلو الأرقام العربية
+// والمشرقية للاتينية ونطبعو ڨ/ڥ/چ/پ/ڭ لأقرب حرف عادي، والطرفين بنفس الطريقة.
 const foldText=v=>String(v??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").normalize("NFC")
  .replace(/œ/g,"oe").replace(/æ/g,"ae")
- .replace(/[ً-ٰٟـ]/g,"").replace(/[إأآ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ء/g,"").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/([وي])\1+/g,"$1");
+ .replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660))
+ .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6f0))
+ .replace(/ڨ/g,"ق").replace(/ڥ/g,"ف").replace(/چ/g,"ج").replace(/پ/g,"ب").replace(/ڭ/g,"ك")
+ .replace(/[ً-ٰٟـ]/g,"").replace(/[إأآ]/g,"ا").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ء/g,"").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/([وي])\1+/g,"$1")
+ .replace(/(^|\s)ال(?=\S{3,})/g,"$1");
 const foldDigits=v=>String(v??"")
  .replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660))
  .replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6f0))

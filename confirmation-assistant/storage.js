@@ -70,6 +70,12 @@ export function validateItem(raw) {
     if (a.prevNextCallAt !== undefined) attempt.prevNextCallAt = isoOrNull(a.prevNextCallAt, "وقت رجوع قبل النتيجة");
     return attempt;
   });
+  const createdAt = isoOrNull(raw.createdAt, "وقت الإنشاء") ?? new Date().toISOString();
+  // عنصر يستنى/ما ردش بلا وقت رجوع (نسخة قديمة/مستوردة) كان يبقى في «الباقي»
+  // وما يبانش مستحقا أبدا: يتصلح لوقت إنشائو فيبان مستحقا الآن والتاجر يقرر.
+  // المؤكد/النهائي بلا وقت يبقاو كيما هوما — ما عندهمش مكالمة جاية.
+  const nextCallAt = isoOrNull(raw.nextCallAt, "وقت الرجوع")
+    ?? (["pending", "unreachable"].includes(raw.status) ? createdAt : null);
   return {
     id: str(raw.id, "المعرف", FIELD_LIMITS.id),
     type: raw.type,
@@ -80,9 +86,9 @@ export function validateItem(raw) {
     details: raw.details === undefined ? "" : typeof raw.details === "string" && raw.details.trim().length <= FIELD_LIMITS.details ? raw.details.trim() : bad("النسخة غير صالحة: التفاصيل"),
     status: raw.status,
     attempts,
-    nextCallAt: isoOrNull(raw.nextCallAt, "وقت الرجوع"),
+    nextCallAt,
     reason,
-    createdAt: isoOrNull(raw.createdAt, "وقت الإنشاء") ?? new Date().toISOString(),
+    createdAt,
   };
 }
 
