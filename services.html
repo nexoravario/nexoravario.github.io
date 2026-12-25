@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خدمات المتاجر والفيديو وصفحة الطلب | NexoraVario</title>
 <meta name="description" content="فيديو إعلاني وصفحة دفع عند الاستلام وإدارة متاجر في الجزائر، بأسعار واضحة ومعاينة قبل التسليم وبلا كلمات سر.">
-<link rel="icon" href="assets/logo.svg">
+<link rel="icon" href="logo.svg">
 <link rel="canonical" href="https://nexoravario.github.io/services.html">
 <meta property="og:title" content="خدمات NexoraVario للمتاجر الجزائرية">
 <meta property="og:description" content="الزبون يشوف المنتج، يفهم العرض، ويطلب من نفس الطريق.">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a1730;--navy2:#10234a;--ink:#14213d;--ivory:#f7f3ea;--paper:#fffdf7;--gold:#d4af37;--gold2:#a8842a;--green:#0e5a4a;--muted:#5c687f;--line:#ded5c2;--soft:#ece5d5;--r:24px}
+:root{--navy:#0a1730;--navy2:#10234a;--ink:#14213d;--ivory:#f7f3ea;--paper:#fffdf7;--gold:#d4af37;--gold2:#7c5f14;--green:#0e5a4a;--muted:#5c687f;--line:#ded5c2;--soft:#ece5d5;--r:24px}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.75;overflow-x:hidden}
 h1,h2,h3,.price,.brand{font-family:Cairo,Tajawal,sans-serif}a{color:inherit}img{max-width:100%}.wrap{width:min(1160px,100%);margin:auto;padding-inline:18px}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}.skip{position:absolute;inset-inline-start:16px;top:-60px;background:#fff;padding:8px 14px;z-index:99;border-radius:10px}.skip:focus{top:10px}
@@ -82,13 +82,33 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 .honest{margin-top:20px;border-inline-start:4px solid var(--gold);background:#fff;padding:16px 20px;border-radius:0 16px 16px 0;color:#46536b}
 @media(min-width:760px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hero-grid>*,.split>*,.cards>*,.manage>*,.tool-grid>*,.trust>*{min-width:0}
+
+/* NexoraVario animated-services test: original lightweight motion, no library shipped */
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;inset-inline-start:-180px;top:-240px;background:radial-gradient(circle,rgba(212,175,55,.30),rgba(212,175,55,0) 68%);filter:blur(2px);animation:heroGlow 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes heroGlow{from{transform:translate3d(0,0,0) scale(.94);opacity:.62}to{transform:translate3d(70px,42px,0) scale(1.08);opacity:1}}
+.phone{animation:phoneFloat 5.8s ease-in-out infinite;will-change:transform}
+@keyframes phoneFloat{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-12px)}}
+.play{animation:playPulse 2.4s ease-in-out infinite}
+@keyframes playPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,175,55,.42)}50%{transform:scale(1.07);box-shadow:0 0 0 14px rgba(212,175,55,0)}}
+.video:before{animation:orbitSlow 11s linear infinite}.video:after{animation:orbitSlow 8s linear infinite reverse}
+@keyframes orbitSlow{to{transform:rotate(360deg)}}
+.motion-ready .reveal{opacity:0;transform:translateY(26px);transition:opacity .68s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
+.motion-ready .reveal.is-visible{opacity:1;transform:none}
+.card,.work,.manage article,.tool,.deliver article{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease}
+@media(hover:hover){.card:hover,.work:hover,.manage article:hover,.tool:hover,.deliver article:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(10,23,48,.14)}}
+.price{transition:transform .28s ease}.card:hover .price{transform:scale(1.025);transform-origin:right center}
+.scroll-progress{position:fixed;inset-inline-start:0;top:0;height:4px;width:100%;z-index:90;background:linear-gradient(90deg,var(--gold),var(--green));transform-origin:right center;transform:scaleX(0)}
+.motion-note{position:fixed;z-index:60;inset-inline-start:14px;bottom:82px;background:rgba(10,23,48,.94);color:#fff;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:7px 14px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.24)}
+@media(min-width:760px){.motion-note{bottom:18px}}
+@media(prefers-reduced-motion:reduce){.hero:before,.phone,.play,.video:before,.video:after{animation:none!important}.motion-ready .reveal{opacity:1;transform:none;transition:none}.scroll-progress{display:none}}
 </style>
-<link rel="stylesheet" href="premium.css?v=20261220c">
+<link rel="stylesheet" href="https://nexoravario.github.io/premium.css?v=20261220c">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip" href="#offers">روح للعروض</a>
 <header><div class="wrap nav">
-<a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span>Nexora<b>Vario</b><small>خدمات المتاجر الجزائرية</small></span></a>
+<a class="brand" href="https://nexoravario.github.io/index.html"><img src="logo.svg" alt=""><span>Nexora<b>Vario</b><small>خدمات المتاجر الجزائرية</small></span></a>
 <nav aria-label="أقسام الصفحة"><a href="#offers">العروض</a><a href="#process">طريقة الخدمة</a><a href="#portfolio">خدمتنا</a><a href="#management">الإدارة</a><a href="#faq">الأسئلة</a></nav>
 <a class="btn btn-main btn-small" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B9%D8%B1%D9%81%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8">واتساب</a>
 </div></header>
@@ -99,7 +119,7 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 <p class="eyebrow">فيديو وصفحة طلب وإدارة</p>
 <h1>منتجك ما يحتاجش زخرفة أكثر. يحتاج <span class="route-word">طريق طلب واضح.</span></h1>
 <p class="lead">نبنيو العرض حول منتجك الحقيقي: فيديو يشرح في ثوان، صفحة تجاوب على السومة والمقاسات والتوصيل، واستمارة توصلك الطلب منظم. السعر معروف من الأول، وتشوف المعاينة قبل النسخة النهائية.</p>
-<div class="cta"><a class="btn btn-gold" href="#offers">شوف العروض والأسعار</a><a class="btn btn-ghost" href="video-maker/">جرّب صانع الفيديو المجاني</a></div>
+<div class="cta"><a class="btn btn-gold" href="#offers">شوف العروض والأسعار</a><a class="btn btn-ghost" href="https://nexoravario.github.io/video-maker/">جرّب صانع الفيديو المجاني</a></div>
 <div class="proof" aria-label="قواعد الخدمة"><span>بلا كلمة سر</span><span>معاينة قبل التسليم</span><span>بلا وعود مبيعات وهمية</span></div>
 </div>
 <div class="phone-stage" aria-label="مثال توضيحي لطريق الطلب في الهاتف"><div class="phone"><div class="screen"><div class="notch"></div>
@@ -149,28 +169,28 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 </div>
 <div class="works" id="works">
 <article class="work" data-cat="pages">
-<div class="shot"><span class="kind">نموذج تجريبي</span><img src="assets/articles/cod-sections.svg" alt="هاتف فيه صفحة طلب منتج" loading="lazy"></div>
-<div class="work-body"><h3>صفحة طلب دفع عند الاستلام</h3><p>منتج واحد، سومة باينة، عروض كمية، واستمارة اسم وهاتف وولاية وبلدية. النموذج للعرض برك، ماشي بيع حقيقي لهاذ السلعة.</p><p class="shows">يبين: كيفاش الزبون يفهم ويطلب من الهاتف بلا تعقيد</p><a class="open" href="samples/cod-landing-pro.html"><span>افتح النموذج الحي</span><span aria-hidden="true">←</span></a></div></article>
+<div class="shot"><span class="kind">نموذج تجريبي</span><img src="https://nexoravario.github.io/assets/articles/cod-sections.svg" alt="هاتف فيه صفحة طلب منتج" loading="lazy"></div>
+<div class="work-body"><h3>صفحة طلب دفع عند الاستلام</h3><p>منتج واحد، سومة باينة، عروض كمية، واستمارة اسم وهاتف وولاية وبلدية. النموذج للعرض برك، ماشي بيع حقيقي لهاذ السلعة.</p><p class="shows">يبين: كيفاش الزبون يفهم ويطلب من الهاتف بلا تعقيد</p><a class="open" href="https://nexoravario.github.io/samples/cod-landing-pro.html"><span>افتح النموذج الحي</span><span aria-hidden="true">←</span></a></div></article>
 
 <article class="work" data-cat="tools video">
 <div class="shot shot-navy"><span class="kind">أداة حية مجانية</span><div class="mini" aria-hidden="true"><div>فيديو منتجك<i class="g"></i><i></i><i class="v"></i></div></div></div>
-<div class="work-body"><h3>صانع فيديو المنتج</h3><p>صورك والاسم والسعر يوليو فيديو عمودي متحرك داخل متصفحك، بعلامة ظاهرة وبلا رفع الصور لخادم وبلا حساب.</p><p class="shows">يبين: تجرب الفيديو بنفسك قبل ما تطلب النسخة النظيفة بالصوت</p><a class="open" href="video-maker/"><span>جرّب الصانع ضرك</span><span aria-hidden="true">←</span></a></div></article>
+<div class="work-body"><h3>صانع فيديو المنتج</h3><p>صورك والاسم والسعر يوليو فيديو عمودي متحرك داخل متصفحك، بعلامة ظاهرة وبلا رفع الصور لخادم وبلا حساب.</p><p class="shows">يبين: تجرب الفيديو بنفسك قبل ما تطلب النسخة النظيفة بالصوت</p><a class="open" href="https://nexoravario.github.io/video-maker/"><span>جرّب الصانع ضرك</span><span aria-hidden="true">←</span></a></div></article>
 
 <article class="work" data-cat="tools">
 <div class="shot shot-green"><span class="kind">تجريبي محلي</span><div class="mini" aria-hidden="true"><div>طابور التأكيد<i></i><i class="g"></i><i></i><i class="v"></i></div></div></div>
-<div class="work-body"><h3>مساعد تأكيد الطلبات</h3><p>ينظم شكون مستحق مكالمة وواش تقول ووين وصلت كل محاولة. يخدم في جهازك برك: بلا خادم، بلا مكالمات آلية، وبلا ربط توصيل.</p><p class="shows">يبين: تنظيم الطلبات بحدود مكتوبة، ماشي نظام كامل موعود</p><a class="open" href="confirmation-assistant/"><span>افتح المساعد</span><span aria-hidden="true">←</span></a></div></article>
+<div class="work-body"><h3>مساعد تأكيد الطلبات</h3><p>ينظم شكون مستحق مكالمة وواش تقول ووين وصلت كل محاولة. يخدم في جهازك برك: بلا خادم، بلا مكالمات آلية، وبلا ربط توصيل.</p><p class="shows">يبين: تنظيم الطلبات بحدود مكتوبة، ماشي نظام كامل موعود</p><a class="open" href="https://nexoravario.github.io/confirmation-assistant/"><span>افتح المساعد</span><span aria-hidden="true">←</span></a></div></article>
 
 <article class="work" data-cat="video">
 <div class="shot shot-gold"><span class="kind">منشور</span><span class="bigplay" aria-hidden="true">▶</span></div>
 <div class="work-body"><h3>فيديوهات قناتنا المنشورة</h3><p>دروس وشروحات قصيرة من الهاتف، منشورة باسمها وتاريخها. شوف الأسلوب والإيقاع بعينيك، بلا أرقام مشاهدات مخترعة.</p><p class="shows">يبين: نص ومونتاج ونشر حقيقي، ماشي وعود انتشار</p><a class="open" href="https://www.youtube.com/@NexoraVario" rel="noopener"><span>شوف القناة</span><span aria-hidden="true">←</span></a></div></article>
 
 <article class="work" data-cat="pages">
-<div class="shot"><span class="kind">محتوى منشور</span><img src="assets/articles/cod-pricing.svg" alt="حساب سعر منتج الدفع عند الاستلام" loading="lazy"></div>
-<div class="work-body"><h3>شروحات التجار والمحتوى</h3><p>حساب سعر المنتج مع التوصيل والروتور، تأكيد الطلبات، سرعة صفحة الهبوط وحماية صفحة التجارة، بمصادر وخطوات.</p><p class="shows">يبين: نفهمو حسابات التاجر قبل ما نصممولو الصفحة</p><a class="open" href="articles.html"><span>اقرأ الشروحات</span><span aria-hidden="true">←</span></a></div></article>
+<div class="shot"><span class="kind">محتوى منشور</span><img src="https://nexoravario.github.io/assets/articles/cod-pricing.svg" alt="حساب سعر منتج الدفع عند الاستلام" loading="lazy"></div>
+<div class="work-body"><h3>شروحات التجار والمحتوى</h3><p>حساب سعر المنتج مع التوصيل والروتور، تأكيد الطلبات، سرعة صفحة الهبوط وحماية صفحة التجارة، بمصادر وخطوات.</p><p class="shows">يبين: نفهمو حسابات التاجر قبل ما نصممولو الصفحة</p><a class="open" href="https://nexoravario.github.io/articles.html"><span>اقرأ الشروحات</span><span aria-hidden="true">←</span></a></div></article>
 
 <article class="work" data-cat="pages">
-<div class="shot"><span class="kind">موقعنا الحي</span><img src="assets/articles/youtube-dynamic-thumbnails.svg" alt="صور مصغرة ومحتوى من موقع NexoraVario" loading="lazy"></div>
-<div class="work-body"><h3>موقعنا ومنتجاتنا الرقمية</h3><p>مجلة عربية للهاتف فيها بحث وخدمات ودروس ومنتجات رقمية بـ500 دينار جزائري للمنتج، بنفس الفحص اللي نخدمو بيه للزبائن.</p><p class="shows">يبين: تصميم وسرعة وعربية صحيحة في عروض هواتف حقيقية</p><a class="open" href="index.html#products"><span>شوف المنتجات</span><span aria-hidden="true">←</span></a></div></article>
+<div class="shot"><span class="kind">موقعنا الحي</span><img src="https://nexoravario.github.io/assets/articles/youtube-dynamic-thumbnails.svg" alt="صور مصغرة ومحتوى من موقع NexoraVario" loading="lazy"></div>
+<div class="work-body"><h3>موقعنا ومنتجاتنا الرقمية</h3><p>مجلة عربية للهاتف فيها بحث وخدمات ودروس ومنتجات رقمية بـ500 دينار جزائري للمنتج، بنفس الفحص اللي نخدمو بيه للزبائن.</p><p class="shows">يبين: تصميم وسرعة وعربية صحيحة في عروض هواتف حقيقية</p><a class="open" href="https://nexoravario.github.io/index.html#products"><span>شوف المنتجات</span><span aria-hidden="true">←</span></a></div></article>
 </div>
 <p class="honest"><strong>علاش ما كاش شهادات زبائن هنا؟</strong> خدمة الزبون تبقى ليه، وما ننشروش اسم ولا نتيجة بلا إذنو ودليل. كي تخدم معانا تشوف معاينة منتجك أنت قبل النسخة النهائية، وهاذيك هي الحجة اللي تهمك.</p>
 </div></section>
@@ -181,19 +201,19 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 <article><h3>فريق الذكاء الاصطناعي</h3><p>محتوى ومتابعة وتنظيم لخدمة المحل أو المشروع، وأنت تبقى صاحب القرار في الأسعار والالتزامات.</p><p class="price">2500 دينار جزائري <small>الشهر التجريبي</small></p><p>من بعد 10000 دينار جزائري في الشهر.</p></article>
 <article><h3>باقة الأعمال</h3><p>إدارة أوسع للمحتوى والطلبات والإعلانات حسب النطاق المتفق عليه، وميزانية الإعلان تخلصها مباشرة للمنصة.</p><p class="price">3500 دينار جزائري <small>الشهر التجريبي</small></p><p>من بعد 15000 دينار جزائري في الشهر، أو 39000 دينار جزائري لثلاثة أشهر.</p></article>
 <article><h3>ملف نشاطك على الخرائط</h3><p>تجهيز الملف بالصور والخدمات وساعات العمل وروابط الاتصال باش يلقاك الزبون القريب.</p><p class="price">12000 دينار جزائري <small>مرة واحدة</small></p></article>
-<article><h3>متجر إلكتروني للبراندات</h3><p>متجر خفيف سريع بصور واضحة واختيار مقاس ولون وطلب دفع عند الاستلام في خطوة وحدة مع نموذج حي قبل الدفع.</p><p class="price">6000 دينار جزائري <small>الباقة المطورة</small></p><p><a href="store-service.html">جرّب النموذج الحي ←</a></p></article>
-<article><h3>باقة السيرة الذاتية الذكية</h3><p>سيرة واضحة لأنظمة التوظيف مع رسالة تقديم وتحسين ملفك المهني وتحضير للمقابلة بلا معلومات مخترعة.</p><p class="price">2000 دينار جزائري <small>للباقة</small></p><p><a href="samples/cv-preview.html">شوف النموذج الحي</a> · <a href="ats-cv-pack.html">شوف التفاصيل</a></p></article>
-<article><h3>باقة نسخ المحتوى</h3><p>فكرة وحدة تولي 15 نسخة مختلفة في العنوان والنص والدعوة مع جدول نشر آمن بلا سبام وبلا حسابات وهمية.</p><p class="price">3000 دينار جزائري <small>للباقة</small></p><p><a href="content-variants-pack.html">شوف التفاصيل</a></p></article>
+<article><h3>متجر إلكتروني للبراندات</h3><p>متجر خفيف سريع بصور واضحة واختيار مقاس ولون وطلب دفع عند الاستلام في خطوة وحدة مع نموذج حي قبل الدفع.</p><p class="price">6000 دينار جزائري <small>الباقة المطورة</small></p><p><a href="https://nexoravario.github.io/store-service.html">جرّب النموذج الحي ←</a></p></article>
+<article><h3>باقة السيرة الذاتية الذكية</h3><p>سيرة واضحة لأنظمة التوظيف مع رسالة تقديم وتحسين ملفك المهني وتحضير للمقابلة بلا معلومات مخترعة.</p><p class="price">2000 دينار جزائري <small>للباقة</small></p><p><a href="https://nexoravario.github.io/samples/cv-preview.html">شوف النموذج الحي</a> · <a href="https://nexoravario.github.io/ats-cv-pack.html">شوف التفاصيل</a></p></article>
+<article><h3>باقة نسخ المحتوى</h3><p>فكرة وحدة تولي 15 نسخة مختلفة في العنوان والنص والدعوة مع جدول نشر آمن بلا سبام وبلا حسابات وهمية.</p><p class="price">3000 دينار جزائري <small>للباقة</small></p><p><a href="https://nexoravario.github.io/content-variants-pack.html">شوف التفاصيل</a></p></article>
 <article><h3>ترجمة وتصميم</h3><p>ترجمة عادية بين العربية والفرنسية والإنجليزية، ومنشورات وصور منتجات. الترجمة الرسمية المحلفة ما نعدوش بيها.</p><p class="price">حسب الطلب</p></article>
-<article><h3>منصة إخبارية وهوية وقوالب</h3><p>منصة أخبار عربية متجاوبة فيها عاجل وأقسام وبحث ومقالات ولوحة تحرير وهوية بصرية وقوالب تواصل مع دومين واستضافة أول سنة والدومين والحساب باسمك.</p><p class="price">65000 دينار جزائري <small>أول سنة والتجديد 18000 دينار جزائري في السنة</small></p><p><a href="news-platform.html">شوف الباقات والنموذج ←</a></p></article>
+<article><h3>منصة إخبارية وهوية وقوالب</h3><p>منصة أخبار عربية متجاوبة فيها عاجل وأقسام وبحث ومقالات ولوحة تحرير وهوية بصرية وقوالب تواصل مع دومين واستضافة أول سنة والدومين والحساب باسمك.</p><p class="price">65000 دينار جزائري <small>أول سنة والتجديد 18000 دينار جزائري في السنة</small></p><p><a href="https://nexoravario.github.io/news-platform.html">شوف الباقات والنموذج ←</a></p></article>
 </div></div></section>
 
 <section class="tools"><div class="wrap">
 <div class="section-head"><p class="tag" style="color:#f0d47c">جرّب قبل ما تخلص</p><h2>أدوات من عندنا، بحدود واضحة</h2><p>ما نبيعوش أداة تجريبية على أساس نظام كامل.</p></div>
 <div class="tool-grid">
-<article class="tool"><h3>صانع فيديو المنتج</h3><p>صورك والاسم والسعر يوليو فيديو متحرك في هاتفك، بعلامة ظاهرة وبلا رفع الصور لخادم.</p><a href="video-maker/">اصنع فيديو مجاني ←</a></article>
-<article class="tool"><h3>مساعد تأكيد الطلبات</h3><p>نسخة تجريبية محلية تنظم الطلبات في جهازك. بلا خادم، بلا مكالمات آلية، وبلا ربط توصيل.</p><a href="confirmation-assistant/">شوف المساعد ←</a></article>
-<article class="tool"><h3>حساب ربح منتجات الدفع عند الاستلام</h3><p>حاسبة مجانية للربح الصافي وتكلفة الإعلان لكل تسليم وحد التعادل وأيام المخزون، وتركيب لوحة كاملة لمنتجاتك بـ6000 دينار جزائري.</p><a href="samples/cod-profit-preview.html">شوف النموذج الحي</a> · <a href="cod-profit.html">احسب ربح منتجك ←</a></article>
+<article class="tool"><h3>صانع فيديو المنتج</h3><p>صورك والاسم والسعر يوليو فيديو متحرك في هاتفك، بعلامة ظاهرة وبلا رفع الصور لخادم.</p><a href="https://nexoravario.github.io/video-maker/">اصنع فيديو مجاني ←</a></article>
+<article class="tool"><h3>مساعد تأكيد الطلبات</h3><p>نسخة تجريبية محلية تنظم الطلبات في جهازك. بلا خادم، بلا مكالمات آلية، وبلا ربط توصيل.</p><a href="https://nexoravario.github.io/confirmation-assistant/">شوف المساعد ←</a></article>
+<article class="tool"><h3>حساب ربح منتجات الدفع عند الاستلام</h3><p>حاسبة مجانية للربح الصافي وتكلفة الإعلان لكل تسليم وحد التعادل وأيام المخزون، وتركيب لوحة كاملة لمنتجاتك بـ6000 دينار جزائري.</p><a href="https://nexoravario.github.io/samples/cod-profit-preview.html">شوف النموذج الحي</a> · <a href="https://nexoravario.github.io/cod-profit.html">احسب ربح منتجك ←</a></article>
 </div></div></section>
 
 <section><div class="wrap">
@@ -217,7 +237,7 @@ footer{background:var(--navy);color:#cbd6ec;padding:34px 0 92px}footer .wrap{dis
 <a class="btn btn-main" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D9%86%D8%AA%D8%AC%20%D9%88%D8%AD%D8%A7%D8%A8%20%D9%86%D8%A8%D8%AF%D8%A7">ابعث منتجك في واتساب</a>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span><strong>NexoraVario</strong> · البليدة، الجزائر</span><span><a href="index.html">الموقع</a> · <a href="articles.html">المقالات</a> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a></span></div></footer>
+<footer><div class="wrap"><span><strong>NexoraVario</strong> · البليدة، الجزائر</span><span><a href="https://nexoravario.github.io/index.html">الموقع</a> · <a href="https://nexoravario.github.io/articles.html">المقالات</a> · <a href="https://nexoravario.github.io/privacy.html">الخصوصية</a> · <a href="https://nexoravario.github.io/terms.html">الشروط</a></span></div></footer>
 <div class="sticky-cta"><a class="btn btn-gold" href="#offers">الأسعار</a><a class="btn btn-main" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AC%D9%8A%D8%AA%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20NexoraVario%20%D9%88%D8%AD%D8%A8%D9%8A%D8%AA%20%D9%86%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%AE%D8%AF%D9%85%D8%A9">واتساب</a></div>
 
 <script>
@@ -232,5 +252,36 @@ document.querySelectorAll('.filters button').forEach(function(b){
  });
 });
 </script>
-<script src="i18n.js?v=20261222-lang3" defer></script></body>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=[].slice.call(document.querySelectorAll('.section-head,.path>div,.card,.deliver article,.panel,.work,.manage article,.tool,.trust article,details,.final-box'));
+  items.forEach(function(el,i){el.classList.add('reveal');el.style.setProperty('--d',((i%3)*80)+'ms')});
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('is-visible')});
+  }else{
+    document.documentElement.classList.add('motion-ready');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(el){io.observe(el)});
+  }
+  var bar=document.querySelector('.scroll-progress'), ticking=false;
+  function update(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    if(bar)bar.style.transform='scaleX('+p+')';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  update();
+  document.documentElement.dataset.motionTest='ready';
+  document.documentElement.dataset.revealCount=String(items.length);
+})();
+</script>
+<!-- animated-services-2026-12-26 -->
+</body>
 </html>
