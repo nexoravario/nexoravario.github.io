@@ -2,7 +2,7 @@
 // طلب اللوحة الجديد يدخل طابور التأكيد وحدو بمعرف ثابت (بلا إعادة كتابة وبلا تكرار)،
 // ونتيجة التأكيد ترجع لحالة الطلب. الشحن/التسليم/الرجوع يبقاو من قائمة الطلبات برك،
 // خاطر هوما اللي يحركو المخزون والربح.
-import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../expert-team/confirmation-assistant/core.js";
+import { createItem, recordAttempt, undoLastAttempt, removeItem, FIELD_LIMITS } from "../confirmation-assistant/core.js";
 import { WILAYAS, orderTotal, transition, assertConfirmableStock } from "./merchant-core.js";
 
 export const ORDER_PREFIX = "order:";
@@ -187,7 +187,7 @@ export function applyQueueOutcome(orders, items, itemId, outcome, opts = {}) {
 // التراجع على آخر نتيجة من طابور اللوحة: العنصر يرجع لحالتو اللي قبلها،
 // والطلب المرتبط يتبعو غير كي حالتو هي بالضبط نتيجة هذيك الضغطة. إذا الطلب
 // تقدم من بعد (تشحن/تسلم) نرفضو كامل — التراجع ما يمسحش شحن ولا مخزون ولا ربح.
-export function applyQueueUndo(orders, items, itemId, now = new Date()) {
+export function applyQueueUndo(orders, items, itemId, now = new Date(), products = null) {
   const item = items.find((i) => i.id === itemId);
   if (!item) throw new Error("العنصر ما كاش في الطابور");
   const updated = undoLastAttempt(item, now); // يرمي قبل ما يمس حتى حاجة
@@ -207,6 +207,12 @@ export function applyQueueUndo(orders, items, itemId, now = new Date()) {
         throw new Error("التسليم والرجوع ما يتراجعوش من طابور التأكيد — حالة الطلب والمخزون في قائمة الطلبات");
       if (order.status !== revert.from)
         throw new Error("حالة الطلب في اللوحة تقدمت من بعد هذي النتيجة — التراجع من الطابور ما يبدلهاش، تحقق من قائمة الطلبات");
+      // التراجع على إلغاء كان مؤكدا يعاود يحجز المخزون: إذا طلب آخر خذا
+      // الحجز من بعد الإلغاء، التراجع بلا فحص كان يرجع مؤكدين فوق مخزون
+      // سالب. نفحصو كيما تأكيد جديد قبل ما يتمس أي شيء، والعنصر يبقى ملغيا
+      // بمحاولتو باش التاجر يحرر مخزونا ويعاود التراجع.
+      if (revert.to === "confirmed" && products)
+        assertConfirmableStock({ ...order, status: "new" }, orders, products);
       if (revert.to !== order.status)
         // تصحيح ضغطة غالطة، ماشي تبديل حالة للأمام: على هذا ما نستعملوش
         // transition() اللي يرفض الرجوع، بصح الحارس الفوق يثبت الحالة بالضبط.

@@ -18,6 +18,17 @@ export function normalizePhone(v){
  if(!m)throw new Error("رقم هاتف جزائري غير صحيح");return "+213"+m[1];
 }
 export function createProduct(x={}){return{id:str(x.id||crypto.randomUUID(),"المعرف"),name:str(x.name,"اسم المنتج"),price:num(x.price,"السعر"),cost:num(x.cost??0,"التكلفة"),stock:num(x.stock,"المخزون",{int:true})}}
+// رسائل حراس المخزون وتنبيه الحجز الزائد تقول للتاجر «صحح المخزون الأساسي»،
+// بصح اللوحة ما كان فيها حتى تعديل منتج: غلطة في المخزون ولا السعر وقت
+// الإدخال معناها مسح كل البيانات ولا بقاء التنبيه والحراس محبوسين للأبد.
+// التعديل بنفس قواعد الإنشاء والمعرف ما يتبدلش. الطلبات الموجودة تبقى بسعرها
+// واسمها وقت الطلب (لقطة)، والتعديل يخص المتاح والطلبات الجاية برك. تنقيص
+// المخزون تحت الحجز ما يتحبسش هنا — يقدر يكون الحقيقة (تلف/نقص) — بصح
+// overReservedProducts يبقى ينبه بالزيادة حتى تتصلح، ماشي يتخبى.
+export function updateProduct(product,patch={}){
+ if(!product||typeof product.id!=="string"||!product.id.trim())throw new Error("المنتج ما كاش");
+ return createProduct({...product,...patch,id:product.id});
+}
 export function createOrder(x,product,fees={}){
  if(!product)throw new Error("المنتج ما كاش");
  const wilaya=num(x.wilaya,"الولاية",{int:true,min:1}); if(wilaya>58)throw new Error("الولاية غير صحيحة");
@@ -40,6 +51,16 @@ export function assertConfirmableStock(order,orders,products){
  const available=availableStock(product,orders);
  if(order.quantity>available)
   throw new Error(`المخزون ما يكفيش للتأكيد: الكمية ${order.quantity} والمتاح ${Math.max(available,0)} من «${product.name}» — ألغي طلبا مؤكدا آخر ولا صحح المخزون الأساسي قبل ما تأكد، باش ما تشحنش منتجا ما كاش`);
+}
+// حفظ قديم (قبل حراس المخزون) ولا استيراد من نسخة أقدم يقدر يوصل بحجز فوق
+// المخزون الأساسي: التحميل كان يقبلو بصمت والمتاح يبان سالبا بلا تفسير،
+// فيحسب التاجر الرقم غلطة عرض ويشحن منتجا ما كاش. ضرك اللوحة تنبه بالمنتج
+// والحجز والزيادة حتى يتصلح، بلا ما تطيّح حتى طلب من بيانات التاجر.
+export function overReservedProducts(products,orders){
+ return products.flatMap(product=>{
+  const reserved=orders.filter(o=>o.productId===product.id&&["confirmed","shipped","delivered"].includes(o.status)).reduce((s,o)=>s+o.quantity,0);
+  return reserved>product.stock?[{id:product.id,name:product.name,stock:product.stock,reserved,excess:reserved-product.stock}]:[];
+ });
 }
 export function orderTotal(o){return o.unitPrice*o.quantity+o.deliveryFee}
 // Delivery fee is treated as pass-through and excluded from product profit.
@@ -148,12 +169,12 @@ function csvNum(v,label,int=false){const t=String(v).trim();if(!(int?/^\d+$/: /^
 // 5000 — التاجر يخسر الاستيراد كامل بعد ما علّق هاتفو. الرفض قبل التحليل
 // وبسطر واضح يقسم بيه الملف، ماشي تعليق وبعدو فشل حفظ.
 const MAX_CSV_TEXT=2_000_000,MAX_CSV_ROWS=5000;
-export function ordersFromCSV(text,products){
+export function ordersFromCSV(text,products,existingOrders=[]){
  if(typeof text!=="string"||text.length>MAX_CSV_TEXT)throw new Error("ملف CSV كبير بزاف — قسمو على ملفات أصغر وعاود");
  const rows=parseCSV(text); if(!rows.length||rows[0].join(",")!==CSV_COLUMNS.join(","))throw new Error("عناوين CSV ما يطابقوش ملفنا");
  if(rows.length-1>MAX_CSV_ROWS)throw new Error(`ملف CSV فيه أكثر من ${MAX_CSV_ROWS} طلب — قسمو على ملفات أصغر وعاود`);
  const seen=new Set();
- return rows.slice(1).map((r,i)=>{if(r.length!==CSV_COLUMNS.length)throw new Error(`سطر ${i+2} ناقص`);
+ const orders=rows.slice(1).map((r,i)=>{if(r.length!==CSV_COLUMNS.length)throw new Error(`سطر ${i+2} ناقص`);
   const x=Object.fromEntries(CSV_COLUMNS.map((k,j)=>[k,unprotect(r[j])]));
   if(seen.has(x.id))throw new Error("معرف طلب مكرر"); seen.add(x.id);
   const p=products.find(p=>p.id===x.productId); if(!p)throw new Error("منتج CSV ما كاش في المخزون");
@@ -161,4 +182,19 @@ export function ordersFromCSV(text,products){
   for(const k of ["unitPrice","unitCost","deliveryFee","returnFee","adCost","otherCost"])x[k]=csvNum(x[k],k);
   const o=createOrder(x,p,{}); return {...o,productName:x.productName||p.name};
  });
+ // طلبات CSV المؤكدة/المشحونة/المُسلّمة تحجز المخزون من لحظة الاستيراد،
+ // بصح الاستيراد ما كانش يفحصو: ملف فيه زوج طلبات محجوزة بكمية 5 ومخزون 5
+ // كان يتقبل كامل والمتاح يولي سالبا بلا حتى تنبيه، فيشحن التاجر منتجا ما
+ // كاش. ضرك الحجز الجاي (مع حجز الطلبات الموجودة) ما يفوتش المخزون الأساسي،
+ // والرفض ذرّي قبل ما يتزاد حتى طلب. الجديد/الملغي/الراجع ما يحجزش فيبقى
+ // يتقبل (الجديد يتحارس وقت التأكيد كيما قبل).
+ const reserving=o=>["confirmed","shipped","delivered"].includes(o.status);
+ for(const product of products){
+  const incoming=orders.filter(o=>o.productId===product.id&&reserving(o)).reduce((s,o)=>s+o.quantity,0);
+  if(!incoming)continue;
+  const available=availableStock(product,existingOrders);
+  if(incoming>available)
+   throw new Error(`استيراد CSV يفوت المخزون: «${product.name}» فيه طلبات مؤكدة/مشحونة/مُسلّمة بكمية ${incoming} والمتاح ${Math.max(available,0)} — صحح المخزون الأساسي ولا ألغي طلبا مؤكدا ولا نقص كمية الملف وعاود، ما تزاد حتى طلب`);
+ }
+ return orders;
 }

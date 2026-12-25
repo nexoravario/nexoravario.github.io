@@ -1,7 +1,7 @@
 import * as m from './merchant-core.js';
-import { createItem, dueQueue, dueSignature, filterItems } from '../expert-team/confirmation-assistant/core.js';
-import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset, nextFocusTarget, restoreQueueFocus } from '../expert-team/confirmation-assistant/app.js';
-import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual, assertImportFileSize } from '../expert-team/confirmation-assistant/storage.js';
+import { createItem, dueQueue, dueSignature, filterItems } from '../confirmation-assistant/core.js';
+import { metricsHtml, duplicatesHtml, queueHtml, copyCallScript, queueBusy, callbackPreset, nextFocusTarget, restoreQueueFocus } from '../confirmation-assistant/app.js';
+import { serializeBackup, parseBackup, saveItems, loadItems, parseExternalChange, itemsEqual, assertImportFileSize } from '../confirmation-assistant/storage.js';
 import { syncOrdersAndQueue, applyQueueOutcome, applyQueueUndo, applyQueueRemove, canRemoveFromQueue, outcomesFor, canUndoFromQueue, canWhatsappFromQueue, withoutLinkedItems } from './confirmation-sync.js';
 const $=s=>document.querySelector(s), KEY='nexora-merchant-demo-v1';
 const loadedState=m.loadDashboardState(localStorage,KEY);
@@ -35,7 +35,9 @@ function render(){
  syncQueue();
  const s=m.summarize(state.orders);
  $('#stats').innerHTML=[['الطلبات',s.orders],['قيد الخدمة',s.pending],['المدخول المُسلّم',money(s.revenue)],['الربح بعد الرجوع',money(s.profit)],['المُسلّمة',s.delivered],['الراجعة',s.returned],['نسبة الرجوع',Math.round(s.returnRate*100)+'%'],['خسارة الرجوع',money(s.returnLoss)]].map(x=>`<div class="stat"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
- $('#products').innerHTML=state.products.length?state.products.map(p=>`<div class="row"><h3>${esc(p.name)}</h3><div class="meta">${money(p.price)} · التكلفة ${money(p.cost)} · المتاح <b>${m.availableStock(p,state.orders)}</b> من ${p.stock}</div></div>`).join(''):'<p class="hint">ما كاش منتجات بعد.</p>';
+ const overReserved=m.overReservedProducts(state.products,state.orders);
+ $('#products').innerHTML=(overReserved.length?overReserved.map(x=>`<p class="warn" role="alert">⚠ حجز فوق المخزون: «${esc(x.name)}» محجوز بكمية ${x.reserved} والمخزون الأساسي ${x.stock} — الزيادة ${x.excess} ما كاش في الحقيقة. ألغي طلبا مؤكدا قبل الشحن ولا ما تشحنش الزيادة، والتأكيدات الجديدة محبوسة حتى يتصلح الحجز.</p>`).join(''):'')
+  +(state.products.length?state.products.map(p=>`<div class="row"><h3>${esc(p.name)}</h3><div class="meta">${money(p.price)} · التكلفة ${money(p.cost)} · المتاح <b>${m.availableStock(p,state.orders)}</b> من ${p.stock}</div><details class="editProduct"><summary>عدّل المنتج — الاسم، السعر، التكلفة، المخزون الأساسي</summary><form data-edit-product="${esc(p.id)}" class="fields"><label>المنتج<input name="name" required value="${esc(p.name)}"></label><label>سعر البيع<input name="price" type="number" min="0" required value="${p.price}"></label><label>التكلفة<input name="cost" type="number" min="0" value="${p.cost}"></label><label>المخزون الأساسي<input name="stock" type="number" min="0" step="1" required value="${p.stock}"></label><button class="btn primary">احفظ التعديل</button></form><p class="hint">التعديل يبدل المتاح والطلبات الجاية برك — الطلبات الموجودة تبقى بسعرها واسمها وقت الطلب. إذا نقصت المخزون تحت الحجز، تنبيه الحجز الزائد يبقى يبان حتى يتصلح.</p></details></div>`).join(''):'<p class="hint">ما كاش منتجات بعد.</p>');
  $('#orderProduct').innerHTML=state.products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
  $('#fees').innerHTML=Object.entries(state.fees).map(([c,f])=>`<span class="status">${c} ${esc(m.WILAYAS.find(w=>w[0]==c)?.[1])}: ${money(f)}</span> `).join('')||'<p class="hint">ما دخلت حتى سعر.</p>';
  $('#orders').innerHTML=state.orders.length?[...state.orders].reverse().map(o=>`<article class="row"><h3>${esc(o.customer)} <span class="status">${m.STATUSES[o.status]}</span></h3>
@@ -53,10 +55,26 @@ function render(){
 }
 const data=f=>Object.fromEntries(new FormData(f));
 $('#productForm').onsubmit=e=>{e.preventDefault();try{const x=data(e.target);['price','cost','stock'].forEach(k=>x[k]=Number(x[k]));state.products.push(m.createProduct(x));e.target.reset();save();render();msg('')}catch(x){msg(x.message)}};
+// تعديل منتج موجود: بلا هذا، غلطة مخزون/سعر وقت الإدخال ما تتصلحش إلا بمسح
+// كل البيانات، ورسائل «صحح المخزون الأساسي» تبقى بلا طريق. التفويض على
+// #products خاطر الصفوف تتعاود ترسم مع كل render.
+$('#products').addEventListener('submit',e=>{
+ const form=e.target.closest('[data-edit-product]'); if(!form)return;
+ e.preventDefault();
+ try{
+  const x=data(form); ['price','cost','stock'].forEach(k=>x[k]=Number(x[k]));
+  const current=state.products.find(p=>p.id===form.dataset.editProduct);
+  const updated=m.updateProduct(current,x);
+  state.products=state.products.map(p=>p.id===updated.id?updated:p);
+  save(); render();
+  const over=m.overReservedProducts(state.products,state.orders).find(o=>o.id===updated.id);
+  msg(over?`تسجل تعديل «${updated.name}» — بصح الحجز مازال فوق المخزون بزيادة ${over.excess}: ألغي طلبا مؤكدا قبل الشحن ولا ما تشحنش الزيادة.`:`تسجل تعديل «${updated.name}» محليا — المتاح ولى ${m.availableStock(updated,state.orders)} من ${updated.stock}.`);
+ }catch(err){msg(err.message)}
+});
 $('#feeForm').onsubmit=e=>{e.preventDefault();const x=data(e.target);state.fees[x.wilaya]=Number(x.fee);save();render()};
 $('#orderForm').onsubmit=e=>{e.preventDefault();try{const x=data(e.target);['quantity','wilaya','adCost','returnFee','otherCost'].forEach(k=>x[k]=Number(x[k]));const p=state.products.find(p=>p.id===x.productId);const o=m.createOrder(x,p,state.fees);if(x.quantity>m.availableStock(p,state.orders))throw new Error('الكمية أكبر من المخزون المتاح');state.orders.push(o);save();render();msg('')}catch(x){msg(x.message)}};
 $('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+m.ordersToCSV(state.orders)],{type:'text/csv;charset=utf-8'}));a.download='nexora-orders.csv';a.click();URL.revokeObjectURL(a.href)};
-$('#import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertImportFileSize(file.size);const incoming=m.ordersFromCSV(await file.text(),state.products);const ids=new Set(state.orders.map(o=>o.id));if(incoming.some(o=>ids.has(o.id)))throw new Error('فيه طلبات موجودة من قبل');state.orders.push(...incoming);save();render();msg('')}catch(x){msg(x.message)}e.target.value=''};
+$('#import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;assertImportFileSize(file.size);const incoming=m.ordersFromCSV(await file.text(),state.products,state.orders);const ids=new Set(state.orders.map(o=>o.id));if(incoming.some(o=>ids.has(o.id)))throw new Error('فيه طلبات موجودة من قبل');state.orders.push(...incoming);save();render();msg('')}catch(x){msg(x.message)}e.target.value=''};
 $('#demo').onclick=()=>{if(state.products.length&&!confirm('تبدل البيانات الحالية ببيانات خيالية؟'))return;const p=m.createProduct({id:'demo-p',name:'منتج تجريبي خيالي',price:2500,cost:1400,stock:20});state={products:[p],fees:{9:600,16:800},orders:[]};confirmItems=withoutLinkedItems(confirmItems);
  [['زبون خيالي 1','0550123456',9,'delivered'],['زبون خيالي 2','0660123456',16,'shipped'],['زبون خيالي 3','0770123456',9,'returned'],['زبون خيالي 4','0550654321',9,'new']].forEach(([customer,phone,wilaya,status],i)=>state.orders.push({...m.createOrder({id:'demo-'+i,customer,phone,wilaya,quantity:1,adCost:250,returnFee:400},p,state.fees),status}));save();saveQueue();render();cmsg('الطلب الخيالي الجديد دخل طابور التأكيد وحدو — جرب تأكدو من هنا.')};
 $('#clear').onclick=()=>{if(confirm('تمسح كل بيانات اللوحة المحلية وعناصر طلباتها من الطابور؟ المواعيد المستقلة تبقى.')){state={products:[],orders:[],fees:{}};confirmItems=withoutLinkedItems(confirmItems);save();saveQueue();render();cmsg('تمسحت بيانات اللوحة وعناصر طلباتها من الطابور.')}};
@@ -132,7 +150,7 @@ $('#confirmQueue').addEventListener('click',async e=>{
   if(!confirm(`ترجع على آخر نتيجة متاع ${item.name}؟ المحاولة تتمسح، والحالة ترجع كيما كانت قبلها في الطابور والطلب المرتبط بيها.`))return;
   const before=confirmItems;
   try{
-   const r=applyQueueUndo(state.orders,confirmItems,item.id);
+   const r=applyQueueUndo(state.orders,confirmItems,item.id,new Date(),state.products);
    state.orders=r.orders; confirmItems=r.items; save(); const ok=saveQueue(); render();
    restoreQueueFocus($('#confirmQueue'),nextFocusTarget(before,confirmItems,item.id,new Date(),confirmQuery));
    if(ok)cmsg('تراجعت على آخر نتيجة وتسجل محليا.');

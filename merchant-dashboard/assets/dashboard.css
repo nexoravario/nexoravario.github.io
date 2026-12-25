@@ -4,7 +4,7 @@
 #confirmPanel .stat.wide{grid-column:1/-1;overflow-wrap:anywhere}
 #confirmPanel .stat.wide strong{font-size:1rem}
 #confirmPanel .muted{color:var(--muted)}
-#confirmPanel .warn{color:var(--bad);border:1px solid var(--bad);border-radius:10px;padding:10px 12px}
+.warn{color:var(--bad);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
 #confirmPanel .card{margin:10px 0;padding:14px}
 #confirmPanel .card header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0}
 #confirmPanel .card label{display:block;margin:8px 0}
@@ -21,3 +21,6 @@
 #confirmPanel .row.wrap .btn{flex:1 1 30%}
 label:has(>input.sr-only:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
 #confirmPanel{scroll-margin-top:12px}
+/* تعديل منتج موجود: ملخص لمس 48px كيما نص المكالمة، هاتف أولا */
+details.editProduct summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+details.editProduct form{margin:8px 0}
