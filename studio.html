@@ -127,18 +127,6 @@ h1 .gold{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#b98a3e 
 .chip-a{top:9%;inset-inline-start:-2%;animation:float 6s ease-in-out infinite}
 .chip-b{bottom:11%;inset-inline-end:-3%;animation:float 8s ease-in-out infinite reverse}
 
-/* brief -> WhatsApp */
-var bf=document.getElementById("briefForm");
-if(bf){bf.addEventListener("submit",function(e){
- e.preventDefault();
- var n=document.getElementById("briefName").value.trim();
- var sel=document.getElementById("briefService");
- var key=sel.value,d=dictFor(CUR_LANG);
- var sv=(d[key]!=null)?String(d[key]).replace(/<[^>]*>/g,""):sel.options[sel.selectedIndex].textContent;
- var p=document.getElementById("briefProduct").value.trim();
- var msg=(CUR_LANG==="ar")?AR_MSG(n,sv,p):d.briefMsg(n,sv,p);
- window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});}
 /* marquee */
 .marquee{border-block:1px solid var(--line);background:rgba(232,196,118,.045);overflow:hidden;padding:15px 0;direction:ltr}
 .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
@@ -239,6 +227,25 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
 .brief input::placeholder,.brief textarea::placeholder{color:#8d7f66}
 .brief input:focus,.brief select:focus,.brief textarea:focus{outline:2px solid var(--gold);outline-offset:2px;border-color:transparent}
 .brief .hint{color:var(--muted);font-size:.92rem;margin:0}
+
+/* package estimator */
+.est{max-width:920px;margin-inline:auto;border:1px solid rgba(232,196,118,.4);border-radius:26px;padding:clamp(24px,5vw,42px);background:linear-gradient(150deg,#1d170d,#100d08 62%)}
+.est-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.est-item{display:flex;align-items:center;gap:12px;min-height:60px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;cursor:pointer;background:rgba(10,9,8,.5);transition:border-color .2s,background .2s}
+.est-item:hover{border-color:rgba(232,196,118,.55)}
+.est-item:has(input:checked){border-color:var(--gold);background:rgba(232,196,118,.1)}
+.est-item input{width:22px;height:22px;flex:none;accent-color:#e8c476;cursor:pointer}
+.est-item .nm{font-weight:800;line-height:1.45}
+.est-item .pr{margin-inline-start:auto;font-weight:900;color:var(--gold2);white-space:nowrap;text-align:end}
+.est-item .pr small{display:block;color:var(--muted);font-weight:700;font-size:.76rem}
+.est-total{margin-top:20px;border-top:1px dashed rgba(232,196,118,.45);padding-top:18px;display:grid;gap:6px}
+.est-total .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-weight:800}
+.est-total .sum{font-size:1.45rem;font-weight:900;color:var(--gold2);white-space:nowrap}
+.est-total .sum small{font-size:.85rem;color:var(--muted);font-weight:700}
+.est .bundle{color:#5ee39a;font-weight:800;margin:4px 0 0}
+.est .hint{color:var(--muted);font-size:.92rem;margin:10px 0 18px}
+.est button[disabled]{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){.est-grid{grid-template-columns:1fr}}
 @media(max-width:1020px){.tools{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
 @media(max-width:1020px){
  .grid{grid-template-columns:repeat(2,1fr)}
@@ -625,6 +632,36 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
  </div>
 </section>
 
+
+<!-- ESTIMATOR -->
+<section id="estimator" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head center reveal">
+   <span class="kicker" data-i18n="estKicker">حاسبة الباقة</span>
+   <h2 data-i18n="estTitle">اختار واش تحتاج، وشوف المجموع قبل ما تتواصل</h2>
+   <p data-i18n="estLead">علّم على الخدمات اللي تحبها. المجموع يتحسب هنا في متصفحك، بلا ما يتسجل حتى شيء.</p>
+  </div>
+  <div class="est reveal">
+   <div class="est-grid">
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est1" data-key="est1" data-price="2500"><span class="nm" data-i18n="est1">فيديو إعلاني 30 ثانية</span><span class="pr"><bdi>2,500</bdi> <small data-cur>دينار جزائري</small></span></label>
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est2" data-key="est2" data-price="3000"><span class="nm" data-i18n="est2">صفحة طلب للبيع عند الاستلام</span><span class="pr"><bdi>3,000</bdi> <small data-cur>دينار جزائري</small></span></label>
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est3" data-key="est3" data-price="2500"><span class="nm" data-i18n="est3">تصميم شعار كامل</span><span class="pr"><bdi>2,500</bdi> <small data-cur>دينار جزائري</small></span></label>
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est4" data-key="est4" data-price="3000"><span class="nm" data-i18n="est4">ربط شركة توصيل وحدة بصفحتك</span><span class="pr"><bdi>3,000</bdi> <small data-cur>دينار جزائري</small></span></label>
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est6" data-key="est6" data-price="2500"><span class="nm" data-i18n="est6">إعلان ممول، سومة خدمتنا</span><span class="pr"><bdi>2,500</bdi> <small data-cur>دينار جزائري</small></span></label>
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est7" data-key="est7" data-price="12000"><span class="nm" data-i18n="est7">حضور محلك في خرائط البحث</span><span class="pr"><bdi>12,000</bdi> <small data-cur>دينار جزائري</small></span></label>
+    <label class="est-item"><input type="checkbox" class="est-check" id="chk-est5" data-key="est5" data-price="6000" data-monthly="1"><span class="nm" data-i18n="est5">محتوى شهري، 8 منشورات</span><span class="pr"><bdi>6,000</bdi> <small data-cur>دينار جزائري</small> <small data-i18n="perMonth">/ شهر</small></span></label>
+   </div>
+   <div class="est-total" aria-live="polite">
+    <div class="row"><span data-i18n="estOnce">المجموع، مرة وحدة</span><span class="sum"><bdi id="estOnceSum">0</bdi> <small data-cur>دينار جزائري</small></span></div>
+    <div class="row" id="estMonthlyRow" hidden><span data-i18n="estMonthly">المجموع، كل شهر</span><span class="sum"><bdi id="estMonthlySum">0</bdi> <small data-cur>دينار جزائري</small></span></div>
+    <p class="bundle" id="estBundle" data-i18n="estBundle" hidden>عندك باقة صفحة + فيديو: 3,000 دينار جزائري للزوج، والمجموع محسوب بيها</p>
+   </div>
+   <p class="hint" data-i18n="estHint">ميزانية الإعلان الممول وحدها على حسابك. تشوف عينة قبل ما تخلص، وبلا كلمة سر، والمجموع النهائي نتفقو عليه قبل ما نبداو.</p>
+   <button class="btn btn-wa" id="estCta" type="button" disabled style="min-height:56px;width:100%"><span data-i18n="estCta">ابعت اختياري في واتساب</span></button>
+  </div>
+ </div>
+</section>
+
 <!-- BRIEF -->
 <section id="brief" style="padding-top:0">
  <div class="wrap">
@@ -800,6 +837,7 @@ briefService:"Le service souhaité",briefProduct:"Que vendez-vous, et de quoi av
 briefProductPh:"Exemple : je vends des sweats d'hiver, je veux une vidéo courte avec les photos du produit",
 briefSend:"Envoyer le brief sur WhatsApp",
 briefHint:"Vous voyez un échantillon avant de payer, sans mot de passe. Vous connaissez le prix avant que nous commencions.",
+estKicker:"Calculateur de formule",estTitle:"Choisissez ce qu\u2019il vous faut, voyez le total avant de nous contacter",estLead:"Cochez les services souhaités. Le total se calcule ici, dans votre navigateur, sans rien enregistrer.",est1:"Vidéo publicitaire 30 secondes",est2:"Page de commande paiement à la livraison",est3:"Création de logo complète",est4:"Connexion d\u2019une société de livraison à votre page",est5:"Contenu mensuel, 8 publications",est6:"Publicité sponsorisée, notre service",est7:"Présence de votre commerce sur les cartes de recherche",estOnce:"Total, une seule fois",estMonthly:"Total, chaque mois",estBundle:"Vous avez la formule page + vidéo : 3 000 dinars algériens pour les deux, déjà comptée dans le total",estHint:"Le budget de la publicité sponsorisée reste à votre charge, séparément. Échantillon avant paiement, sans mot de passe, et le total final se convient avant de commencer.",estCta:"Envoyer mon choix sur WhatsApp",estMsg:function(list,once,monthly){return "Bonjour, voici mon choix sur NEXORA Studio :\n"+list+"\nTotal une seule fois : "+once+" dinars algériens"+(monthly?"\nTotal chaque mois : "+monthly+" dinars algériens":"");},
 briefMsg:function(n,sv,p){return "Bonjour, je veux un échantillon."+(n?"\nNom : "+n:"")+"\nService : "+sv+(p?"\nProduit et besoin : "+p:"");}};
 var EN={
 skip:"Skip to content",navServices:"Services",navPlans:"Plans",navHow:"How it works",navFaq:"Questions",navCta:"Ask for a sample",
@@ -876,6 +914,7 @@ briefService:"The service you want",briefProduct:"What do you sell, and what exa
 briefProductPh:"Example: I sell winter hoodies, I want a short video with product photos",
 briefSend:"Send the brief on WhatsApp",
 briefHint:"You see a sample before you pay, with no password. You know the price before we start.",
+estKicker:"Package calculator",estTitle:"Pick what you need, see the total before you contact us",estLead:"Tick the services you want. The total is worked out here in your browser, with nothing stored.",est1:"Ad video, 30 seconds",est2:"Cash-on-delivery order page",est3:"Complete logo design",est4:"One delivery company connected to your page",est5:"Monthly content, 8 posts",est6:"Sponsored advertising, our fee",est7:"Your shop on search maps",estOnce:"Total, one time",estMonthly:"Total, every month",estBundle:"You have the page + video pack: 3,000 Algerian dinars for both, already counted in the total",estHint:"The sponsored ad budget stays yours, kept separate. Sample before payment, no password, and the final total is agreed before we start.",estCta:"Send my choice on WhatsApp",estMsg:function(list,once,monthly){return "Hello, here is my choice on NEXORA Studio:\n"+list+"\nOne-time total: "+once+" Algerian dinars"+(monthly?"\nMonthly total: "+monthly+" Algerian dinars":"");},
 briefMsg:function(n,sv,p){return "Hello, I want a sample."+(n?"\nName: "+n:"")+"\nService: "+sv+(p?"\nProduct and need: "+p:"");}};
 var DICT={fr:FR,en:EN};
 var CUR_LANG="ar";
@@ -901,6 +940,7 @@ function setLang(lang){
   var key=a.getAttribute("data-wa"),name="";
   if(key){name=(lang==="ar"&&planNames.ar[key])?planNames.ar[key]:(d[key]||"");}
   a.href=WA+"?text="+encodeURIComponent(WA_MSG[lang](name));});
+ if(window.__estRender)window.__estRender();
  try{localStorage.setItem("nexora-studio-lang",lang);}catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(function(b){
@@ -909,6 +949,55 @@ var saved=null;
 try{saved=localStorage.getItem("nexora-studio-lang");}catch(e){}
 var q=new URLSearchParams(location.search).get("lang");
 setLang(q||saved||"ar");
+
+/* brief -> WhatsApp */
+var bf=document.getElementById("briefForm");
+if(bf){bf.addEventListener("submit",function(e){
+ e.preventDefault();
+ var n=document.getElementById("briefName").value.trim();
+ var sel=document.getElementById("briefService");
+ var key=sel.value,d=dictFor(CUR_LANG);
+ var sv=(d[key]!=null)?String(d[key]).replace(/<[^>]*>/g,""):sel.options[sel.selectedIndex].textContent;
+ var p=document.getElementById("briefProduct").value.trim();
+ var msg=(CUR_LANG==="ar")?AR_MSG(n,sv,p):d.briefMsg(n,sv,p);
+ window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});}
+/* package estimator */
+var AR_EST_MSG=function(list,once,monthly){return "سلام، هذا اختياري من NEXORA Studio:\n"+list+"\nالمجموع مرة وحدة: "+once+" دينار جزائري"+(monthly?"\nالمجموع كل شهر: "+monthly+" دينار جزائري":"");};
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function estState(){
+ var once=0,monthly=0,picked=[];
+ document.querySelectorAll(".est-check").forEach(function(c){
+  if(!c.checked)return;
+  var price=parseInt(c.getAttribute("data-price"),10);
+  if(c.getAttribute("data-monthly"))monthly+=price;else once+=price;
+  picked.push(c.getAttribute("data-key"));
+ });
+ var bundle=picked.indexOf("est1")>=0&&picked.indexOf("est2")>=0;
+ if(bundle)once-=2500;
+ return {once:once,monthly:monthly,picked:picked,bundle:bundle};
+}
+window.__estRender=function(){
+ var st=estState();
+ document.getElementById("estOnceSum").textContent=fmt(st.once);
+ document.getElementById("estMonthlySum").textContent=fmt(st.monthly);
+ document.getElementById("estMonthlyRow").hidden=st.monthly===0;
+ document.getElementById("estBundle").hidden=!st.bundle;
+ document.getElementById("estCta").disabled=st.picked.length===0;
+};
+document.querySelectorAll(".est-check").forEach(function(c){
+ c.addEventListener("change",window.__estRender);});
+document.getElementById("estCta").addEventListener("click",function(){
+ var st=estState();if(!st.picked.length)return;
+ var d=dictFor(CUR_LANG);
+ var list=st.picked.map(function(k){
+  var name=(d[k]!=null)?String(d[k]).replace(/<[^>]*>/g,""):k;
+  return "- "+name;}).join("\n");
+ var msg=(CUR_LANG==="ar")?AR_EST_MSG(list,fmt(st.once),st.monthly?fmt(st.monthly):"")
+  :d.estMsg(list,fmt(st.once),st.monthly?fmt(st.monthly):"");
+ window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+window.__estRender();
 /* marquee */
 var words=["AD VIDEOS","ORDER PAGES","LOGOS","MONTHLY CONTENT","SPONSORED ADS","BRAND DESIGN","NEWS PLATFORMS","DIGITAL PRODUCTS","FREE TOOLS"];
 var half=words.map(function(w){return "<span>"+w+" <b>◆</b></span>";}).join("");
