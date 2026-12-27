@@ -12,12 +12,19 @@
 <meta property="og:title" content="NEXORA Studio — إعلانات تستاهل تتشاف">
 <meta property="og:description" content="فيديوهات إعلانية وصفحات طلب وشعارات للبراندات في الجزائر. عينة قبل الخلاص، بلا كلمة سر.">
 <meta property="og:url" content="https://nexoravario.github.io/studio.html">
+<meta property="og:image" content="https://nexoravario.github.io/assets/avatar.jpg">
+<meta property="og:image:alt" content="NEXORA Studio">
 <meta property="og:locale" content="ar_DZ">
 <meta property="og:locale:alternate" content="fr_DZ">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NEXORA Studio">
-<meta name="twitter:description" content="فيديوهات إعلانية وصفحات طلب للبراندات في الجزائر. عينة قبل الخلاص.">
+<meta name="twitter:description" content="فيديوهات إعلانية وصفحات طلب وشعارات للبراندات في الجزائر. عينة قبل الخلاص.">
+<meta name="twitter:image" content="https://nexoravario.github.io/assets/avatar.jpg">
+<link rel="alternate" hreflang="ar-DZ" href="https://nexoravario.github.io/studio.html?lang=ar">
+<link rel="alternate" hreflang="fr-DZ" href="https://nexoravario.github.io/studio.html?lang=fr">
+<link rel="alternate" hreflang="en" href="https://nexoravario.github.io/studio.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://nexoravario.github.io/studio.html">
 <meta name="theme-color" content="#0a0908">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0908'/%3E%3Cpath d='M18 46V18l28 28V18' stroke='%23e8c476' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +32,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"NEXORA Studio","url":"https://nexoravario.github.io/studio.html","description":"فيديوهات إعلانية وصفحات طلب وشعارات ومحتوى شهري للبراندات والمحلات في الجزائر. عينة قبل الخلاص.","areaServed":{"@type":"Country","name":"Algeria"},"currenciesAccepted":"DZD","sameAs":["https://nexoravario.github.io/"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://wa.me/213551209693","availableLanguage":["ar","fr","en"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"فيديو إعلاني 30 ثانية"},"price":"2500","priceCurrency":"DZD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"صفحة طلب"},"price":"3000","priceCurrency":"DZD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"تصميم شعار"},"price":"2500","priceCurrency":"DZD"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"هل نشوف عينة قبل ما نخلص؟","acceptedAnswer":{"@type":"Answer","text":"إيه. نحضرو عينة من خدمتك وتشوفها أولا. النسخة النظيفة الكاملة توصلك بعد الاتفاق والخلاص."}},
+{"@type":"Question","name":"هل لازم نعطيكم كلمة سر حساباتي؟","acceptedAnswer":{"@type":"Answer","text":"لا، أبدا. ما نطلبو حتى كلمة سر. إذا احتجنا صلاحية في صفحة، تكون بصلاحية مسؤول تقدر تنحيها وقت ما تحب."}},
+{"@type":"Question","name":"واش لازم نبعث باش تبداو؟","acceptedAnswer":{"@type":"Answer","text":"صور واضحة للمنتج ولا مقاطع قصيرة من 3 حتى 5 ثواني، والسومة اللي تبيع بيها، واسم علامتك إذا عندك."}},
+{"@type":"Question","name":"الأسعار هذي نهائية؟","acceptedAnswer":{"@type":"Answer","text":"الأسعار المكتوبة في الصفحة هي اللي تخلصها. الخدمات اللي سومتها عند الطلب، نقولولك السومة كاملة قبل ما نبداو."}}]}
 </script>
 <style>
 :root{
@@ -112,6 +126,19 @@ h1 .gold{background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#b98a3e 
 .chip small{display:block;color:var(--muted);font-weight:600;font-size:.76rem;line-height:1.4}
 .chip-a{top:9%;inset-inline-start:-2%;animation:float 6s ease-in-out infinite}
 .chip-b{bottom:11%;inset-inline-end:-3%;animation:float 8s ease-in-out infinite reverse}
+
+/* brief -> WhatsApp */
+var bf=document.getElementById("briefForm");
+if(bf){bf.addEventListener("submit",function(e){
+ e.preventDefault();
+ var n=document.getElementById("briefName").value.trim();
+ var sel=document.getElementById("briefService");
+ var key=sel.value,d=dictFor(CUR_LANG);
+ var sv=(d[key]!=null)?String(d[key]).replace(/<[^>]*>/g,""):sel.options[sel.selectedIndex].textContent;
+ var p=document.getElementById("briefProduct").value.trim();
+ var msg=(CUR_LANG==="ar")?AR_MSG(n,sv,p):d.briefMsg(n,sv,p);
+ window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});}
 /* marquee */
 .marquee{border-block:1px solid var(--line);background:rgba(232,196,118,.045);overflow:hidden;padding:15px 0;direction:ltr}
 .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 34s linear infinite}
@@ -195,6 +222,24 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
 .wa-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:120;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#2bd06b,#159a4a);display:grid;place-items:center;box-shadow:0 16px 38px rgba(34,180,94,.45);transition:transform .2s}
 .wa-float:hover{transform:scale(1.07)}
 .wa-float::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(43,208,107,.55);animation:pulse 2.6s infinite}
+
+/* free tools + brief */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tool{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:linear-gradient(165deg,var(--surface2),var(--surface));display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.tool:hover{transform:translateY(-5px);border-color:rgba(232,196,118,.5)}
+.tool .free{align-self:flex-start;background:rgba(34,180,94,.14);color:#5ee39a;border:1px solid rgba(34,180,94,.4);font-size:.76rem;font-weight:900;border-radius:999px;padding:3px 12px;margin-bottom:14px}
+.tool h3{margin:0 0 8px;font-size:1.2rem;font-weight:900;line-height:1.45}
+.tool p{margin:0 0 18px;color:var(--muted);font-size:.98rem}
+.tool .order{margin-top:auto}
+.brief{max-width:840px;margin-inline:auto;border:1px solid rgba(232,196,118,.4);border-radius:26px;padding:clamp(26px,5vw,44px);background:linear-gradient(150deg,#211a0f,#120f0a 60%)}
+.brief form{display:grid;gap:16px}
+.brief label{font-weight:800;display:grid;gap:7px}
+.brief input,.brief select,.brief textarea{font:inherit;color:var(--cream);background:rgba(10,9,8,.65);border:1px solid var(--line);border-radius:14px;padding:13px 16px;min-height:54px;width:100%}
+.brief textarea{min-height:96px;resize:vertical}
+.brief input::placeholder,.brief textarea::placeholder{color:#8d7f66}
+.brief input:focus,.brief select:focus,.brief textarea:focus{outline:2px solid var(--gold);outline-offset:2px;border-color:transparent}
+.brief .hint{color:var(--muted);font-size:.92rem;margin:0}
+@media(max-width:1020px){.tools{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
 @media(max-width:1020px){
  .grid{grid-template-columns:repeat(2,1fr)}
  .steps{grid-template-columns:repeat(2,1fr)}
@@ -239,6 +284,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
   <nav aria-label="Main">
    <a href="#services" data-i18n="navServices">الخدمات</a>
    <a href="#plans" data-i18n="navPlans">الباقات</a>
+   <a href="#tools" data-i18n="navTools">أدوات مجانية</a>
    <a href="#how" data-i18n="navHow">كيفاش نخدمو</a>
    <a href="#faq" data-i18n="navFaq">أسئلة</a>
   </nav>
@@ -547,6 +593,70 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
  </div>
 </section>
 
+
+<!-- FREE TOOLS -->
+<section id="tools" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <span class="kicker" data-i18n="toolKicker">أدوات مجانية للتاجر</span>
+   <h2 data-i18n="toolTitle">جرّب وحدك، قبل ما تطلب حتى خدمة</h2>
+   <p data-i18n="toolLead">أدوات تخدم في متصفحك برك. أرقامك ما تتبعث لحتى بلاصة، وبلا كلمة سر.</p>
+  </div>
+  <div class="tools">
+   <article class="tool reveal">
+    <span class="free" data-i18n="toolFree">مجانية</span>
+    <h3 data-i18n="tool1t">حاسبة ربح البيع عند الاستلام</h3>
+    <p data-i18n="tool1d">احسب ربحك الصافي بعد الإعلان والتوصيل والروتور، وأقصى تكلفة إعلان تقدر تتحملها، وأيام المخزون اللي بقاولك.</p>
+    <a class="order" href="https://nexoravario.github.io/cod-profit.html"><span data-i18n="tool1c">افتح الحاسبة</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </article>
+   <article class="tool reveal">
+    <span class="free" data-i18n="toolFree">مجانية</span>
+    <h3 data-i18n="tool2t">نماذج صفحات وفيديوهات</h3>
+    <p data-i18n="tool2d">شوف نماذج حقيقية وخيالية مكتوبة كما هي، بصفحات طلب وفيديوهات، قبل ما تطلب عينة خاصة بمنتجك.</p>
+    <a class="order" href="https://nexoravario.github.io/samples/"><span data-i18n="tool2c">شوف النماذج</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </article>
+   <article class="tool reveal">
+    <span class="free" data-i18n="toolFree">مجانية</span>
+    <h3 data-i18n="tool3t">دليل الخدمات الكامل</h3>
+    <p data-i18n="tool3d">كل الخدمات والباقات في بلاصة وحدة، بالأسعار الواضحة، باش تختار واش يناسب مرحلتك بلا ما تحوس بزاف.</p>
+    <a class="order" href="https://nexoravario.github.io/services.html"><span data-i18n="tool3c">افتح دليل الخدمات</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- BRIEF -->
+<section id="brief" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head center reveal">
+   <span class="kicker" data-i18n="briefKicker">طلب عينة</span>
+   <h2 data-i18n="briefTitle">اكتب بريفك في دقيقة، ويوصلنا في واتساب</h2>
+   <p data-i18n="briefLead">عمّر واش تحتاج، والزر يحضّرلك رسالة واتساب جاهزة. ما يتسجل حتى شيء هنا.</p>
+  </div>
+  <div class="brief reveal">
+   <form id="briefForm">
+    <label><span data-i18n="briefName">اسمك ولا اسم علامتك</span>
+     <input id="briefName" name="name" type="text" autocomplete="name" data-i18n-ph="briefNamePh" placeholder="مثال: محل النور"></label>
+    <label><span data-i18n="briefService">الخدمة اللي تحبها</span>
+     <select id="briefService" name="service">
+      <option value="s1t" data-i18n="s1t">فيديو إعلاني</option>
+      <option value="s3t" data-i18n="s3t">صفحة طلب للبيع عند الاستلام</option>
+      <option value="s13t" data-i18n="s13t">ربط شركة التوصيل بصفحتك</option>
+      <option value="s2t" data-i18n="s2t">محتوى شهري</option>
+      <option value="s4t" data-i18n="s4t">تصميم شعار</option>
+      <option value="s5t" data-i18n="s5t">حضور محلك في خرائط البحث</option>
+      <option value="s8t" data-i18n="s8t">إعلان ممول</option>
+      <option value="s12t" data-i18n="s12t">ترجمة وتصميم ومواقع وتسيير صفحات</option>
+     </select></label>
+    <label><span data-i18n="briefProduct">واش تبيع، وواش تحتاج بالضبط؟</span>
+     <textarea id="briefProduct" name="product" data-i18n-ph="briefProductPh" placeholder="مثال: نبيع هودي شتوي، نحب فيديو قصير بصور المنتج"></textarea></label>
+    <button class="btn btn-wa" type="submit" style="min-height:56px"><span data-i18n="briefSend">ابعت البريف في واتساب</span></button>
+    <p class="hint" data-i18n="briefHint">تشوف عينة قبل ما تخلص، وبلا كلمة سر. السومة تعرفها قبل ما نبداو.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
 <!-- FAQ -->
 <section id="faq" style="padding-top:0">
  <div class="wrap">
@@ -676,7 +786,21 @@ q5:"Puis-je commencer petit, puis grandir ?",a5:"Oui, et c'est la bonne méthode
 finalTitle:"Votre produit mérite d'être vu. On commence par un échantillon ?",
 finalLead:"Envoyez un seul message sur WhatsApp : ce que vous vendez, et ce qu'il vous faut. Nous répondons avec le prix et la prochaine étape.",
 finalCta:"Contacter sur WhatsApp",footSamples:"Exemples",footSite:"Site principal",
-copy:"NEXORA Studio — Vidéos publicitaires, pages de commande et contenu pour les marques en Algérie. Échantillon avant paiement, sans mot de passe."};
+copy:"NEXORA Studio — Vidéos publicitaires, pages de commande et contenu pour les marques en Algérie. Échantillon avant paiement, sans mot de passe.",navTools:"Outils gratuits",
+toolKicker:"Outils gratuits pour vendeurs",toolTitle:"Essayez vous-même, avant de commander quoi que ce soit",
+toolLead:"Des outils qui fonctionnent dans votre navigateur uniquement. Vos chiffres ne sont envoyés nulle part, sans mot de passe.",
+toolFree:"Gratuit",
+tool1t:"Calculateur de profit paiement à la livraison",tool1d:"Calculez votre profit net après publicité, livraison et retours, le coût publicitaire maximal supportable, et vos jours de stock restants.",tool1c:"Ouvrir le calculateur",
+tool2t:"Exemples de pages et de vidéos",tool2d:"Voyez des exemples réels et fictifs, indiqués comme tels, en pages de commande et en vidéos, avant de demander un échantillon pour votre produit.",tool2c:"Voir les exemples",
+tool3t:"Guide complet des services",tool3d:"Tous les services et formules au même endroit, avec des prix clairs, pour choisir ce qui convient à votre étape sans chercher partout.",tool3c:"Ouvrir le guide des services",
+briefKicker:"Demande d'échantillon",briefTitle:"Écrivez votre brief en une minute, il nous arrive sur WhatsApp",
+briefLead:"Remplissez ce qu'il vous faut, et le bouton prépare un message WhatsApp prêt à envoyer. Rien n'est enregistré ici.",
+briefName:"Votre nom ou le nom de votre marque",briefNamePh:"Exemple : Boutique Ennour",
+briefService:"Le service souhaité",briefProduct:"Que vendez-vous, et de quoi avez-vous besoin exactement ?",
+briefProductPh:"Exemple : je vends des sweats d'hiver, je veux une vidéo courte avec les photos du produit",
+briefSend:"Envoyer le brief sur WhatsApp",
+briefHint:"Vous voyez un échantillon avant de payer, sans mot de passe. Vous connaissez le prix avant que nous commencions.",
+briefMsg:function(n,sv,p){return "Bonjour, je veux un échantillon."+(n?"\nNom : "+n:"")+"\nService : "+sv+(p?"\nProduit et besoin : "+p:"");}};
 var EN={
 skip:"Skip to content",navServices:"Services",navPlans:"Plans",navHow:"How it works",navFaq:"Questions",navCta:"Ask for a sample",
 eyebrow:"Advertising and content studio in Algeria",
@@ -738,8 +862,24 @@ q5:"Can I start small and grow later?",a5:"Yes, and that is the right way. Start
 finalTitle:"Your product deserves to be seen. Shall we start with a sample?",
 finalLead:"Send one WhatsApp message: what you sell, and what you need. We reply with the price and the next step.",
 finalCta:"Message on WhatsApp",footSamples:"Samples",footSite:"Main website",
-copy:"NEXORA Studio — Ad videos, order pages and content for brands in Algeria. Sample before payment, no password needed."};
+copy:"NEXORA Studio — Ad videos, order pages and content for brands in Algeria. Sample before payment, no password needed.",navTools:"Free tools",
+toolKicker:"Free tools for sellers",toolTitle:"Try it yourself, before ordering anything",
+toolLead:"Tools that run in your browser only. Your numbers are sent nowhere, and no password is needed.",
+toolFree:"Free",
+tool1t:"Cash-on-delivery profit calculator",tool1d:"Work out your net profit after ads, delivery and returns, the highest ad cost you can afford, and how many days of stock you have left.",tool1c:"Open the calculator",
+tool2t:"Sample pages and videos",tool2d:"See real and fictional samples, labelled as they are, in order pages and videos, before asking for a sample made for your product.",tool2c:"See the samples",
+tool3t:"Full services guide",tool3d:"Every service and plan in one place, with clear prices, so you can pick what fits your stage without searching everywhere.",tool3c:"Open the services guide",
+briefKicker:"Sample request",briefTitle:"Write your brief in a minute, it reaches us on WhatsApp",
+briefLead:"Fill in what you need, and the button prepares a ready WhatsApp message. Nothing is stored here.",
+briefName:"Your name or brand name",briefNamePh:"Example: Ennour shop",
+briefService:"The service you want",briefProduct:"What do you sell, and what exactly do you need?",
+briefProductPh:"Example: I sell winter hoodies, I want a short video with product photos",
+briefSend:"Send the brief on WhatsApp",
+briefHint:"You see a sample before you pay, with no password. You know the price before we start.",
+briefMsg:function(n,sv,p){return "Hello, I want a sample."+(n?"\nName: "+n:"")+"\nService: "+sv+(p?"\nProduct and need: "+p:"");}};
 var DICT={fr:FR,en:EN};
+var CUR_LANG="ar";
+var AR_MSG=function(n,sv,p){return "سلام، نحب نطلب عينة."+(n?"\nالاسم: "+n:"")+"\nالخدمة: "+sv+(p?"\nالمنتج والحاجة: "+p:"");};
 var els=document.querySelectorAll("[data-i18n]");
 var AR={};
 els.forEach(function(el){var k=el.getAttribute("data-i18n");if(!(k in AR))AR[k]=el.innerHTML;});
@@ -747,11 +887,13 @@ var planNames={ar:{planSolo:"باقة Solo",planStandard:"باقة Standard",pla
 function dictFor(lang){return lang==="ar"?AR:DICT[lang];}
 function setLang(lang){
  if(["ar","fr","en"].indexOf(lang)<0)lang="ar";
+ CUR_LANG=lang;
  var d=dictFor(lang);
  document.documentElement.lang=lang;
  document.documentElement.dir=(lang==="ar")?"rtl":"ltr";
  document.title=TITLES[lang];
  els.forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k]!=null)el.innerHTML=d[k];});
+ document.querySelectorAll("[data-i18n-ph]").forEach(function(el){var k=el.getAttribute("data-i18n-ph");if(lang==="ar"){if(el.dataset.arPh)el.placeholder=el.dataset.arPh;}else if(d[k]!=null){if(!el.dataset.arPh)el.dataset.arPh=el.placeholder;el.placeholder=d[k];}});
  document.querySelectorAll("[data-cur]").forEach(function(el){el.textContent=CUR[lang];});
  document.querySelectorAll(".langs button").forEach(function(b){
   b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false");});
@@ -768,7 +910,7 @@ try{saved=localStorage.getItem("nexora-studio-lang");}catch(e){}
 var q=new URLSearchParams(location.search).get("lang");
 setLang(q||saved||"ar");
 /* marquee */
-var words=["AD VIDEOS","ORDER PAGES","LOGOS","MONTHLY CONTENT","SPONSORED ADS","BRAND DESIGN","NEWS PLATFORMS","DIGITAL PRODUCTS"];
+var words=["AD VIDEOS","ORDER PAGES","LOGOS","MONTHLY CONTENT","SPONSORED ADS","BRAND DESIGN","NEWS PLATFORMS","DIGITAL PRODUCTS","FREE TOOLS"];
 var half=words.map(function(w){return "<span>"+w+" <b>◆</b></span>";}).join("");
 document.getElementById("marqueeTrack").innerHTML=half+half;
 /* reveal on scroll */
