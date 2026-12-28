@@ -1,0 +1,17 @@
+/* Rafiq food-safety checker */
+.fs-panel{margin-top:18px}
+.fs-tools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:14px 0 6px}
+.fs-tools label{display:grid;gap:6px;font-weight:600}
+.fs-tools input,.fs-tools select{min-height:48px;padding:10px 12px;border:1px solid var(--border,#cbd5c9);border-radius:12px;font:inherit;background:var(--surface,#fff);color:inherit;width:100%;box-sizing:border-box}
+.fs-tools input:focus-visible,.fs-tools select:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.fs-count{margin:6px 0 12px;opacity:.85}
+.fs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.fs-card{border:1px solid var(--border,#d8e2d8);border-inline-start:6px solid #94a894;border-radius:14px;padding:14px;background:var(--surface,#fff)}
+.fs-card h4{margin:10px 0 4px;font-size:1.05rem}
+.fs-card p{margin:4px 0}
+.fs-sp{opacity:.75;font-size:.9rem}
+.fs-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:700}
+.fs-danger{border-inline-start-color:#b3261e}.fs-danger .fs-badge{background:#f9dedc;color:#7a1a14}
+.fs-caution{border-inline-start-color:#b26a00}.fs-caution .fs-badge{background:#fdeeda;color:#6d4200}
+.fs-safe{border-inline-start-color:#1e7a3c}.fs-safe .fs-badge{background:#dcf2e2;color:#14532d}
+@media(max-width:640px){.fs-tools{grid-template-columns:1fr}.fs-grid{grid-template-columns:1fr}}
