@@ -1,0 +1,27 @@
+/* Rafiq reading comfort: original, local-only settings */
+.comfort-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:900;color:var(--green);min-height:44px}
+.comfort-panel{max-width:1180px;margin:10px auto 0;padding:0 18px}
+.comfort-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:0 8px 24px rgba(20,83,45,.06)}
+.comfort-card h2{margin:0 0 4px;font-size:20px;color:var(--green)}
+.comfort-card p{margin:0 0 12px;color:var(--muted)}
+.comfort-row{display:flex;flex-wrap:wrap;gap:10px}
+.comfort-toggle{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fffdf8;border-radius:999px;padding:8px 14px;font-weight:900;color:var(--ink);min-height:48px}
+.comfort-toggle .dot{width:34px;height:20px;border-radius:99px;background:#cfd8cf;position:relative;flex:0 0 auto}
+.comfort-toggle .dot:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.comfort-toggle[aria-pressed="true"]{border-color:var(--green);background:var(--mint)}
+.comfort-toggle[aria-pressed="true"] .dot{background:var(--green)}
+.comfort-toggle[aria-pressed="true"] .dot:after{transform:translateX(-14px)}
+[dir="ltr"] .comfort-toggle[aria-pressed="true"] .dot:after{transform:translateX(14px)}
+html.rafiq-large{font-size:112.5%}
+html.rafiq-large body{line-height:1.8}
+html.rafiq-large .bottom-nav button{font-size:13px}
+html.rafiq-contrast{--muted:#2e3d33;--line:#7d8f81;--green:#0b3d20;--green2:#14532d;--cream:#ffffff;--orange:#b45309}
+html.rafiq-contrast body{background:#fff}
+html.rafiq-contrast .card,html.rafiq-contrast .panel,html.rafiq-contrast .action,html.rafiq-contrast .world-card,html.rafiq-contrast .comfort-card{border-width:2px}
+html.rafiq-contrast .chip{background:#fff3d6;color:#5c3a00;border-color:#8a6d2f}
+html.rafiq-contrast :focus-visible{outline:4px solid #b45309;outline-offset:3px}
+html.rafiq-calm *,html.rafiq-calm *:before,html.rafiq-calm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.rafiq-calm .action:hover{transform:none}
+@media(max-width:580px){.comfort-panel{padding:0 12px}.comfort-toggle{flex:1 1 100%;justify-content:space-between}}
+.bottom-nav{grid-template-columns:repeat(9,1fr)}
+@media(max-width:580px){.bottom-nav button{font-size:9.5px;padding-inline:0}.bottom-nav button span{font-size:17px}}
