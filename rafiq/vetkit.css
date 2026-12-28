@@ -1,0 +1,21 @@
+/* Rafiq vet-visit preparation kit */
+.vk-panel{margin:18px 0}
+.vk-warn{border-radius:12px;background:#fdecec;border-inline-start:6px solid #b3261e;padding:12px 14px;line-height:1.7}
+.vk-f{display:grid;gap:6px;font-weight:600;margin:12px 0}
+.vk-sp{max-width:320px}
+.vk-f select,.vk-f textarea{min-height:48px;padding:10px 12px;border:1px solid var(--border,#cbd5c9);border-radius:12px;font:inherit;background:var(--surface,#fff);color:inherit;width:100%;box-sizing:border-box}
+.vk-f select:focus-visible,.vk-f textarea:focus-visible,.vk-item input:focus-visible,.vk-actions button:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.vk-bar{height:14px;border-radius:999px;background:#e3ead9;overflow:hidden}
+.vk-bar i{display:block;height:100%;background:#1e7a3c;border-radius:999px;transition:width .3s ease}
+.vk-count{margin:8px 0 14px}
+.vk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vk-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border,#d8e2d8);border-radius:14px;padding:14px;background:var(--surface,#fff);cursor:pointer;min-height:48px;box-sizing:border-box}
+.vk-item input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#14532d}
+.vk-item b{display:block}
+.vk-item small{display:block;opacity:.82;margin-top:3px;line-height:1.5}
+.vk-done{border-color:#1e7a3c;background:#eef7ee}
+.vk-obs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 14px}
+.vk-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.vk-msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+@media(max-width:640px){.vk-list,.vk-obs{grid-template-columns:1fr}.vk-sp{max-width:none}.vk-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.vk-bar i{transition:none}}
