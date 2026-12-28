@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة التاجر التجريبية | NexoraVario</title>
+<meta name="description" content="عرض تجريبي خيالي لمنصة تاجر كاملة: صفحة منتج وطلبات وتأكيد وتغليف وربط توصيل وتتبع والدفع عند الاستلام">
+<link rel="canonical" href="https://nexoravario.github.io/merchant-demo/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0b0f;--card:#15151d;--card2:#1c1c28;--gold:#e8c15a;--gold2:#b8912f;--text:#f5f1e6;--muted:#b9b3a4;--green:#3ecf8e;--line:#2c2c3d}
+body{background:radial-gradient(900px 500px at 80% -10%,#2a2110 0,transparent 60%),var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0 22px}
+.brand{font-weight:800;font-size:22px;color:var(--gold);text-decoration:none}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.badge{background:#2a2110;border:1px solid var(--gold2);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.hero{text-align:center;padding:26px 10px 10px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.35}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:640px;margin:12px auto 0;font-size:17px}
+.price{margin:22px auto 6px;background:linear-gradient(160deg,#221a0c,#15151d);border:1px solid var(--gold2);border-radius:18px;padding:18px;max-width:560px}
+.price b{font-size:30px;color:var(--gold)}
+.price p{margin:4px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:20px;margin-bottom:6px}
+.card h2 span{color:var(--gold)}
+.hint{color:var(--muted);font-size:14px;margin-bottom:14px}
+.product{display:flex;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.thumb{width:74px;height:74px;border-radius:14px;background:linear-gradient(145deg,#3a2c10,#17130a);display:grid;place-items:center;font-size:36px;flex:none;border:1px solid var(--gold2)}
+.product b{font-size:18px}
+.product .p{color:var(--gold);font-weight:800}
+.product small{color:var(--muted);display:block}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input,select{width:100%;background:#0f0f16;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 12px;font-size:16px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--gold2);border-color:var(--gold2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{cursor:pointer;border:0;border-radius:12px;font-family:inherit;font-weight:800}
+.btn{width:100%;margin-top:18px;padding:14px;font-size:17px;background:linear-gradient(160deg,var(--gold),var(--gold2));color:#1a1405}
+.btn:active{transform:scale(.99)}
+.total{display:flex;justify-content:space-between;background:#0f0f16;border:1px dashed var(--gold2);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+.total b{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{font-size:24px;color:var(--gold);display:block;line-height:1.3}
+.stat small{color:var(--muted);font-size:12px}
+.order{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.order .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.order .id{color:var(--gold);font-weight:800}
+.order small{color:var(--muted);display:block}
+.status{font-size:13px;font-weight:800;border-radius:999px;padding:2px 12px;background:#2a2110;color:var(--gold);border:1px solid var(--gold2);height:fit-content}
+.status.done{background:#0e2a1d;color:var(--green);border-color:#1d5c3d}
+.steps{display:flex;gap:4px;margin:14px 0 4px}
+.step{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.step i{display:block;height:6px;border-radius:99px;background:#2c2c3d;margin-bottom:6px}
+.step.on{color:var(--gold)}
+.step.on i{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.advance{margin-top:12px;width:100%;padding:11px;background:#241b0a;color:var(--gold);border:1px solid var(--gold2);font-size:15px}
+.advance:disabled{opacity:.55;cursor:default}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;border:1px dashed var(--line);border-radius:14px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}
+@media(max-width:820px){.flow{grid-template-columns:repeat(2,1fr)}}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:14px}
+.flow b{color:var(--gold);display:block;font-size:22px}
+.note{margin-top:26px;background:#12121a;border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--muted);font-size:15px}
+.note b{color:var(--text)}
+footer{text-align:center;color:var(--muted);margin-top:34px;font-size:14px}
+footer a{color:var(--gold)}
+.toast{position:fixed;bottom:18px;right:50%;transform:translateX(50%) translateY(90px);background:#1d1607;border:1px solid var(--gold);color:var(--gold);padding:12px 22px;border-radius:999px;font-weight:800;transition:.35s;z-index:9;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="../">NexoraVario<small>خدمات رقمية للتجار</small></a>
+<span class="badge">عرض تجريبي خيالي</span>
+</header>
+
+<section class="hero">
+<h1>منصة التاجر الكاملة<br><span>صفحة وطلبات وتوصيل في بلاصة وحدة</span></h1>
+<p>جرّب بنفسك كيفاش يمشي الطلب من عند الزبون حتى يوصل لباب دارو ويدفع عند الاستلام</p>
+<div class="price">
+<b>10,000 دينار جزائري</b>
+<p>الباك الكامل: صفحة هبوط وفيديو إعلاني وربط توصيل</p>
+<p>تشوف العينة قبل ما تدفع وما تعطينا حتى كلمة سر</p>
+</div>
+</section>
+
+<div class="grid">
+<section class="card" aria-label="صفحة المنتج">
+<h2>١ <span>صفحة المنتج</span> كما يشوفها الزبون</h2>
+<p class="hint">محل خيالي للتجربة برك والطلب ما يروح حتى لبلاصة</p>
+<div class="product">
+<div class="thumb" aria-hidden="true">🎒</div>
+<div>
+<b>حقيبة ظهر عصرية</b>
+<small>محل النور الخيالي في البليدة</small>
+<span class="p">4,500 دينار جزائري</span>
+</div>
+</div>
+<form id="orderForm">
+<label for="name">الاسم</label>
+<input id="name" value="زبون تجريبي" autocomplete="off">
+<div class="row">
+<div>
+<label for="wilaya">الولاية</label>
+<select id="wilaya">
+<option value="البليدة" data-fee="400">البليدة</option>
+<option value="الجزائر" data-fee="500">الجزائر</option>
+<option value="وهران" data-fee="700">وهران</option>
+<option value="قسنطينة" data-fee="700">قسنطينة</option>
+<option value="سطيف" data-fee="650">سطيف</option>
+<option value="عنابة" data-fee="800">عنابة</option>
+</select>
+</div>
+<div>
+<label for="qty">الكمية</label>
+<select id="qty"><option>1</option><option>2</option><option>3</option></select>
+</div>
+</div>
+<label for="commune">البلدية</label>
+<input id="commune" value="أولاد يعيش" autocomplete="off">
+<div class="total"><span>المجموع مع التوصيل والدفع عند الاستلام</span><b id="totalOut"></b></div>
+<button class="btn" type="submit">اطلب دروك</button>
+</form>
+</section>
+
+<section class="card" aria-label="لوحة التاجر">
+<h2>٢ <span>لوحة التاجر</span> والطلبات توصل هنا</h2>
+<p class="hint">أكّد الطلب وغلّفو وابعتو لشركة التوصيل وتابعو حتى يتسلّم</p>
+<div class="stats">
+<div class="stat"><b id="stOrders">0</b><small>طلبات</small></div>
+<div class="stat"><b id="stShip">0</b><small>في التوصيل</small></div>
+<div class="stat"><b id="stDone">0</b><small>تسلّمت</small></div>
+<div class="stat"><b id="stMoney">0</b><small>دينار جزائري مدخول</small></div>
+</div>
+<div id="orders"><div class="empty">ما كاش طلبات دروك<br>اطلب من صفحة المنتج وشوف الطلب يوصل هنا</div></div>
+</section>
+</div>
+
+<section class="flow" aria-label="مراحل الطلب">
+<div><b>١</b>الزبون يطلب من الصفحة</div>
+<div><b>٢</b>الطلب يوصل للتاجر</div>
+<div><b>٣</b>التاجر يؤكد ويغلّف</div>
+<div><b>٤</b>شركة التوصيل توصل الطرد</div>
+<div><b>٥</b>الزبون يدفع عند الاستلام</div>
+</section>
+
+<div class="note">
+<b>كيفاش يخدم الربط مع شركات التوصيل</b><br>
+التاجر يفتح حسابو عند شركة التوصيل باسمو هو وحنا نربطو الصفحة بحسابو باش الطلبات تروح للشركة منظمة بلا ما يعاود يكتبها بيدو
+رسوم المنصة ورسوم التوصيل يخلصهم التاجر وحدهم ونقولولو عليهم من الأول
+هذا العرض خيالي كامل وما فيه حتى ربط حقيقي ولا بيانات حقيقية
+</div>
+
+<footer>
+NexoraVario — صفحة وفيديو وربط توصيل بـ 10,000 دينار جزائري<br>
+<a href="../studio.html">شوف خدمات الاستوديو</a>
+</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var PRICE=4500;
+var STAGES=["جديد","تأكد","تغلّف","عند شركة التوصيل","تسلّم وخلّص"];
+var NEXT=["أكّد الطلب","غلّف الطرد","ابعت لشركة التوصيل","علّم بلي تسلّم وخلّص"];
+var orders=[];
+try{orders=JSON.parse(localStorage.getItem("merchantDemoOrders")||"[]")}catch(e){orders=[]}
+var wilaya=document.getElementById("wilaya"),qty=document.getElementById("qty"),totalOut=document.getElementById("totalOut");
+function fee(){return +wilaya.options[wilaya.selectedIndex].dataset.fee}
+function fmt(n){return n.toLocaleString("fr-FR").replace(/,/g," ")}
+function total(){return PRICE*(+qty.value)+fee()}
+function paintTotal(){totalOut.textContent=fmt(total())+" دينار جزائري"}
+wilaya.onchange=paintTotal;qty.onchange=paintTotal;paintTotal();
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2600)}
+function save(){try{localStorage.setItem("merchantDemoOrders",JSON.stringify(orders))}catch(e){}}
+function render(){
+var box=document.getElementById("orders");
+document.getElementById("stOrders").textContent=orders.length;
+document.getElementById("stShip").textContent=orders.filter(function(o){return o.stage===3}).length;
+document.getElementById("stDone").textContent=orders.filter(function(o){return o.stage===4}).length;
+document.getElementById("stMoney").textContent=fmt(orders.filter(function(o){return o.stage===4}).reduce(function(s,o){return s+o.total},0));
+if(!orders.length){box.innerHTML='<div class="empty">ما كاش طلبات دروك<br>اطلب من صفحة المنتج وشوف الطلب يوصل هنا</div>';return}
+box.innerHTML=orders.map(function(o,i){
+var steps=STAGES.map(function(s,j){return '<div class="step'+(j<=o.stage?" on":"")+'"><i></i>'+s+"</div>"}).join("");
+var btn=o.stage<4?'<button class="advance" data-i="'+i+'">'+NEXT[o.stage]+"</button>":'<button class="advance" disabled>كمل الطلب والزبون خلّص عند الاستلام</button>';
+return '<div class="order"><div class="top"><span class="id">طلب '+o.id+"</span>"+
+'<span class="status'+(o.stage===4?" done":"")+'">'+STAGES[o.stage]+"</span></div>"+
+"<small>"+o.name+" — "+o.wilaya+" — "+o.commune+"</small>"+
+"<small>حقيبة ظهر عصرية × "+o.qty+" — المجموع "+fmt(o.total)+" دينار جزائري</small>"+
+'<div class="steps">'+steps+"</div>"+btn+"</div>";
+}).join("");
+Array.prototype.forEach.call(box.querySelectorAll(".advance[data-i]"),function(b){
+b.onclick=function(){
+var o=orders[+b.dataset.i];o.stage++;save();render();
+toast(o.stage===4?"الطلب تسلّم والزبون خلّص عند الاستلام":"الطلب "+o.id+" ولّى: "+STAGES[o.stage]);
+};
+});
+}
+document.getElementById("orderForm").onsubmit=function(e){
+e.preventDefault();
+var name=document.getElementById("name").value.trim()||"زبون تجريبي";
+var commune=document.getElementById("commune").value.trim()||"بلدية تجريبية";
+var id="#"+(1001+orders.length);
+orders.unshift({id:id,name:name,wilaya:wilaya.value,commune:commune,qty:+qty.value,total:total(),stage:0});
+save();render();
+toast("وصل طلب جديد للتاجر "+id);
+document.getElementById("orders").scrollIntoView({behavior:"smooth",block:"center"});
+};
+render();
+</script>
+</body>
+</html>
