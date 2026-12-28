@@ -249,6 +249,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
 .shoot-bar{height:10px;border-radius:99px;background:rgba(232,196,118,.15);overflow:hidden;margin:20px 0 10px}
 .shoot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b98a3e,#e8c476);border-radius:99px;transition:width .3s}
 .shoot-count{font-weight:900;color:var(--gold2);margin:0 0 16px}
+.guide-q{margin:0 0 22px}
+.guide-q h3{margin:0 0 12px;font-size:1.08rem;font-weight:900;color:var(--gold2)}
+.guide-result{margin-top:6px;border:1px solid rgba(94,227,154,.45);border-radius:18px;padding:20px;background:rgba(34,180,94,.07)}
+.guide-result .gr-k{color:#5ee39a;font-weight:900;margin:0 0 4px}
+.guide-result h3{margin:0 0 6px;font-size:1.3rem;font-weight:900}
+.guide-result .gr-price{font-size:1.25rem;font-weight:900;color:var(--gold2);margin:0 0 8px}
+.guide-result p{margin:0 0 8px;color:var(--cream)}
+.guide-result .gr-mat{color:var(--muted)}
 @media(max-width:700px){.est-grid{grid-template-columns:1fr}}
 @media(max-width:1020px){.tools{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
 @media(max-width:1020px){
@@ -637,6 +645,52 @@ footer{border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(0,0
 </section>
 
 
+<!-- GUIDE -->
+<section id="guide" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head center reveal">
+   <span class="kicker" data-i18n="guideKicker">مرشد الاختيار</span>
+   <h2 data-i18n="guideTitle">ما تعرفش منين تبدا؟ جاوب على ثلاثة أسئلة</h2>
+   <p data-i18n="guideLead">نقترحو عليك الخدمة اللي تناسب هدفك، بسومتها المكتوبة كما هي. ما يتسجل حتى شيء هنا.</p>
+  </div>
+  <div class="est reveal">
+   <div class="guide-q">
+    <h3 data-i18n="guideQ1">واش هو هدفك الأول؟</h3>
+    <div class="est-grid">
+     <label class="est-item"><input type="radio" class="guide-radio" name="gGoal" value="sell" data-key="guideGoalSell"><span class="nm" data-i18n="guideGoalSell">نبيع منتج ونستقبل الطلبات</span></label>
+     <label class="est-item"><input type="radio" class="guide-radio" name="gGoal" value="content" data-key="guideGoalContent"><span class="nm" data-i18n="guideGoalContent">محتوى جديد لصفحتي كل شهر</span></label>
+     <label class="est-item"><input type="radio" class="guide-radio" name="gGoal" value="brand" data-key="guideGoalBrand"><span class="nm" data-i18n="guideGoalBrand">شعار وهوية لعلامتي</span></label>
+     <label class="est-item"><input type="radio" class="guide-radio" name="gGoal" value="local" data-key="guideGoalLocal"><span class="nm" data-i18n="guideGoalLocal">الزبائن يلقاو محلي في البحث</span></label>
+    </div>
+   </div>
+   <div class="guide-q">
+    <h3 data-i18n="guideQ2">واش عندك واجد لمنتجك؟</h3>
+    <div class="est-grid">
+     <label class="est-item"><input type="radio" class="guide-radio" name="gMat" value="ready" data-key="guideMatReady"><span class="nm" data-i18n="guideMatReady">عندي صور ولا مقاطع واجدة</span></label>
+     <label class="est-item"><input type="radio" class="guide-radio" name="gMat" value="phone" data-key="guideMatPhone"><span class="nm" data-i18n="guideMatPhone">نقدر نصور بهاتفي</span></label>
+     <label class="est-item"><input type="radio" class="guide-radio" name="gMat" value="none" data-key="guideMatNone"><span class="nm" data-i18n="guideMatNone">ما عندي حتى شيء واجد</span></label>
+    </div>
+   </div>
+   <div class="guide-q">
+    <h3 data-i18n="guideQ3">كيفاش تحب تبدا؟</h3>
+    <div class="est-grid">
+     <label class="est-item"><input type="radio" class="guide-radio" name="gPace" value="small" data-key="guidePaceSmall"><span class="nm" data-i18n="guidePaceSmall">نبدا بحاجة وحدة ونشوف</span></label>
+     <label class="est-item"><input type="radio" class="guide-radio" name="gPace" value="monthly" data-key="guidePaceMonthly"><span class="nm" data-i18n="guidePaceMonthly">نحب خدمة تتكرر كل شهر</span></label>
+    </div>
+   </div>
+   <div class="guide-result" id="guideResult" hidden aria-live="polite">
+    <p class="gr-k" data-i18n="guideRecKicker">الاقتراح اللي يناسبك</p>
+    <h3 id="guideRecTitle"></h3>
+    <p class="gr-price" id="guideRecPrice"></p>
+    <p id="guideRecNote"></p>
+    <p class="gr-mat" id="guideMatNote"></p>
+   </div>
+   <p class="hint" data-i18n="guideHint">الاقتراح بداية برك، ماشي التزام. تشوف عينة قبل ما تخلص، وبلا كلمة سر، والسومة النهائية نتفقو عليها قبل ما نبداو.</p>
+   <button class="btn btn-wa" id="guideCta" type="button" disabled style="min-height:56px;width:100%"><span data-i18n="guideCta">ابعت اختياري في واتساب</span></button>
+  </div>
+ </div>
+</section>
+
 <!-- ESTIMATOR -->
 <section id="estimator" style="padding-top:0">
  <div class="wrap">
@@ -868,7 +922,7 @@ briefSend:"Envoyer le brief sur WhatsApp",
 briefHint:"Vous voyez un échantillon avant de payer, sans mot de passe. Vous connaissez le prix avant que nous commencions.",
 estKicker:"Calculateur de formule",estTitle:"Choisissez ce qu\u2019il vous faut, voyez le total avant de nous contacter",estLead:"Cochez les services souhaités. Le total se calcule ici, dans votre navigateur, sans rien enregistrer.",est1:"Vidéo publicitaire 30 secondes",est2:"Page de commande paiement à la livraison",est3:"Création de logo complète",est4:"Connexion d\u2019une société de livraison à votre page",est5:"Contenu mensuel, 8 publications",est6:"Publicité sponsorisée, notre service",est7:"Présence de votre commerce sur les cartes de recherche",estOnce:"Total, une seule fois",estMonthly:"Total, chaque mois",estBundle:"Vous avez la formule page + vidéo : 3 000 dinars algériens pour les deux, déjà comptée dans le total",estHint:"Le budget de la publicité sponsorisée reste à votre charge, séparément. Échantillon avant paiement, sans mot de passe, et le total final se convient avant de commencer.",estCta:"Envoyer mon choix sur WhatsApp",estMsg:function(list,once,monthly){return "Bonjour, voici mon choix sur NEXORA Studio :\n"+list+"\nTotal une seule fois : "+once+" dinars algériens"+(monthly?"\nTotal chaque mois : "+monthly+" dinars algériens":"");},
 shootKicker:"Guide de tournage",shootTitle:"Filmez votre produit avec votre téléphone, le montage est pour nous",shootLead:"Cochez ce que vous avez préparé. De courtes vidéos claires suffisent pour un bel échantillon, et rien n'est enregistré ici.",sh1:"Une vidéo proche du produit, de 3 à 5 secondes, téléphone stable",sh2:"Une vidéo avec le produit en main ou en usage, qui montre sa vraie taille",sh3:"Une vidéo des détails : matière, couture ou finition",sh4:"Filmer face à la lumière du jour, sans flash ni ombre sur le produit",sh5:"Les couleurs et les tailles disponibles, écrites telles quelles",sh6:"Votre prix de vente et le nom de votre marque si vous en avez une",shootHint:"Vous n'avez pas tout ? Envoyez seulement ce qui est prêt, nous vous dirons ce qui manque. Échantillon avant paiement, sans mot de passe.",shootCta:"Envoyer ce qui est prêt sur WhatsApp",shootMsg:function(list){return "Bonjour, voici ce que j'ai préparé pour mon échantillon :\n"+list;},
-briefMsg:function(n,sv,p){return "Bonjour, je veux un échantillon."+(n?"\nNom : "+n:"")+"\nService : "+sv+(p?"\nProduit et besoin : "+p:"");}};
+guideKicker:"Guide de choix",guideTitle:"Vous ne savez pas par où commencer ? Répondez à trois questions",guideLead:"Nous vous proposons le service qui correspond à votre objectif, au prix affiché tel quel. Rien n'est enregistré ici.",guideQ1:"Quel est votre objectif premier ?",guideGoalSell:"Vendre un produit et recevoir des commandes",guideGoalContent:"Du contenu nouveau pour ma page chaque mois",guideGoalBrand:"Un logo et une identité pour ma marque",guideGoalLocal:"Que les clients trouvent mon commerce dans la recherche",guideQ2:"Qu'avez-vous déjà de prêt pour votre produit ?",guideMatReady:"J'ai des photos ou des vidéos prêtes",guideMatPhone:"Je peux filmer avec mon téléphone",guideMatNone:"Je n'ai encore rien de prêt",guideQ3:"Comment voulez-vous commencer ?",guidePaceSmall:"Commencer par une seule chose et voir",guidePaceMonthly:"Un service qui se répète chaque mois",guideRecKicker:"La proposition qui vous convient",guideHint:"Cette proposition est un point de départ, pas un engagement. Échantillon avant paiement, sans mot de passe, et le prix final se convient avant de commencer.",guideCta:"Envoyer mon choix sur WhatsApp",briefMsg:function(n,sv,p){return "Bonjour, je veux un échantillon."+(n?"\nNom : "+n:"")+"\nService : "+sv+(p?"\nProduit et besoin : "+p:"");}};
 var EN={
 skip:"Skip to content",navServices:"Services",navPlans:"Plans",navHow:"How it works",navFaq:"Questions",navCta:"Ask for a sample",
 eyebrow:"Advertising and content studio in Algeria",
@@ -946,7 +1000,7 @@ briefSend:"Send the brief on WhatsApp",
 briefHint:"You see a sample before you pay, with no password. You know the price before we start.",
 estKicker:"Package calculator",estTitle:"Pick what you need, see the total before you contact us",estLead:"Tick the services you want. The total is worked out here in your browser, with nothing stored.",est1:"Ad video, 30 seconds",est2:"Cash-on-delivery order page",est3:"Complete logo design",est4:"One delivery company connected to your page",est5:"Monthly content, 8 posts",est6:"Sponsored advertising, our fee",est7:"Your shop on search maps",estOnce:"Total, one time",estMonthly:"Total, every month",estBundle:"You have the page + video pack: 3,000 Algerian dinars for both, already counted in the total",estHint:"The sponsored ad budget stays yours, kept separate. Sample before payment, no password, and the final total is agreed before we start.",estCta:"Send my choice on WhatsApp",estMsg:function(list,once,monthly){return "Hello, here is my choice on NEXORA Studio:\n"+list+"\nOne-time total: "+once+" Algerian dinars"+(monthly?"\nMonthly total: "+monthly+" Algerian dinars":"");},
 shootKicker:"Filming guide",shootTitle:"Film your product with your phone, we handle the edit",shootLead:"Tick what you have ready. Short, clear clips are enough for a beautiful sample, and nothing is stored here.",sh1:"A close clip of the product, 3 to 5 seconds, phone held steady",sh2:"A clip with the product in hand or in use, showing its real size",sh3:"A clip of the details: fabric, stitching or the final finish",sh4:"Film facing daylight, with no flash and no shadow on the product",sh5:"The available colours and sizes, written exactly as they are",sh6:"Your selling price and your brand name if you have one",shootHint:"Do not have everything? Send only what is ready and we will tell you what is missing. Sample before payment, no password.",shootCta:"Send what is ready on WhatsApp",shootMsg:function(list){return "Hello, here is what I have ready for my sample:\n"+list;},
-briefMsg:function(n,sv,p){return "Hello, I want a sample."+(n?"\nName: "+n:"")+"\nService: "+sv+(p?"\nProduct and need: "+p:"");}};
+guideKicker:"Choice guide",guideTitle:"Not sure where to start? Answer three questions",guideLead:"We suggest the service that fits your goal, at the price shown exactly as written. Nothing is stored here.",guideQ1:"What is your first goal?",guideGoalSell:"Sell a product and receive orders",guideGoalContent:"New content for my page every month",guideGoalBrand:"A logo and identity for my brand",guideGoalLocal:"Customers finding my shop in search",guideQ2:"What do you already have ready for your product?",guideMatReady:"I have photos or clips ready",guideMatPhone:"I can film with my phone",guideMatNone:"I have nothing ready yet",guideQ3:"How do you want to start?",guidePaceSmall:"Start with one thing and see",guidePaceMonthly:"A service that repeats every month",guideRecKicker:"The suggestion that fits you",guideHint:"This suggestion is a starting point, not a commitment. Sample before payment, no password, and the final price is agreed before we start.",guideCta:"Send my choice on WhatsApp",briefMsg:function(n,sv,p){return "Hello, I want a sample."+(n?"\nName: "+n:"")+"\nService: "+sv+(p?"\nProduct and need: "+p:"");}};
 var DICT={fr:FR,en:EN};
 var CUR_LANG="ar";
 var AR_MSG=function(n,sv,p){return "سلام، نحب نطلب عينة."+(n?"\nالاسم: "+n:"")+"\nالخدمة: "+sv+(p?"\nالمنتج والحاجة: "+p:"");};
@@ -973,6 +1027,7 @@ function setLang(lang){
   a.href=WA+"?text="+encodeURIComponent(WA_MSG[lang](name));});
  if(window.__estRender)window.__estRender();
  if(window.__shootRender)window.__shootRender();
+ if(window.__guideRender)window.__guideRender();
  try{localStorage.setItem("nexora-studio-lang",lang);}catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(function(b){
@@ -1053,6 +1108,78 @@ document.getElementById("shootCta").addEventListener("click",function(){
  window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
 });
 window.__shootRender();
+/* choice guide */
+var GUIDE_REC={
+ar:{
+ sellSmall:["صفحة طلب + فيديو إعلاني","3,000 دينار جزائري، مرة وحدة","الصفحة تستقبل الطلبات والفيديو يجيب الزبائن، وهي أحسن بداية للبيع عند الاستلام."],
+ sellMonthly:["صفحة طلب + فيديو، ومن بعد محتوى شهري","3,000 دينار جزائري مرة وحدة، و6,000 دينار جزائري كل شهر","تبدا بصفحة الطلب والفيديو، والمحتوى الشهري يخلي صفحتك حية بلا ما تتعب كل نهار."],
+ contentSmall:["فيديو إعلاني 30 ثانية","2,500 دينار جزائري، مرة وحدة","تبدا بفيديو واحد، تشوف العينة والمستوى، ومن بعد تقرر على المحتوى الشهري."],
+ contentMonthly:["محتوى شهري، 8 منشورات","6,000 دينار جزائري كل شهر","فيديوهات وتصاميم جاهزة للنشر كل شهر، بأفكار جديدة ماشي مكررة، وبلا التزام طويل."],
+ brandSmall:["تصميم شعار كامل","2,500 دينار جزائري، مرة وحدة","شعار نظيف يليق بعلامتك ويخدم في الصفحة والعلبة وواجهة المحل، وتشوف عينة قبل ما تخلص."],
+ brandMonthly:["شعار كامل، ومن بعد محتوى شهري","2,500 دينار جزائري مرة وحدة، و6,000 دينار جزائري كل شهر","نبداو بالشعار باش تثبت هويتك، والمحتوى الشهري يبني حضورك بنفس الهوية."],
+ localSmall:["حضور محلك في خرائط البحث","12,000 دينار جزائري، مرة وحدة","ملف نشاط تجاري كامل بصور وساعات عمل ووصف واضح، باش اللي يحوس في مدينتك يلقاك."],
+ localMonthly:["حضور في خرائط البحث + محتوى شهري","12,000 دينار جزائري مرة وحدة، و6,000 دينار جزائري كل شهر","الملف يخلي الزبائن يلقاوك، والمحتوى الشهري يخليهم يثقو فيك ويتواصلو."]},
+fr:{
+ sellSmall:["Page de commande + vidéo publicitaire","3 000 dinars algériens, une seule fois","La page reçoit les commandes et la vidéo attire les clients : le meilleur départ pour la vente à la livraison."],
+ sellMonthly:["Page de commande + vidéo, puis contenu mensuel","3 000 dinars algériens une fois, et 6 000 dinars algériens par mois","Vous commencez par la page et la vidéo, et le contenu mensuel garde votre page vivante sans effort quotidien."],
+ contentSmall:["Vidéo publicitaire de 30 secondes","2 500 dinars algériens, une seule fois","Vous commencez par une vidéo, vous voyez l'échantillon et le niveau, puis vous décidez pour le contenu mensuel."],
+ contentMonthly:["Contenu mensuel, 8 publications","6 000 dinars algériens par mois","Des vidéos et des visuels prêts à publier chaque mois, avec des idées nouvelles, sans engagement long."],
+ brandSmall:["Création de logo complète","2 500 dinars algériens, une seule fois","Un logo propre, à la hauteur de votre marque, pour la page, l'emballage et la devanture. Échantillon avant paiement."],
+ brandMonthly:["Logo complet, puis contenu mensuel","2 500 dinars algériens une fois, et 6 000 dinars algériens par mois","Nous commençons par le logo pour fixer votre identité, et le contenu mensuel construit votre présence avec la même identité."],
+ localSmall:["Présence de votre commerce sur les cartes de recherche","12 000 dinars algériens, une seule fois","Une fiche d'établissement complète avec photos, horaires et description claire, pour que votre ville vous trouve."],
+ localMonthly:["Présence sur les cartes + contenu mensuel","12 000 dinars algériens une fois, et 6 000 dinars algériens par mois","La fiche permet aux clients de vous trouver, et le contenu mensuel leur donne confiance pour vous contacter."]},
+en:{
+ sellSmall:["Order page + ad video","3,000 Algerian dinars, one time","The page receives orders and the video brings customers: the best start for cash-on-delivery selling."],
+ sellMonthly:["Order page + video, then monthly content","3,000 Algerian dinars once, and 6,000 Algerian dinars per month","You start with the order page and video, and monthly content keeps your page alive without daily effort."],
+ contentSmall:["30-second ad video","2,500 Algerian dinars, one time","You start with one video, see the sample and the level, then decide about monthly content."],
+ contentMonthly:["Monthly content, 8 posts","6,000 Algerian dinars per month","Videos and visuals ready to publish every month, with fresh ideas, and no long commitment."],
+ brandSmall:["Complete logo design","2,500 Algerian dinars, one time","A clean logo worthy of your brand, for your page, packaging and shopfront. Sample before payment."],
+ brandMonthly:["Complete logo, then monthly content","2,500 Algerian dinars once, and 6,000 Algerian dinars per month","We start with the logo to fix your identity, and monthly content builds your presence with the same identity."],
+ localSmall:["Your shop presence on search maps","12,000 Algerian dinars, one time","A complete business profile with photos, opening hours and a clear description, so your city finds you."],
+ localMonthly:["Search-maps presence + monthly content","12,000 Algerian dinars once, and 6,000 Algerian dinars per month","The profile helps customers find you, and monthly content gives them the trust to contact you."]}};
+var GUIDE_MAT={
+ar:{ready:"عندك المادة واجدة: ابعثها في واتساب ونبداو بيها العينة.",
+ phone:"تصور بهاتفك يكفي: شوف دليل التصوير تحت، مقاطع من 3 حتى 5 ثواني برك.",
+ none:"ما عندك والو؟ ماشي مشكل: قولنا واش تبيع ونقولولك أبسط حاجة تحضرها بهاتفك."},
+fr:{ready:"Votre matière est prête : envoyez-la sur WhatsApp et nous commençons l'échantillon avec.",
+ phone:"Filmer avec votre téléphone suffit : voyez le guide de tournage plus bas, des vidéos de 3 à 5 secondes seulement.",
+ none:"Rien de prêt ? Aucun problème : dites-nous ce que vous vendez et nous vous dirons le plus simple à préparer avec votre téléphone."},
+en:{ready:"Your material is ready: send it on WhatsApp and we start the sample with it.",
+ phone:"Filming with your phone is enough: see the filming guide below, clips of 3 to 5 seconds only.",
+ none:"Nothing ready? No problem: tell us what you sell and we will tell you the simplest thing to prepare with your phone."}};
+var GUIDE_MSG={
+ar:function(a,rec){return "سلام، جاوبت على مرشد الاختيار في NEXORA Studio:\n"+a+"\nالاقتراح: "+rec;},
+fr:function(a,rec){return "Bonjour, j'ai répondu au guide de choix sur NEXORA Studio :\n"+a+"\nProposition : "+rec;},
+en:function(a,rec){return "Hello, I answered the choice guide on NEXORA Studio:\n"+a+"\nSuggestion: "+rec;}};
+function guidePicked(name){
+ var el=document.querySelector('input[name="'+name+'"]:checked');
+ return el?{value:el.value,key:el.getAttribute("data-key")}:null;
+}
+window.__guideRender=function(){
+ var goal=guidePicked("gGoal"),mat=guidePicked("gMat"),pace=guidePicked("gPace");
+ var box=document.getElementById("guideResult"),cta=document.getElementById("guideCta");
+ if(!goal||!mat||!pace){box.hidden=true;cta.disabled=true;return;}
+ var recKey=goal.value+(pace.value==="monthly"?"Monthly":"Small");
+ var rec=GUIDE_REC[CUR_LANG][recKey];
+ document.getElementById("guideRecTitle").textContent=rec[0];
+ document.getElementById("guideRecPrice").textContent=rec[1];
+ document.getElementById("guideRecNote").textContent=rec[2];
+ document.getElementById("guideMatNote").textContent=GUIDE_MAT[CUR_LANG][mat.value];
+ box.hidden=false;cta.disabled=false;
+};
+document.querySelectorAll(".guide-radio").forEach(function(r){
+ r.addEventListener("change",window.__guideRender);});
+document.getElementById("guideCta").addEventListener("click",function(){
+ var goal=guidePicked("gGoal"),mat=guidePicked("gMat"),pace=guidePicked("gPace");
+ if(!goal||!mat||!pace)return;
+ var d=dictFor(CUR_LANG);
+ var label=function(k){return (d[k]!=null)?String(d[k]).replace(/<[^>]*>/g,""):k;};
+ var answers="- "+label(goal.key)+"\n- "+label(mat.key)+"\n- "+label(pace.key);
+ var rec=GUIDE_REC[CUR_LANG][goal.value+(pace.value==="monthly"?"Monthly":"Small")];
+ var msg=GUIDE_MSG[CUR_LANG](answers,rec[0]+" ("+rec[1]+")");
+ window.open(WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+window.__guideRender();
 /* marquee */
 var words=["AD VIDEOS","ORDER PAGES","LOGOS","MONTHLY CONTENT","SPONSORED ADS","BRAND DESIGN","NEWS PLATFORMS","DIGITAL PRODUCTS","FREE TOOLS"];
 var half=words.map(function(w){return "<span>"+w+" <b>◆</b></span>";}).join("");
