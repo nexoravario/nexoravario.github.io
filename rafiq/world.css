@@ -1,0 +1,8 @@
+.world-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.world-card{background:var(--card,#fff);border:1px solid var(--line,#e5ddcf);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(20,60,35,.07)}
+.world-card h3{margin:.2em 0 .4em}.world-card p{opacity:.85;line-height:1.7}
+.world-card label{display:block;margin:10px 0;font-weight:600}.world-card input,.world-card select,.world-card textarea{width:100%;margin-top:5px;padding:11px;border-radius:12px;border:1px solid #cfc7b8;font:inherit;background:#fffdf8;color:#17231b}
+.world-out{white-space:pre-wrap;background:#f3f8f1;border:1px dashed #7aa583;border-radius:14px;padding:14px;margin-top:12px;line-height:1.8;min-height:44px}
+.world-bar{height:14px;background:#e8e2d4;border-radius:99px;overflow:hidden;margin:10px 0}.world-bar i{display:block;height:100%;background:linear-gradient(90deg,#1d7a43,#65b741);transition:width .4s}
+.id-card{border:3px solid #14532d;border-radius:18px;padding:16px;background:linear-gradient(135deg,#fffaf0,#eaf6ec);text-align:center}
+@media print{body *{visibility:hidden}.world-out,.world-out *{visibility:visible}.world-out{position:absolute;inset:0}}

@@ -2,10 +2,10 @@
 <html lang="ar-DZ" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14532d"><meta name="description" content="رفيق: تبني وإنقاذ وأكل وعلاج وتطوع وفهم سلوك القطط والكلاب في الجزائر">
+<meta name="theme-color" content="#14532d"><meta name="description" content="رفيق: تبني وإنقاذ ومحطات إطعام ذكية وعلاج وتطوع وفهم سلوك القطط والكلاب في الجزائر">
 <meta property="og:title" content="رفيق للحيوانات"><meta property="og:description" content="كل حيوان يستاهل فرصة آمنة"><meta property="og:type" content="website"><meta property="og:url" content="https://nexoravario.github.io/rafiq/">
 <link rel="canonical" href="https://nexoravario.github.io/rafiq/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css"><title>رفيق | التبني والإنقاذ والتطوع</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="world.css"><title>رفيق | التبني والإنقاذ والتطوع</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"رفيق","url":"https://nexoravario.github.io/rafiq/","inLanguage":["ar-DZ","fr-DZ","en"]}</script>
 </head><body>
 <a class="skip" href="#main" data-i18n="skip">تخطى للمحتوى</a>
@@ -17,7 +17,7 @@
 <button class="requests-btn" data-view="requests" data-i18n="myRequests">طلباتي</button></div></div></header>
 <main id="main">
 <section id="view-home" class="view active">
-<div class="hero"><div><span class="eyebrow" data-i18n="eyebrow">تبني • إنقاذ • أكل • علاج • تطوع • سلوك</span>
+<div class="hero"><div><span class="eyebrow" data-i18n="eyebrow">تبني • إنقاذ • محطات إطعام • علاج • تطوع • سلوك</span>
 <h1><span data-i18n="hero1">كل حيوان يستاهل</span> <span data-i18n="hero2">فرصة آمنة</span></h1><p data-i18n="heroP"></p>
 <div class="hero-actions"><button class="btn btn-primary" data-view="adoption" data-i18n="seeAnimals"></button><button class="btn btn-ghost" data-view="rescue" data-i18n="reportCase"></button><button class="btn btn-light" data-view="behaviour" data-i18n="behaviour"></button></div></div>
 <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="cloud"></div><div class="hill"></div><div class="hill two"></div><div class="hero-animals" id="heroAnimals"></div></div></div>
@@ -45,6 +45,15 @@
 <div class="split"><aside class="panel"><h3 data-i18n="foodRules"></h3><ul class="checks" id="foodChecks"></ul></aside>
 <div class="panel"><h3 data-i18n="offerFood"></h3><form data-save="food" id="foodForm"></form></div></div></section>
 
+<section id="view-stations" class="view"><div class="page-head"><span class="kicker" data-i18n="stationK"></span><h2 class="page-title" data-i18n="stationT"></h2><p class="lead" data-i18n="stationP"></p></div>
+<div class="station-hero"><div class="station-art" aria-hidden="true"><div class="solar-panel"></div><div class="station-box"><span>🐱</span><div class="food-level"><i></i></div></div><div class="sensor-dot"></div><div class="park-tree">🌳</div></div><div><h3 data-i18n="stationHowT"></h3><ul class="checks" id="stationChecks"></ul><div class="notice"><span>☀️</span><div><b data-i18n="stationMoneyB"></b> <span data-i18n="stationMoney"></span></div></div></div></div>
+<div class="section-head"><div><h2 data-i18n="stationMapT"></h2><p data-i18n="stationMapP"></p></div></div>
+<div class="toolbar station-toolbar"><label><span data-i18n="wilaya"></span><select id="stationWilaya"></select></label><label><span data-i18n="stationStatus"></span><select id="stationStatusFilter"><option value="" data-i18n="stationAllStatus"></option><option value="full" data-i18n="stationFull"></option><option value="low" data-i18n="stationLow"></option><option value="empty" data-i18n="stationEmpty"></option><option value="proposed" data-i18n="stationProposed"></option></select></label></div>
+<div class="station-map" id="stationMap" role="img" aria-label="Rafiq stations map"></div><div id="stationList" class="grid" style="margin-top:16px"></div>
+<div class="grid station-forms"><div class="panel"><h3 data-i18n="stationReportT"></h3><form data-save="station-empty" id="stationReportForm"></form></div>
+<div class="panel"><h3 data-i18n="stationRefillT"></h3><form data-save="station-refill" id="stationRefillForm"></form></div>
+<div class="panel"><h3 data-i18n="stationProposeT"></h3><form data-save="station-proposal" id="stationProposeForm"></form></div></div></section>
+
 <section id="view-treatment" class="view"><div class="page-head"><span class="kicker" data-i18n="treatmentK"></span><h2 class="page-title" data-i18n="treatmentT"></h2><p class="lead" data-i18n="treatmentP"></p></div>
 <div id="treatmentGrid" class="grid" style="margin-top:22px"></div><div class="notice"><span>🩺</span><div><b data-i18n="noDiagnoseB"></b> <span data-i18n="noDiagnose"></span></div></div></section>
 
@@ -65,4 +74,4 @@
 <dialog id="actionDialog"><div class="modal"><div class="modal-head"><div><h3 id="dialogTitle"></h3><p id="dialogText"></p></div><button class="close" id="dialogClose" aria-label="Close">×</button></div>
 <form id="dialogForm"></form></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="app.js" defer></script></body></html>
+<script src="app.js" defer></script><script src="world.js" defer></script></body></html>
