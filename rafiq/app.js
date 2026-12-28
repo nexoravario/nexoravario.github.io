@@ -49,7 +49,7 @@ $('#howGrid').innerHTML=howData[lang].map((s,i)=>`<article class="step"><span cl
 $('#rescueChecks').innerHTML=checks.rescue[lang].map(x=>`<li>${x}</li>`).join('');
 $('#foodChecks').innerHTML=checks.food[lang].map(x=>`<li>${x}</li>`).join('');
 $('#roleChecks').innerHTML=checks.roles[lang].map(x=>`<li>${x}</li>`).join('');
-const nav=[['home','⌂',{ar:'الرئيسية',fr:'Accueil',en:'Home'}],['adoption','♡',{ar:'التبني',fr:'Adoption',en:'Adopt'}],['rescue','＋',{ar:'الإنقاذ',fr:'Sauvetage',en:'Rescue'}],['food','🥣',{ar:'الأكل',fr:'Nourriture',en:'Food'}],['behaviour','🐾',{ar:'السلوك',fr:'Comportement',en:'Behaviour'}],['volunteers','🤝',{ar:'التطوع',fr:'Bénévolat',en:'Volunteer'}]];
+const nav=[['home','⌂',{ar:'الرئيسية',fr:'Accueil',en:'Home'}],['adoption','♡',{ar:'التبني',fr:'Adoption',en:'Adopt'}],['rescue','＋',{ar:'الإنقاذ',fr:'Sauvetage',en:'Rescue'}],['food','🥣',{ar:'الأكل',fr:'Nourriture',en:'Food'}],['stations','☀️',{ar:'المحطات',fr:'Stations',en:'Stations'}],['behaviour','🐾',{ar:'السلوك',fr:'Comportement',en:'Behaviour'}],['volunteers','🤝',{ar:'التطوع',fr:'Bénévolat',en:'Volunteer'}]];
 $('#bottomNav').innerHTML=nav.map(n=>`<button data-view="${n[0]}"><span>${n[1]}</span>${n[2][lang]}</button>`).join('');
 wilayaOptions($('#animalWilaya'));wilayaOptions($('#stationWilaya'));$('#stationChecks').innerHTML=checks.station[lang].map(x=>`<li>${x}</li>`).join('');renderForms();renderStations();renderTriage();renderAnimals();renderFoodTreatment();renderBehaviour();updateNet();bindViews();
 }
