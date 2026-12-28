@@ -1,0 +1,14 @@
+/* Rafiq lost/found poster */
+.lf-panel{margin:18px 0}
+.lf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.lf-field{display:grid;gap:6px;font-weight:600}
+.lf-field input,.lf-field select{min-height:48px;padding:10px 12px;border:1px solid var(--border,#cbd5c9);border-radius:12px;font:inherit;background:var(--surface,#fff);color:inherit;width:100%;box-sizing:border-box}
+.lf-field input:focus-visible,.lf-field select:focus-visible,.lf-actions button:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.lf-poster{display:flex;gap:14px;align-items:flex-start;border:2px dashed #1e7a3c;border-radius:16px;padding:16px;background:var(--surface,#fff);overflow-wrap:anywhere}
+.lf-paw{font-size:44px;line-height:1;flex:0 0 auto}
+.lf-poster pre{margin:0;font:inherit;white-space:pre-wrap;line-height:1.8;min-width:0}
+.lf-empty{font-weight:600;color:#8a5a00}
+.lf-warn{border-radius:12px;background:#fdf3e3;padding:12px 14px;line-height:1.7}
+.lf-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lf-msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+@media(max-width:640px){.lf-grid{grid-template-columns:1fr}.lf-actions button{flex:1}.lf-poster{flex-direction:column}}
