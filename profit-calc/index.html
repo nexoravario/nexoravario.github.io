@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة ربح التاجر | NexoraVario</title>
+<meta name="description" content="أداة مجانية تحسب ربح البيع عند الاستلام بعد التوصيل والإعلان والرجوع">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0b0b0f;color:#f5efe0;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;border:1px solid #c9a227;color:#e8c85a;border-radius:999px;padding:2px 14px;font-size:14px}
+h1{font-size:32px;line-height:1.35;margin:14px 0 6px;color:#fff}
+.sub{color:#cfc7ae;margin:0 0 20px}
+.card{background:#15151d;border:1px solid #2b2b38;border-radius:18px;padding:18px;margin:14px 0}
+label{display:block;font-weight:700;margin:14px 0 6px;color:#fff}
+.hint{font-size:13px;color:#a99f83;font-weight:400}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a3a4a;background:#0f0f16;color:#fff;font-size:18px}
+input:focus{outline:2px solid #c9a227;border-color:#c9a227}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
+.result{font-size:20px}
+.big{font-size:34px;font-weight:800;color:#e8c85a;line-height:1.4}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #262633}
+.row b{color:#fff;white-space:nowrap}
+.ok{color:#7ee2a0}.bad{color:#ff8f8f}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#c9a227;color:#141005;font-size:17px;font-weight:800;cursor:pointer;margin-top:14px}
+button:active{transform:scale(.99)}
+.note{font-size:14px;color:#a99f83}
+a{color:#e8c85a}
+.cta{text-align:center}
+.cta .price{font-size:22px;font-weight:800;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">أداة مجانية من NexoraVario</span>
+<h1>حاسبة ربح التاجر</h1>
+<p class="sub">احسب ربحك الحقيقي في البيع عند الاستلام بعد ما تنقص ثمن السلعة والإعلان وخسارة الرجوع. الحساب يبقى في هاتفك وما يتبعت حتى بلاصة.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="buy">ثمن شراء السلعة <span class="hint">دينار جزائري</span></label><input id="buy" type="number" inputmode="numeric" min="0" value="1800"></div>
+<div><label for="sell">ثمن البيع <span class="hint">دينار جزائري</span></label><input id="sell" type="number" inputmode="numeric" min="0" value="3500"></div>
+<div><label for="delivery">ثمن التوصيل <span class="hint">دينار جزائري</span></label><input id="delivery" type="number" inputmode="numeric" min="0" value="600"></div>
+<div><label for="ad">ثمن الإعلان لكل طلبية <span class="hint">دينار جزائري</span></label><input id="ad" type="number" inputmode="numeric" min="0" value="300"></div>
+<div><label for="ret">نسبة الرجوع <span class="hint">بالمئة</span></label><input id="ret" type="number" inputmode="numeric" min="0" max="100" value="20"></div>
+<div><label for="orders">عدد الطلبيات في اليوم</label><input id="orders" type="number" inputmode="numeric" min="0" value="10"></div>
+</div>
+<p class="note">التوصيل هنا يخلصو الزبون كي توصلو السلعة. كي ترجع الطلبية التاجر يخسر ثمن التوصيل والسلعة ترجع للمخزون.</p>
+</div>
+
+<div class="card result" aria-live="polite">
+<div>الربح الصافي في اليوم</div>
+<div class="big" id="profitDay">-</div>
+<div id="verdict"></div>
+<div class="row"><span>الربح في كل طلبية توصل وتتخلص</span><b id="profitDelivered">-</b></div>
+<div class="row"><span>الربح في كل طلبية تدخل</span><b id="profitOrder">-</b></div>
+<div class="row"><span>أقل ثمن بيع بلا خسارة</span><b id="breakEven">-</b></div>
+<div class="row"><span>الطلبيات اللي توصل في اليوم</span><b id="delivered">-</b></div>
+<button id="copy" type="button">انسخ النتيجة</button>
+<p class="note" id="copied"></p>
+</div>
+
+<div class="card cta">
+<p class="price">صفحة هبوط بيع عند الاستلام بـ 3,000 دينار جزائري</p>
+<p>تشوف عينة قبل ما تخلص وما تعطي حتى كلمة سر. الطلبيات توصلك في واتساب تاعك.</p>
+<p><a href="https://nexoravario.github.io/studio.html">شوف خدمات NexoraVario</a> &nbsp;|&nbsp; <a href="https://nexoravario.github.io/merchant-demo/">شوف عرض مكتب التاجر</a></p>
+</div>
+</div>
+<script>
+var ids=["buy","sell","delivery","ad","ret","orders"];
+function n(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
+function num(v){return Math.round(v).toLocaleString("fr-FR").replace(/[^0-9-]/g," ");}
+function fmt(v){return num(v)+" دينار جزائري";}
+function setMoney(id,v){document.getElementById(id).innerHTML="<span dir=\"ltr\">"+num(v)+"</span> دينار جزائري";}
+function calc(){
+  var buy=n("buy"),sell=n("sell"),delivery=n("delivery"),ad=n("ad"),orders=n("orders");
+  var ret=Math.min(n("ret"),100)/100;
+  var delivered=orders*(1-ret), returned=orders*ret;
+  var profit=delivered*(sell-buy)-orders*ad-returned*delivery;
+  var perDelivered=delivered>0?profit/delivered:0;
+  var perOrder=orders>0?profit/orders:0;
+  var breakEven=ret<1?buy+(ad+ret*delivery)/(1-ret):0;
+  setMoney("profitDay",profit);
+  document.getElementById("profitDay").className="big "+(profit>=0?"ok":"bad");
+  document.getElementById("verdict").textContent=profit>0?"راك رابح بهذي الأرقام. زيد راقب نسبة الرجوع وثمن الإعلان كل يوم.":(profit===0?"راك في نقطة التعادل. أي زيادة في الرجوع ولا الإعلان تدخلك في الخسارة.":"راك خاسر بهذي الأرقام. طلع ثمن البيع ولا نقص ثمن الشراء والإعلان والرجوع.");
+  setMoney("profitDelivered",perDelivered);
+  setMoney("profitOrder",perOrder);
+  if(ret<1){setMoney("breakEven",breakEven);}else{document.getElementById("breakEven").textContent="ما كانش بيع يوصل";}
+  document.getElementById("delivered").innerHTML="<span dir=\"ltr\">"+(Math.round(delivered*10)/10)+"</span> من <span dir=\"ltr\">"+orders+"</span>";
+  return {profit:profit,perDelivered:perDelivered,breakEven:breakEven,delivered:delivered,orders:orders};
+}
+ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+document.getElementById("copy").addEventListener("click",function(){
+  var r=calc();
+  var text="حساب الربح\nالربح الصافي في اليوم: "+fmt(r.profit)+"\nالربح في كل طلبية توصل: "+fmt(r.perDelivered)+"\nأقل ثمن بيع بلا خسارة: "+fmt(r.breakEven)+"\nالطلبيات اللي توصل: "+(Math.round(r.delivered*10)/10)+" من "+r.orders;
+  function done(){document.getElementById("copied").textContent="تنسخت النتيجة. الصقها وين تحب.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else{fallback();}
+  function fallback(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){document.getElementById("copied").textContent=text;}t.remove();}
+});
+calc();
+</script>
+</body>
+</html>
