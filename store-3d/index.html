@@ -63,9 +63,9 @@ footer a{color:#19d3c5}
 <main>
 <div class="hero">
 <div>
-<div class="kicker">نماذج أصلية جديدة وإضاءة واقعية</div>
+<div class="kicker">غرافيك سينمائي واقعي بست تقنيات</div>
 <h1>شوف الخدمة <span>تتحرك قدامك</span></h1>
-<p>ثلاثة نماذج أصلية: كاميرا الفيديو، هاتف صفحة الهبوط، وصندوق الباقة المطورة. اسحب للتدوير، قرص بإصبعين للتقريب، افتح الطبقات، وبدل اللون والخامة على ذوقك.</p>
+<p>ثلاثة نماذج أصلية: كاميرا الفيديو، هاتف صفحة الهبوط، وصندوق الباقة المطورة، في مشهد سينمائي: أعمدة مضيئة مكررة بلا ثقل، خامات واقعية فيها خدوش، أرضية مبللة تعكس الضوء، توهج لافتات، أشعة ضوء، وتدرج لوني كي الفيلم. اسحب للتدوير وقارن بالزر السينمائي.</p>
 <div class="controls" role="group" aria-label="اختيار النموذج">
 <button data-pack="video" class="on">كاميرا الفيديو</button>
 <button data-pack="landing" class="ghost">هاتف صفحة الهبوط</button>
@@ -76,6 +76,7 @@ footer a{color:#19d3c5}
 <button id="add">زيد للسلة</button>
 <button id="spin" class="ghost on">الدوران التلقائي</button>
 <button id="reset" class="ghost">رجع الكاميرا</button>
+<button id="cine" class="on">الوضع السينمائي</button>
 </div>
 <div class="panel">
 <h3>مهيئ اللون والخامة</h3>
@@ -125,12 +126,12 @@ footer a{color:#19d3c5}
 <section>
 <h2>واش تزاد في هذي النسخة</h2>
 <div class="feats">
-<div class="feat"><b>ثلاثة نماذج أصلية</b>كاميرا وهاتف وصندوق باقة، مبنية بالهندسة الإجرائية في المتصفح بلا صور جاهزة وبلا علامة مائية.</div>
-<div class="feat"><b>إضاءة فيزيائية PBR</b>انعكاس بيئة، لمعة معدن، خشونة سطح، توهج حواف، وانعكاس أرضية مع شبكة مضيئة.</div>
-<div class="feat"><b>لمس كامل</b>تدوير بالسحب، تقريب بالقرص بإصبعين، عجلة الفأرة، ولوحة المفاتيح.</div>
-<div class="feat"><b>حارس أداء</b>قياس الإطارات حي وتخفيف الدقة وحدو إذا ثقل الهاتف، مع احترام تقليل الحركة.</div>
-<div class="feat"><b>مهيئ حقيقي</b>ستة ألوان، معدن وخشونة بمنزلقات، وثلاث خامات جاهزة تنطبق على النموذج في الحين.</div>
-<div class="feat"><b>طبقات تنفتح</b>منزلق يفكك النموذج لقطعو ويبين قلبو المضيء، ويرجع يتسكر بسلاسة.</div>
+<div class="feat"><b>1 نسخ مكررة خفيفة</b>أكثر من 130 عمود ومبنى خلفي يترسمو بنسخة وحدة مكررة في رسمة وحدة، المشهد عامر والهاتف ما يثقلش.</div>
+<div class="feat"><b>2 خامات واقعية PBR</b>خدوش وملمس وخشونة تتغير على السطح وتتفاعل مع الضوء، ماشي لون مسطح.</div>
+<div class="feat"><b>3 أرضية مبللة تعكس</b>انعكاس النموذج على الأرضية مع خطوط ضوء مبللة كي الأسفلت بعد المطر.</div>
+<div class="feat"><b>4 توهج مضيء</b>القلب واللافتات والأجزاء المضيئة عندها هالة توهج بلا ما تغطي النص.</div>
+<div class="feat"><b>5 أشعة ضوء حجمية</b>مخاريط ضوء شفافة نازلة على المشهد مع ضباب خفيف يعطي العمق.</div>
+<div class="feat"><b>6 تدرج لوني سينمائي</b>ظلال مزرقة وإضاءة دافئة وتباين فيلم، وزر يقارن قبل وبعد في الحين.</div>
 </div>
 <p class="note" id="arNote" style="margin-top:16px"></p>
 </section>
@@ -151,7 +152,7 @@ NexoraVario — عينة قبل الدفع، بلا كلمة سر، والطلب
 
 <script>
 "use strict";
-/* ===== NexoraVario 3D v2 — original procedural models, WebGL2 PBR, no external assets ===== */
+/* ===== NexoraVario 3D v3 cinematic — instancing, procedural PBR, wet reflection, bloom glow, volumetric cones, film grading. Original, no external assets ===== */
 const packs={
  video:{name:"فيديو إعلاني",model:"كاميرا الفيديو",price:2500,accent:[1,.36,.54]},
  landing:{name:"صفحة هبوط COD",model:"هاتف صفحة الهبوط",price:3000,accent:[.1,.83,.77]},
@@ -162,7 +163,7 @@ const palette=[
  {n:"بنفسجي",c:[.55,.36,1]},{n:"أزرق",c:[.25,.5,1]},{n:"أخضر",c:[.3,.9,.45]}
 ];
 const state={pack:"video",accent:packs.video.accent.slice(),metal:.45,rough:.3,explode:0,explodeT:0,
- yaw:.6,pitch:.18,dist:8.6,spin:!matchMedia("(prefers-reduced-motion: reduce)").matches,pop:1,cart:[]};
+ yaw:.6,pitch:.18,dist:8.6,spin:!matchMedia("(prefers-reduced-motion: reduce)").matches,pop:1,cart:[],cine:1};
 
 /* ---------- geometry builders (positions+normals+indices) ---------- */
 function xform(g,m){ // m: [xx,xy,xz, yx,yy,yz, zx,zy,zz, tx,ty,tz]
@@ -292,33 +293,64 @@ out vec3 N; out vec3 W;
 void main(){ vec3 p=pos+off; p.y*=mirror; W=p; N=nm*nor; N.y*=mirror; gl_Position=mvp*vec4(p,1.); }`;
 const FS=`#version 300 es
 precision highp float; in vec3 N; in vec3 W; out vec4 frag;
-uniform vec3 base; uniform vec3 cam; uniform float rough,metal,emissive,alpha;
+uniform vec3 base; uniform vec3 cam; uniform float rough,metal,emissive,alpha,cine,time;
+uniform vec2 res;
+float hash(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
+float noise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
+ return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
 vec3 env(vec3 d){ float h=d.y*.5+.5;
  return mix(vec3(.05,.08,.16),vec3(.35,.55,.75),pow(h,1.6))
       + vec3(1.,.82,.5)*pow(max(dot(d,normalize(vec3(-.6,.8,.45))),0.),24.)*1.6
       + vec3(.1,.9,.85)*pow(max(dot(d,normalize(vec3(.85,.15,-.5))),0.),10.)*.55; }
 void main(){
- vec3 n=normalize(gl_FrontFacing?N:-N), v=normalize(cam-W), h=normalize(v+normalize(vec3(-.6,.9,.55)));
+ /* procedural PBR detail: scratches, grain, roughness variation */
+ float grain=noise(W*14.), grain2=noise(W*46.);
+ float scratch=smoothstep(.92,1.,sin((W.x+W.y*2.7)*90.+noise(W*6.)*7.));
+ float roughE=clamp(rough+(grain-.5)*.38*cine+scratch*.25*cine,.03,1.);
+ vec3 alb=base*(1.-cine*.16*(1.-grain))*(1.-scratch*.18*cine);
+ vec3 n=normalize(gl_FrontFacing?N:-N);
+ n=normalize(n+cine*.07*vec3(sin(W.y*42.),sin(W.x*37.),sin(W.z*39.))*(0.4+roughE));
+ vec3 v=normalize(cam-W), h=normalize(v+normalize(vec3(-.6,.9,.55)));
  float ndv=max(dot(n,v),0.), ndl=max(dot(n,normalize(vec3(-.6,.9,.55))),0.);
- float a=max(rough*rough,.02), a2=a*a;
+ float a=max(roughE*roughE,.02), a2=a*a;
  float d=a2/(3.14159*pow(max(dot(n,h),0.)*max(dot(n,h),0.)*(a2-1.)+1.,2.));
- vec3 f0=mix(vec3(.04),base,metal);
+ vec3 f0=mix(vec3(.04),alb,metal);
  vec3 F=f0+(1.-f0)*pow(1.-ndv,5.);
- vec3 spec=d*F*ndl*2.2 + env(reflect(-v,n))*F*mix(1.,.25,rough);
- vec3 col=base*(1.-metal)*(.22+.95*ndl) + spec + base*emissive;
- col=col/(1.+col*.55); col=pow(col,vec3(.4545));
+ vec3 spec=d*F*ndl*2.2 + env(reflect(-v,n))*F*mix(1.,.25,roughE);
+ float fres=pow(1.-ndv,3.);
+ vec3 col=alb*(1.-metal)*(.22+.95*ndl) + spec + alb*emissive*(1.+.9*cine)
+        + alb*fres*emissive*1.4*cine;               /* emissive bloom rim */
+ /* volumetric fog depth */
+ float dist=length(cam-W);
+ col=mix(col,vec3(.07,.13,.2),cine*smoothstep(7.,17.,dist)*.45);
+ /* cinematic grading: ACES, teal shadows, warm highlights, vignette */
+ vec3 ec=col*.62; vec3 graded=ec*(2.51*ec+.03)/(ec*(2.43*ec+.59)+.14);
+ float lum=dot(graded,vec3(.299,.587,.114));
+ graded=mix(vec3(lum),graded,1.06);
+ graded+=vec3(-.015,.02,.045)*(1.-lum)+vec3(.045,.02,-.02)*lum;
+ vec2 q=gl_FragCoord.xy/max(res,vec2(1.))-.5;
+ graded*=1.-cine*.42*dot(q,q)*2.2;
+ col=mix(col/(1.+col*.55),graded,cine);
+ col=pow(max(col,0.),vec3(.4545));
  frag=vec4(col,alpha); }`;
 const GVS=`#version 300 es
 layout(location=0) in vec2 p; uniform mat4 mvp; out vec2 P;
 void main(){ P=p; gl_Position=mvp*vec4(p.x,-1.85,p.y,1.); }`;
 const GFS=`#version 300 es
-precision highp float; in vec2 P; out vec4 frag; uniform vec3 accent;
+precision highp float; in vec2 P; out vec4 frag; uniform vec3 accent; uniform float cine,time;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 void main(){ float r=length(P);
  vec2 g=abs(fract(P*1.4)-.5); float line=smoothstep(.48,.5,max(g.x,g.y));
  float fade=smoothstep(5.2,1.2,r);
  float shadow=smoothstep(2.1,.4,r)*.55;
- vec3 col=mix(vec3(.03,.05,.1),accent,line*.5);
- frag=vec4(col,(.16+line*.5)*fade+shadow); }`;
+ /* wet asphalt: puddle noise + stretched light streaks */
+ float puddle=smoothstep(.55,.85,hash(floor(P*2.3)));
+ float streak=pow(abs(sin(P.x*7.+hash(floor(P.yy*3.))*3.)),18.)*smoothstep(3.4,.4,abs(P.x));
+ vec3 col=mix(vec3(.025,.04,.085),accent,line*.5);
+ col+=accent*streak*.55*cine+vec3(1.,.82,.5)*streak*.18*cine;
+ col=mix(col,vec3(.05,.1,.16),puddle*.35*cine);
+ frag=vec4(col,(.16+line*.5)*fade+shadow+streak*.22*cine*fade); }`;
 const PVS=`#version 300 es
 layout(location=0) in vec3 pos; uniform mat4 mvp; uniform float t;
 void main(){ vec3 p=pos; p.y+=sin(t*.7+pos.x*2.1)*.14; gl_Position=mvp*vec4(p,1.);
@@ -327,13 +359,55 @@ const PFS=`#version 300 es
 precision highp float; out vec4 frag; uniform vec3 accent;
 void main(){ vec2 q=gl_PointCoord-.5; float a=smoothstep(.5,.05,length(q));
  frag=vec4(mix(accent,vec3(1.),.4),a*.75); }`;
+
+/* instanced backdrop: one geometry, 130+ instances, one draw call */
+const IVS=`#version 300 es
+layout(location=0) in vec3 pos; layout(location=1) in vec3 nor;
+layout(location=2) in vec3 ioff; layout(location=3) in vec3 iscale; layout(location=4) in vec3 icol;
+uniform mat4 mvp; out vec3 N; out vec3 W; out vec3 C;
+void main(){ vec3 p=pos*iscale+ioff; W=p; N=nor; C=icol; gl_Position=mvp*vec4(p,1.); }`;
+const IFS=`#version 300 es
+precision highp float; in vec3 N; in vec3 W; in vec3 C; out vec4 frag;
+uniform vec3 accent; uniform float cine;
+void main(){ vec3 n=normalize(N);
+ float ndl=max(dot(n,normalize(vec3(-.6,.9,.55))),0.);
+ /* lit windows on backdrop towers */
+ vec2 cell=floor(vec2((W.x+W.z)*7.0,W.y*7.0));
+ float win=step(.86,fract(sin(dot(cell,vec2(12.98,78.23)))*43758.5));
+ float side=step(.35,abs(n.z)+abs(n.x));
+ vec3 col=C*(.18+.55*ndl)+vec3(1.,.8,.45)*win*side*.7*cine+accent*win*side*.2*cine;
+ col=mix(col,vec3(.05,.09,.16),smoothstep(8.,14.,length(W.xz))*.5*cine);
+ col=pow(col/(1.+col*.5),vec3(.4545));
+ frag=vec4(col,1.); }`;
+/* volumetric light cones */
+const VVS=`#version 300 es
+layout(location=0) in vec3 pos; layout(location=1) in vec3 nor;
+uniform mat4 mvp; out vec3 P; out vec3 N;
+void main(){ P=pos; N=nor; gl_Position=mvp*vec4(pos,1.); }`;
+const VFS=`#version 300 es
+precision highp float; in vec3 P; in vec3 N; out vec4 frag;
+uniform vec3 tint; uniform float strength;
+void main(){ float h=clamp((P.y+2.2)/4.4,0.,1.);
+ float a=pow(h,1.7)*.055*strength*(0.55+0.45*abs(N.z));
+ frag=vec4(tint,a); }`;
+/* bloom glow sprites */
+const BVS=`#version 300 es
+layout(location=0) in vec3 pos; uniform mat4 mvp; uniform float t;
+void main(){ gl_Position=mvp*vec4(pos,1.);
+ gl_PointSize=clamp(620./gl_Position.w,40.,240.)*(1.+.08*sin(t*2.4+pos.x*3.)); }`;
+const BFS=`#version 300 es
+precision highp float; out vec4 frag; uniform vec3 accent;
+void main(){ vec2 q=gl_PointCoord-.5; float d=length(q)*2.;
+ float a=pow(smoothstep(1.,0.,d),2.6)*.32;
+ frag=vec4(mix(accent,vec3(1.),.35),a); }`;
+
 function prog(vs,fs){const pr=gl.createProgram();
  [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([t,src])=>{
   const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
   gl.attachShader(pr,s);});
  gl.linkProgram(pr);return pr;}
-let P,G,PP,parts=[],groundVAO,pointsVAO,pointCount=0;
+let P,G,PP,IP,VP,BP,parts=[],groundVAO,pointsVAO,pointCount=0,instVAO,instCount=0,coneVAOs=[],glowVAO,glowCount=0;
 function upload(g){const vao=gl.createVertexArray();gl.bindVertexArray(vao);
  const inter=new Float32Array(g.p.length*2);
  for(let i=0;i<g.p.length;i+=3){inter.set(g.p.subarray(i,i+3),i*2);inter.set(g.n.subarray(i,i+3),i*2+3);}
@@ -391,6 +465,7 @@ function draw(now){
   gl.useProgram(P);
   const u=n=>gl.getUniformLocation(P,n);
   gl.uniform3fv(u("cam"),cam);gl.uniform1f(u("mirror"),mirror);gl.uniform1f(u("alpha"),alpha);
+  gl.uniform1f(u("cine"),state.cine);gl.uniform1f(u("time"),t);gl.uniform2f(u("res"),canvas.width,canvas.height);
   for(const part of parts){
    const spinA=part.spin?part.spin.speed*t*(state.spin?1:.25):0;
    const m=modelMat(state.yaw,state.pitch,scale,spinA,part.spin);
@@ -405,12 +480,21 @@ function draw(now){
    gl.bindVertexArray(part.vao);
    gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_INT,0);
   }}
- gl.depthMask(false);pass(-1,.14);gl.depthMask(true);   // floor reflection
+ /* instanced backdrop first */
+ if(instVAO){gl.useProgram(IP);
+  const bm=modelMat(state.yaw*.55,state.pitch*.55,1,0,null);
+  gl.uniformMatrix4fv(gl.getUniformLocation(IP,"mvp"),false,mmul(vp,bm));
+  gl.uniform3fv(gl.getUniformLocation(IP,"accent"),state.accent);
+  gl.uniform1f(gl.getUniformLocation(IP,"cine"),state.cine);
+  gl.bindVertexArray(instVAO);
+  gl.drawElementsInstanced(gl.TRIANGLES,36,gl.UNSIGNED_INT,0,instCount);}
+ gl.depthMask(false);pass(-1,.14+.17*state.cine);gl.depthMask(true);   // wet floor reflection
  pass(1,1);
  // ground grid + shadow
  gl.useProgram(G);gl.depthMask(false);
  gl.uniformMatrix4fv(gl.getUniformLocation(G,"mvp"),false,vp);
  gl.uniform3fv(gl.getUniformLocation(G,"accent"),state.accent);
+ gl.uniform1f(gl.getUniformLocation(G,"cine"),state.cine);gl.uniform1f(gl.getUniformLocation(G,"time"),t);
  gl.bindVertexArray(groundVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  // particles
  gl.useProgram(PP);
@@ -418,6 +502,22 @@ function draw(now){
  gl.uniform1f(gl.getUniformLocation(PP,"t"),t);
  gl.uniform3fv(gl.getUniformLocation(PP,"accent"),state.accent);
  gl.bindVertexArray(pointsVAO);gl.drawArrays(gl.POINTS,0,pointCount);
+ if(state.cine>0&&qualityStep<2){
+  /* volumetric cones, additive */
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(VP);
+  const cm=modelMat(state.yaw,state.pitch,scale,0,null);
+  gl.uniformMatrix4fv(gl.getUniformLocation(VP,"mvp"),false,mmul(vp,cm));
+  gl.uniform3fv(gl.getUniformLocation(VP,"tint"),[.75,.88,1]);
+  gl.uniform1f(gl.getUniformLocation(VP,"strength"),state.cine);
+  coneVAOs.forEach(v=>{gl.bindVertexArray(v.vao);gl.drawElements(gl.TRIANGLES,v.count,gl.UNSIGNED_INT,0);});
+  /* bloom glow around emissive core and signs */
+  gl.useProgram(BP);
+  gl.uniformMatrix4fv(gl.getUniformLocation(BP,"mvp"),false,mmul(vp,cm));
+  gl.uniform1f(gl.getUniformLocation(BP,"t"),t);
+  gl.uniform3fv(gl.getUniformLocation(BP,"accent"),state.accent);
+  gl.bindVertexArray(glowVAO);gl.drawArrays(gl.POINTS,0,glowCount);
+  gl.enable(gl.DEPTH_TEST);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}
  gl.depthMask(true);
  requestAnimationFrame(draw);
 }
@@ -435,7 +535,38 @@ async function boot(){
   await new Promise(r=>requestAnimationFrame(r));};
  if(!gl){txt.textContent="المتصفح ما يدعمش WebGL2، جرب متصفح أحدث";return;}
  await step(20,"نجهز المحرك");
- P=prog(VS,FS);G=prog(GVS,GFS);PP=prog(PVS,PFS);
+ P=prog(VS,FS);G=prog(GVS,GFS);PP=prog(PVS,PFS);IP=prog(IVS,IFS);VP=prog(VVS,VFS);BP=prog(BVS,BFS);
+ /* instanced backdrop towers/pillars: deterministic pseudo-random ring */
+ {const unit=box(1,1,1);instVAO=gl.createVertexArray();gl.bindVertexArray(instVAO);
+  const inter=new Float32Array(unit.p.length*2);
+  for(let i=0;i<unit.p.length;i+=3){inter.set(unit.p.subarray(i,i+3),i*2);inter.set(unit.n.subarray(i,i+3),i*2+3);}
+  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,inter,gl.STATIC_DRAW);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,unit.i,gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);
+  gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const offs=[],scales=[],cols=[];
+  const colsPal=[[.1,.15,.26],[.13,.2,.33],[.09,.24,.3],[.2,.17,.12],[.12,.12,.22]];
+  for(let i=0;i<140;i++){const a=i/140*Math.PI*2+rnd()*.06;
+   const r=9.6+rnd()*3.2,h=1.4+rnd()*4.2,w=.7+rnd()*1.1;
+   offs.push(Math.cos(a)*r,h/2-1.85,Math.sin(a)*r);
+   scales.push(w,h,w);cols.push(...colsPal[i%colsPal.length]);}
+  instCount=140;
+  [[2,offs],[3,scales],[4,cols]].forEach(([loc,arr])=>{
+   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+   gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);
+   gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
+   gl.vertexAttribDivisor(loc,1);});}
+ /* volumetric cones from three overhead lights */
+ coneVAOs=[[-1.7,2.6,-.6,.32],[1.7,2.7,-.8,-.3],[0,3.1,-1.6,0]].map(([x,y,z,tilt])=>{
+  const g=chain(cyl(.05,.8,4.4,26,false),RZ(tilt),T(x,y-2.2,z));
+  return upload(g);});
+ /* bloom glow points: core + ring signs */
+ {const gp=[0,.3,0,-1.9,1.7,-1.2,1.9,1.8,-1.4,0,2.5,-2.2];
+  glowCount=gp.length/3;glowVAO=gl.createVertexArray();gl.bindVertexArray(glowVAO);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(gp),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);}
  const gv=new Float32Array([-6,-6,6,-6,-6,6,6,6]);
  groundVAO=gl.createVertexArray();gl.bindVertexArray(groundVAO);
  const gb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,gb);gl.bufferData(gl.ARRAY_BUFFER,gv,gl.STATIC_DRAW);
@@ -451,19 +582,19 @@ async function boot(){
  loadModel(state.pack);
  await step(85,"نضبط الإضاءة");
  resize();addEventListener("resize",resize);
- // honest capability badges
- if(navigator.gpu){try{const ad=await navigator.gpu.requestAdapter();
+ await step(100,"واجد");
+ document.getElementById("loader").classList.add("done");
+ requestAnimationFrame(draw);
+ // honest capability badges (after scene is live, never block it)
+ if(navigator.gpu){try{const ad=await Promise.race([navigator.gpu.requestAdapter(),new Promise(r=>setTimeout(()=>r(null),900))]);
    if(ad)document.getElementById("techBadge").innerHTML="WebGPU متوفر <b>والعرض WebGL2</b>";}catch(e){}}
  const ar=document.getElementById("arNote");
  if(navigator.xr&&navigator.xr.isSessionSupported){
-  try{const ok=await navigator.xr.isSessionSupported("immersive-ar");
+  try{const ok=await Promise.race([navigator.xr.isSessionSupported("immersive-ar"),new Promise(r=>setTimeout(()=>r(false),900))]);
    ar.textContent=ok?"جهازك يدعم الواقع المعزز WebXR، نسخة AR للنماذج جاية في تطوير قادم.":
     "الواقع المعزز ما هوش متوفر في هذا الجهاز ولا المتصفح، العرض ثلاثي الأبعاد خدام كامل هنا.";
   }catch(e){ar.textContent="الواقع المعزز ما هوش متوفر في هذا الجهاز ولا المتصفح، العرض ثلاثي الأبعاد خدام كامل هنا.";}
  }else ar.textContent="الواقع المعزز ما هوش متوفر في هذا الجهاز ولا المتصفح، العرض ثلاثي الأبعاد خدام كامل هنا.";
- await step(100,"واجد");
- document.getElementById("loader").classList.add("done");
- requestAnimationFrame(draw);
 }
 
 /* ---------- interaction: drag, pinch, wheel, keys ---------- */
@@ -522,6 +653,10 @@ const spinBtn=document.getElementById("spin");
 function syncSpin(){spinBtn.classList.toggle("on",state.spin);spinBtn.classList.toggle("ghost",!state.spin);}
 spinBtn.onclick=()=>{state.spin=!state.spin;syncSpin();};syncSpin();
 document.getElementById("reset").onclick=()=>{state.yaw=.6;state.pitch=.18;state.dist=8.6;};
+const cineBtn=document.getElementById("cine");
+cineBtn.onclick=()=>{state.cine=state.cine?0:1;
+ cineBtn.classList.toggle("on",!!state.cine);cineBtn.classList.toggle("ghost",!state.cine);
+ cineBtn.textContent=state.cine?"الوضع السينمائي":"الوضع العادي";};
 function renderCart(){
  document.getElementById("count").textContent=state.cart.length;
  document.getElementById("lines").innerHTML=state.cart.length?
