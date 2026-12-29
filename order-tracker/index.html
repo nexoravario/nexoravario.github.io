@@ -36,6 +36,8 @@ button.danger{background:transparent;border:1px solid #7a3a3a;color:#ff8f8f}
 .order .row{display:flex;gap:10px;margin-top:10px}
 .order select{flex:1;padding:9px 12px;font-size:15px}
 .order button{padding:9px 14px;font-size:15px}
+.order .contact{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.order .contact a{border:1px solid #c9a227;color:#e8c85a;border-radius:10px;padding:8px 16px;text-decoration:none;font-weight:700;font-size:15px}
 .note{font-size:14px;color:#a99f83}
 .empty{text-align:center;color:#a99f83;padding:18px 0}
 a{color:#e8c85a}
@@ -67,6 +69,9 @@ a{color:#e8c85a}
 <div><label for="wilaya">الولاية</label><input id="wilaya" type="text" placeholder="مثال: البليدة"></div>
 <div><label for="product">المنتج</label><input id="product" type="text" placeholder="مثال: حذاء رياضي"></div>
 <div><label for="amount">المبلغ عند الاستلام <span class="hint">دينار جزائري مع التوصيل</span></label><input id="amount" type="number" inputmode="numeric" min="0" placeholder="4100"></div>
+<div><label for="delivery">نوع التوصيل</label><select id="delivery">
+<option>للدار</option><option>الاستلام من المكتب</option>
+</select></div>
 <div><label for="status">الحالة</label><select id="status">
 <option>جديدة</option><option>تأكدت</option><option>تشحنت</option>
 <option>توصلت وتخلصت</option><option>رجعت</option><option>تلغات</option>
@@ -127,12 +132,20 @@ function render(){
   if(!shown.length){list.innerHTML="<div class=\"empty\">ما كان حتى طلبية تبان هنا. زيد أول طلبية من الفوق.</div>";return;}
   list.innerHTML=shown.map(function(o){
     var opts=STATUSES.map(function(s){return "<option"+(s===o.status?" selected":"")+">"+s+"</option>";}).join("");
-    var meta=[o.product,o.wilaya,o.phone,o.date].filter(Boolean).map(esc).join(" | ");
+    var meta=[o.product,o.wilaya,o.delivery,o.phone,o.date].filter(Boolean).map(esc).join(" | ");
+    var digits=String(o.phone||"").replace(/[^0-9]/g,"");
+    if(digits.indexOf("00213")===0)digits=digits.slice(2);
+    else if(digits.charAt(0)==="0")digits="213"+digits.slice(1);
+    var contact="";
+    if(digits.length>=11){
+      var waText=encodeURIComponent("السلام عليكم، نأكد معاك الطلبية: "+(o.product||"")+" بـ "+num(+o.amount||0)+" دينار جزائري عند الاستلام. أكدلي الاسم والولاية والعنوان باش نشحنها.");
+      contact="<div class=\"contact\"><a href=\"tel:+"+digits+"\">اتصل بالزبون</a><a href=\"https://wa.me/"+digits+"?text="+waText+"\" target=\"_blank\" rel=\"noopener\">واتساب الزبون</a></div>";
+    }
     return "<div class=\"order\"><div class=\"top\"><span class=\"name\">"+esc(o.name)+"</span>"+
       "<span class=\"amount\"><span dir=\"ltr\">"+num(+o.amount||0)+"</span> دينار جزائري</span></div>"+
       "<div class=\"meta\">"+meta+"</div>"+
       "<div class=\"row\"><select data-status=\""+o.id+"\" aria-label=\"حالة الطلبية\">"+opts+"</select>"+
-      "<button class=\"danger\" type=\"button\" data-del=\""+o.id+"\">امسح</button></div></div>";
+      "<button class=\"danger\" type=\"button\" data-del=\""+o.id+"\">امسح</button></div>"+contact+"</div>";
   }).join("");
   list.querySelectorAll("[data-status]").forEach(function(el){
     el.addEventListener("change",function(){
@@ -161,6 +174,7 @@ document.getElementById("add").addEventListener("click",function(){
     wilaya:document.getElementById("wilaya").value.trim(),
     product:document.getElementById("product").value.trim(),
     amount:amount,
+    delivery:document.getElementById("delivery").value,
     status:document.getElementById("status").value,
     date:new Date().toISOString().slice(0,10)
   });
@@ -173,8 +187,8 @@ document.getElementById("filter").addEventListener("change",render);
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("export").addEventListener("click",function(){
   function cell(v){return "\""+String(v==null?"":v).replace(/"/g,"\"\"")+"\"";}
-  var rows=[["الاسم","الهاتف","الولاية","المنتج","المبلغ دينار جزائري","الحالة","التاريخ"].map(cell).join(",")];
-  orders.forEach(function(o){rows.push([o.name,o.phone,o.wilaya,o.product,o.amount,o.status,o.date].map(cell).join(","));});
+  var rows=[["الاسم","الهاتف","الولاية","المنتج","المبلغ دينار جزائري","نوع التوصيل","الحالة","التاريخ"].map(cell).join(",")];
+  orders.forEach(function(o){rows.push([o.name,o.phone,o.wilaya,o.product,o.amount,o.delivery||"",o.status,o.date].map(cell).join(","));});
   var blob=new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv;charset=utf-8"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nexora-orders.csv";
   document.body.appendChild(a);a.click();a.remove();
