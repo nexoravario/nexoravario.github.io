@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج حي | مكتب طلبات التاجر NexoraVario</title>
+<meta name="description" content="نموذج تفاعلي لتنظيم طلبات الدفع عند الاستلام والتأكيد والربح ببيانات خيالية">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#08061c;color:#fff;line-height:1.7}
+a{color:#67f5d2}.wrap{max-width:1120px;margin:auto;padding:22px 16px 56px}.hero{padding:42px 0 24px;text-align:center}
+.badge{display:inline-block;border:1px solid #2ee6be;border-radius:999px;padding:5px 16px;color:#8ffce0;background:#0d2b35}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.25;margin:18px 0 8px}.sub{color:#d8dcff;font-size:19px;max-width:820px;margin:auto}
+.price{display:inline-block;margin:20px 0;background:#17113d;border:1px solid #ffc450;border-radius:22px;padding:14px 28px;font-size:28px;font-weight:800;color:#ffd166}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:linear-gradient(160deg,#17113d,#0d2b35);border:1px solid #34306b;border-radius:22px;padding:20px;box-shadow:0 16px 40px #0006}
+.card h2,.card h3{margin-top:0;color:#8ffce0}.muted{color:#c9cdf5}.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.room{background:#0b0926;border:1px solid #34306b;border-radius:18px;padding:14px;min-height:210px}.room h3{font-size:18px}
+.order{background:#fff;color:#17113d;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 8px 20px #0005}.order b{display:block}.tag{display:inline-block;border-radius:999px;padding:1px 10px;background:#e8fff8;color:#087f67;font-size:13px;font-weight:700}
+button,.cta{border:0;border-radius:999px;padding:11px 20px;background:#2ee6be;color:#06251e;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#2a2560;color:#fff}label{display:block;margin:12px 0;color:#e7e9ff}input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #4a4590;background:#0b0926;color:#fff;font-size:17px}
+.result{font-size:24px;font-weight:800;color:#ffd166}.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:7px}
+.watermark{position:fixed;inset:auto -30px 18px auto;transform:rotate(-8deg);background:#ffc450;color:#17113d;font-weight:900;padding:8px 34px;z-index:5;box-shadow:0 10px 30px #0008}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #34306b;text-align:right}.notice{border:1px solid #ffc450;background:#2b2108;border-radius:18px;padding:16px}
+@media(max-width:560px){.wrap{padding-inline:12px}.card{padding:16px}.price{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="watermark">معاينة NexoraVario</div>
+<main class="wrap">
+<section class="hero">
+<span class="badge">نموذج حي ببيانات خيالية</span>
+<h1>مكتب طلبات التاجر</h1>
+<p class="sub">طلباتك مرتبة من أول رسالة حتى التسليم والروتور، مع تأكيد واضح وفحص يدوي للطلبات المشكوك فيها وحساب ربح ما يخبي حتى مصروف</p>
+<div class="price">داخل الباقة المطورة 6000 دينار جزائري</div>
+<p><a class="cta" href="https://wa.me/213551209693?text=%D8%B3%D9%84%D8%A7%D9%85%20%D8%AD%D8%A7%D8%A8%20%D9%86%D8%B4%D9%88%D9%81%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D9%83%D8%AA%D8%A8%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%A7%D8%AC%D8%B1">اطلب المعاينة في واتساب</a></p>
+</section>
+
+<section class="card">
+<h2>جرّب غرف الطلبات</h2>
+<p class="muted">اضغط على الطلب الخيالي باش يتنقل للمرحلة اللي بعدها. هذي طريقة تنظيم يدوية واضحة، ماشي إرسال تلقائي.</p>
+<div class="rooms" id="rooms"></div>
+<p><button class="secondary" onclick="resetOrders()">رجّع النموذج</button></p>
+</section>
+
+<section class="grid">
+<article class="card">
+<h2>فحص الطلب المشكوك فيه</h2>
+<label class="check"><input type="checkbox" class="risk" value="30"> رقم الهاتف ناقص ولا يعاود نفس الرقم بزاف</label>
+<label class="check"><input type="checkbox" class="risk" value="25"> العنوان عام وما فيهش بلدية واضحة</label>
+<label class="check"><input type="checkbox" class="risk" value="25"> الزبون ما ردش على التأكيد</label>
+<label class="check"><input type="checkbox" class="risk" value="20"> طلب كبير بلا تأكيد واضح</label>
+<p class="result" id="riskResult">درجة المراجعة 0 من 100</p>
+<p class="muted">الدرجة تعاونك تراجع قبل الشحن، وما تحكمش وحدها على الزبون.</p>
+</article>
+
+<article class="card">
+<h2>رسائل تأكيد واجدة</h2>
+<p>سلام وصلنا طلبك ونحب نأكدوه قبل الشحن</p>
+<p>المنتج والمجموع والولاية والبلدية يتبدلو بمعلومات طلبك الحقيقية</p>
+<p>إذا المعلومات صحاح رد بنعم وإذا حاب تبدل حاجة قولنا قبل ما يخرج الطلب</p>
+<p class="muted">الرسالة تتبعث من حسابك أنت، وما نطلبوش كلمة السر.</p>
+</article>
+
+<article class="card">
+<h2>جدول توصيل يتبدل بأسعارك</h2>
+<table>
+<tr><th>المنطقة</th><th>للدار</th><th>للمكتب</th></tr>
+<tr><td>الولاية القريبة</td><td>400 دينار جزائري</td><td>300 دينار جزائري</td></tr>
+<tr><td>الوسط</td><td>600 دينار جزائري</td><td>450 دينار جزائري</td></tr>
+<tr><td>الجنوب</td><td>1000 دينار جزائري</td><td>800 دينار جزائري</td></tr>
+</table>
+<p class="muted">الأرقام خيالية في النموذج. في خدمتك نحطو جدول الولايات والأسعار اللي تخدم بيهم أنت.</p>
+</article>
+</section>
+
+<section class="card">
+<h2>احسب الربح قبل ما تكبر الإعلان</h2>
+<div class="grid">
+<label>عدد الطلبات<input id="orders" type="number" value="100" min="0"></label>
+<label>نسبة التسليم بالمئة<input id="delivery" type="number" value="60" min="0" max="100"></label>
+<label>سومة البيع المستلمة<input id="sale" type="number" value="3500" min="0"></label>
+<label>تكلفة المنتج<input id="cost" type="number" value="1600" min="0"></label>
+<label>التوصيل والروتور للطلب المسلم<input id="ship" type="number" value="650" min="0"></label>
+<label>مصروف الإعلان الكامل<input id="ads" type="number" value="30000" min="0"></label>
+</div>
+<p class="result" id="profit"></p>
+<p class="muted" id="profitNote"></p>
+</section>
+
+<section class="grid">
+<article class="card"><h3>واش تستلم</h3><p>صفحة منتج ولا متجر مرتب، غرف طلبات، نصوص تأكيد ومتابعة، قائمة فحص يدوية، جدول توصيل، لوحة ربح، وصورة وفيديو إعلاني إذا تحتاجهم.</p></article>
+<article class="card"><h3>حساباتك تبقى ليك</h3><p>الطلبات توصل لواتساب ولا جدولك، والمعلومات تبقى عندك. ما نطلبوش كلمة سر وما نفرضوش رسم على كل طلب.</p></article>
+<article class="card"><h3>تشوف قبل ما تدفع</h3><p>نجهزو معاينة بمنتجك ومعلوماتك المؤكدة، وتشوف التنظيم قبل إكمال النسخة النهائية.</p></article>
+</section>
+
+<p class="notice">بصراحة كاملة: هذا تنظيم يدوي ومحلي داخل الباقة. ما هوش ربط تلقائي مع شركات التوصيل، وما يبعثش رسائل وحدو، وما يجمعش بصمة جهاز الزبون. الربط الرسمي يندار غير إذا كانت عندك حساباتك وصلاحياتك الرسمية واتفقنا عليه وحدو.</p>
+</main>
+<script>
+const stages=['طلبات جديدة','قيد التأكيد','ما ردش','واجد للشحن','تسلم ولا رجع'];
+let orders=[
+{name:'زبون خيالي أ',product:'منتج تجريبي',city:'البليدة',stage:0},
+{name:'زبون خيالي ب',product:'منتج تجريبي',city:'الجزائر',stage:1},
+{name:'زبون خيالي ج',product:'منتج تجريبي',city:'وهران',stage:2},
+{name:'زبون خيالي د',product:'منتج تجريبي',city:'قسنطينة',stage:3}
+];
+function render(){
+ const box=document.getElementById('rooms');box.innerHTML='';
+ stages.forEach((stage,i)=>{
+  const col=document.createElement('div');col.className='room';col.innerHTML='<h3>'+stage+'</h3>';
+  orders.filter(o=>o.stage===i).forEach(o=>{
+   const el=document.createElement('div');el.className='order';
+   el.innerHTML='<b>'+o.name+'</b>'+o.product+'<br>'+o.city+'<br><span class="tag">بيانات خيالية</span>';
+   el.title='اضغط للمرحلة اللي بعدها';
+   el.onclick=()=>{o.stage=Math.min(stages.length-1,o.stage+1);render()};
+   col.appendChild(el);
+  });
+  if(!col.querySelector('.order'))col.innerHTML+='<p class="muted">ما كاش طلب هنا</p>';
+  box.appendChild(col);
+ });
+}
+function resetOrders(){orders.forEach((o,i)=>o.stage=i);render()}
+function risk(){
+ let score=0;document.querySelectorAll('.risk:checked').forEach(x=>score+=Number(x.value));
+ document.getElementById('riskResult').textContent='درجة المراجعة '+score+' من 100'+(score>=50?' راجع مليح قبل الشحن':score>0?' أكد المعلومات قبل الشحن':'');
+}
+function calc(){
+ const n=id=>Number(document.getElementById(id).value)||0;
+ const delivered=n('orders')*Math.min(100,n('delivery'))/100;
+ const profit=delivered*(n('sale')-n('cost')-n('ship'))-n('ads');
+ document.getElementById('profit').textContent='الربح التقديري '+Math.round(profit).toLocaleString('fr-DZ')+' دينار جزائري';
+ document.getElementById('profitNote').textContent='على أساس '+Math.round(delivered)+' طلب مسلم. هذا حساب تجريبي، ماشي وعد بالمبيعات ولا بالتسليم.';
+}
+document.querySelectorAll('.risk').forEach(x=>x.onchange=risk);
+document.querySelectorAll('input[type=number]').forEach(x=>x.oninput=calc);
+render();risk();calc();
+</script>
+</body>
+</html>
