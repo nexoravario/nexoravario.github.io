@@ -39,6 +39,11 @@ button.danger{background:transparent;border:1px solid #7a3a3a;color:#ff8f8f}
 .order .contact{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .order .contact a{border:1px solid #c9a227;color:#e8c85a;border-radius:10px;padding:8px 16px;text-decoration:none;font-weight:700;font-size:15px}
 .note{font-size:14px;color:#a99f83}
+.flag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;margin:8px 0 0 6px}
+.flag.warn{background:#3a2a08;color:#ffd166;border:1px solid #c9a227}
+.flag.bad{background:#3a1010;color:#ff9d9d;border:1px solid #a33}
+.flag.good{background:#0f2e1a;color:#8fe3ae;border:1px solid #2e7d4f}
+#phoneHint{margin:6px 0 0;font-size:14px;font-weight:700}
 .empty{text-align:center;color:#a99f83;padding:18px 0}
 a{color:#e8c85a}
 .cta{text-align:center}
@@ -65,7 +70,7 @@ a{color:#e8c85a}
 <h2>زيد طلبية جديدة</h2>
 <div class="grid">
 <div><label for="name">اسم الزبون</label><input id="name" type="text" placeholder="مثال: أمين"></div>
-<div><label for="phone">رقم الهاتف <span class="hint">اختياري</span></label><input id="phone" type="tel" inputmode="tel" dir="ltr" style="text-align:left" placeholder="05 00 00 00 00"></div>
+<div><label for="phone">رقم الهاتف <span class="hint">اختياري</span></label><input id="phone" type="tel" inputmode="tel" dir="ltr" style="text-align:left" placeholder="05 00 00 00 00"><p id="phoneHint" aria-live="polite"></p></div>
 <div><label for="wilaya">الولاية</label><input id="wilaya" type="text" placeholder="مثال: البليدة"></div>
 <div><label for="product">المنتج</label><input id="product" type="text" placeholder="مثال: حذاء رياضي"></div>
 <div><label for="amount">المبلغ عند الاستلام <span class="hint">دينار جزائري مع التوصيل</span></label><input id="amount" type="number" inputmode="numeric" min="0" placeholder="4100"></div>
@@ -112,6 +117,37 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(orders));}catch(e){}
 var orders=load();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function num(v){return Math.round(v).toLocaleString("fr-FR").replace(/[^0-9-]/g," ");}
+function phoneKey(phone){
+  var d=String(phone||"").replace(/[^0-9]/g,"");
+  if(d.indexOf("00213")===0)d=d.slice(5);
+  else if(d.indexOf("213")===0&&d.length>9)d=d.slice(3);
+  else if(d.charAt(0)==="0")d=d.slice(1);
+  return d.length>=9?d.slice(-9):"";
+}
+function phoneHistory(phone,excludeId){
+  var key=phoneKey(phone);
+  var h={key:key,total:0,delivered:0,returned:0,cancelled:0,active:0};
+  if(!key)return h;
+  orders.forEach(function(o){
+    if(excludeId&&String(o.id)===String(excludeId))return;
+    if(phoneKey(o.phone)!==key)return;
+    h.total++;
+    if(o.status==="توصلت وتخلصت")h.delivered++;
+    if(o.status==="رجعت")h.returned++;
+    if(o.status==="تلغات")h.cancelled++;
+    if(o.status==="جديدة"||o.status==="تأكدت"||o.status==="تشحنت")h.active++;
+  });
+  return h;
+}
+function historyText(h){
+  if(!h.key||!h.total)return "";
+  var parts=["هذا الرقم بان قبل "+h.total+" مرة"];
+  if(h.returned)parts.push("رجع "+h.returned+" مرة");
+  if(h.cancelled)parts.push("تلغى "+h.cancelled+" مرة");
+  if(h.delivered)parts.push("توصل وتخلص "+h.delivered+" مرة");
+  if(h.active)parts.push("عندو "+h.active+" طلبية مفتوحة");
+  return parts.join(" و");
+}
 function render(){
   var delivered=orders.filter(function(o){return o.status==="توصلت وتخلصت";});
   var returned=orders.filter(function(o){return o.status==="رجعت";});
@@ -141,9 +177,16 @@ function render(){
       var waText=encodeURIComponent("السلام عليكم، نأكد معاك الطلبية: "+(o.product||"")+" بـ "+num(+o.amount||0)+" دينار جزائري عند الاستلام. أكدلي الاسم والولاية والعنوان باش نشحنها.");
       contact="<div class=\"contact\"><a href=\"tel:+"+digits+"\">اتصل بالزبون</a><a href=\"https://wa.me/"+digits+"?text="+waText+"\" target=\"_blank\" rel=\"noopener\">واتساب الزبون</a></div>";
     }
+    var h=phoneHistory(o.phone,o.id);
+    var flags="";
+    if(h.total){
+      var cls=(h.returned||h.cancelled)?"bad":(h.delivered?"good":"warn");
+      var advice=(h.returned||h.cancelled)?" أكد مليح قبل ما تشحن":(h.delivered?" زبون يعاود يشري":"");
+      flags="<div><span class=\"flag "+cls+"\">"+esc(historyText(h)+advice)+"</span></div>";
+    }
     return "<div class=\"order\"><div class=\"top\"><span class=\"name\">"+esc(o.name)+"</span>"+
       "<span class=\"amount\"><span dir=\"ltr\">"+num(+o.amount||0)+"</span> دينار جزائري</span></div>"+
-      "<div class=\"meta\">"+meta+"</div>"+
+      "<div class=\"meta\">"+meta+"</div>"+flags+
       "<div class=\"row\"><select data-status=\""+o.id+"\" aria-label=\"حالة الطلبية\">"+opts+"</select>"+
       "<button class=\"danger\" type=\"button\" data-del=\""+o.id+"\">امسح</button></div>"+contact+"</div>";
   }).join("");
@@ -167,6 +210,10 @@ document.getElementById("add").addEventListener("click",function(){
   var msg=document.getElementById("msg");
   if(!name){msg.textContent="اكتب اسم الزبون قبل ما تزيد الطلبية.";return;}
   if(isNaN(amount)||amount<0){msg.textContent="اكتب المبلغ عند الاستلام بالأرقام.";return;}
+  var before=phoneHistory(document.getElementById("phone").value,"");
+  if(before.returned>0||before.cancelled>=2){
+    if(!confirm("تنبيه: "+historyText(before)+". أكدت مع الزبون في الهاتف وتحب تزيد الطلبية؟")){msg.textContent="ما تزادتش الطلبية. أكد مع الزبون قبل ما تشحن.";return;}
+  }
   orders.unshift({
     id:Date.now()+""+Math.floor(Math.random()*1000),
     name:name,
@@ -180,8 +227,16 @@ document.getElementById("add").addEventListener("click",function(){
   });
   save();
   ["name","phone","wilaya","product","amount"].forEach(function(id){document.getElementById(id).value="";});
-  msg.textContent="تزادت الطلبية وبقات محفوظة في هذا المتصفح.";
+  msg.textContent="تزادت الطلبية وبقات محفوظة في هذا المتصفح."+(before.total?" تنبيه: "+historyText(before)+((before.returned||before.cancelled)?". أكد مليح قبل ما تشحن.":"."):"");
+  document.getElementById("phoneHint").textContent="";
   render();
+});
+document.getElementById("phone").addEventListener("input",function(){
+  var h=phoneHistory(this.value,"");
+  var hint=document.getElementById("phoneHint");
+  if(!h.total){hint.textContent="";return;}
+  hint.textContent="تنبيه: "+historyText(h)+((h.returned||h.cancelled)?". أكد مليح قبل ما تشحن.":".");
+  hint.style.color=(h.returned||h.cancelled)?"#ff9d9d":(h.delivered?"#8fe3ae":"#ffd166");
 });
 document.getElementById("filter").addEventListener("change",render);
 document.getElementById("search").addEventListener("input",render);
