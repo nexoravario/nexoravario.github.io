@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة ميزانية الإعلان للتاجر | NexoraVario</title>
+<meta name="description" content="أداة مجانية تحسب أقصى ثمن تقدر تخلصو على كل طلبية من الإعلان بلا ما تخسر بعد الرجوع والتوصيل">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#0b0b0f;color:#f5efe0;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;border:1px solid #c9a227;color:#e8c85a;border-radius:999px;padding:2px 14px;font-size:14px}
+h1{font-size:32px;line-height:1.35;margin:14px 0 6px;color:#fff}
+.sub{color:#cfc7ae;margin:0 0 20px}
+.card{background:#15151d;border:1px solid #2b2b38;border-radius:18px;padding:18px;margin:14px 0}
+label{display:block;font-weight:700;margin:14px 0 6px;color:#fff}
+.hint{font-size:13px;color:#a99f83;font-weight:400}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #3a3a4a;background:#0f0f16;color:#fff;font-size:18px}
+input:focus{outline:2px solid #c9a227;border-color:#c9a227}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
+.result{font-size:20px}
+.big{font-size:34px;font-weight:800;color:#e8c85a;line-height:1.4}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #262633}
+.row b{color:#fff;white-space:nowrap}
+.ok{color:#7ee2a0}.bad{color:#ff8f8f}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#c9a227;color:#141005;font-size:17px;font-weight:800;cursor:pointer;margin-top:14px}
+button:active{transform:scale(.99)}
+.note{font-size:14px;color:#a99f83}
+a{color:#e8c85a}
+.cta{text-align:center}
+.cta .price{font-size:22px;font-weight:800;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">أداة مجانية من NexoraVario</span>
+<h1>حاسبة ميزانية الإعلان للتاجر</h1>
+<p class="sub">اعرف أقصى ثمن تقدر تخلصو على كل طلبية تجيك من الإعلان بلا ما تخسر بعد ما تحسب الرجوع والتوصيل. الحساب يبقى في هاتفك وما يتبعت حتى بلاصة.</p>
+
+<div class="card">
+<div class="grid">
+<div><label for="buy">ثمن شراء السلعة <span class="hint">دينار جزائري</span></label><input id="buy" type="number" inputmode="numeric" min="0" value="1800"></div>
+<div><label for="sell">ثمن البيع <span class="hint">دينار جزائري</span></label><input id="sell" type="number" inputmode="numeric" min="0" value="3500"></div>
+<div><label for="delivery">ثمن التوصيل <span class="hint">دينار جزائري</span></label><input id="delivery" type="number" inputmode="numeric" min="0" value="600"></div>
+<div><label for="ret">نسبة الرجوع <span class="hint">بالمئة</span></label><input id="ret" type="number" inputmode="numeric" min="0" max="100" value="20"></div>
+<div><label for="budget">ميزانية الإعلان في اليوم <span class="hint">دينار جزائري</span></label><input id="budget" type="number" inputmode="numeric" min="0" value="3000"></div>
+<div><label for="cpa">ثمن كل طلبية من الإعلان دروك <span class="hint">دينار جزائري</span></label><input id="cpa" type="number" inputmode="numeric" min="0" value="300"></div>
+<div><label for="target">هدفك طلبيات توصل وتتخلص في اليوم</label><input id="target" type="number" inputmode="numeric" min="0" value="10"></div>
+</div>
+<p class="note">التوصيل هنا يخلصو الزبون كي توصلو السلعة. كي ترجع الطلبية التاجر يخسر ثمن التوصيل والسلعة ترجع للمخزون.</p>
+</div>
+
+<div class="card result" aria-live="polite">
+<div>أقصى ثمن تقدر تخلصو على كل طلبية من الإعلان بلا خسارة</div>
+<div class="big" id="maxCpa">-</div>
+<div id="verdict"></div>
+<div class="row"><span>ثمن طلبية آمن باش يبقى هامش ربح</span><b id="safeCpa">-</b></div>
+<div class="row"><span>الربح في كل طلبية بعد الإعلان</span><b id="profitOrder">-</b></div>
+<div class="row"><span>الطلبيات اللي تجيبها ميزانية اليوم</span><b id="orders">-</b></div>
+<div class="row"><span>منهم توصل وتتخلص</span><b id="delivered">-</b></div>
+<div class="row"><span>الربح الصافي في اليوم بعد الإعلان</span><b id="profitDay">-</b></div>
+<div class="row"><span>هامش الأمان في ثمن الطلبية</span><b id="headroom">-</b></div>
+<div class="row"><span>الميزانية اللي تحتاجها باش توصل لهدفك</span><b id="budgetNeeded">-</b></div>
+<button id="copy" type="button">انسخ النتيجة</button>
+<p class="note" id="copied"></p>
+</div>
+
+<div class="card cta">
+<p class="price">صفحة هبوط بيع عند الاستلام بـ 3,000 دينار جزائري</p>
+<p>تشوف عينة قبل ما تخلص وما تعطي حتى كلمة سر. الطلبيات توصلك في واتساب تاعك.</p>
+<p><a href="https://nexoravario.github.io/studio.html">شوف خدمات NexoraVario</a> &nbsp;|&nbsp; <a href="https://nexoravario.github.io/order-tracker/">متتبع طلبيات التاجر</a> &nbsp;|&nbsp; <a href="https://nexoravario.github.io/profit-calc/">حاسبة ربح التاجر</a></p>
+</div>
+</div>
+<script>
+var ids=["buy","sell","delivery","ret","budget","cpa","target"];
+function n(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
+function num(v){return Math.round(v).toLocaleString("fr-FR").replace(/[^0-9-]/g," ");}
+function fmt(v){return num(v)+" دينار جزائري";}
+function setMoney(id,v){document.getElementById(id).innerHTML="<span dir=\"ltr\">"+num(v)+"</span> دينار جزائري";}
+function one(v){return Math.round(v*10)/10;}
+function calc(){
+  var buy=n("buy"),sell=n("sell"),delivery=n("delivery"),budget=n("budget"),cpa=n("cpa"),target=n("target");
+  var ret=Math.min(n("ret"),100)/100;
+  var maxCpa=(1-ret)*(sell-buy)-ret*delivery;
+  var orders=cpa>0?budget/cpa:0;
+  var delivered=orders*(1-ret);
+  var profit=orders*(maxCpa-cpa);
+  var headroom=maxCpa>0?Math.round((maxCpa-cpa)/maxCpa*100):0;
+  var budgetNeeded=ret<1?(target/(1-ret))*cpa:0;
+  setMoney("maxCpa",maxCpa);
+  document.getElementById("maxCpa").className="big "+(maxCpa>0?"ok":"bad");
+  var verdict;
+  if(maxCpa<=0){verdict="السلعة تخسر حتى بلا إعلان. طلع ثمن البيع ولا نقص ثمن الشراء والتوصيل والرجوع قبل ما تصرف على الإعلان.";}
+  else if(cpa<=0){verdict="دخل ثمن كل طلبية من الإعلان دروك باش نقارنوه مع الحد الأقصى.";}
+  else if(cpa<maxCpa){verdict="راك تحت الحد الأقصى ورابح. تقدر تزيد الميزانية بشوية وتراقب ثمن الطلبية ما يفوتش الحد.";}
+  else if(cpa===maxCpa){verdict="راك في نقطة التعادل بالضبط. أي زيادة في الرجوع ولا ثمن الطلبية تدخلك في الخسارة.";}
+  else{verdict="ثمن الطلبية فات الحد الأقصى وراك تخسر في كل طلبية. وقف ولا بدل الإعلان والصفحة قبل ما تزيد الميزانية.";}
+  document.getElementById("verdict").textContent=verdict;
+  setMoney("safeCpa",maxCpa*0.7);
+  setMoney("profitOrder",maxCpa-cpa);
+  document.getElementById("orders").innerHTML="<span dir=\"ltr\">"+one(orders)+"</span> طلبية";
+  document.getElementById("delivered").innerHTML="<span dir=\"ltr\">"+one(delivered)+"</span> طلبية";
+  setMoney("profitDay",profit);
+  document.getElementById("headroom").innerHTML="<span dir=\"ltr\">"+headroom+"%</span>";
+  if(ret<1){setMoney("budgetNeeded",budgetNeeded);}else{document.getElementById("budgetNeeded").textContent="ما كانش بيع يوصل";}
+  return {maxCpa:maxCpa,orders:orders,delivered:delivered,profit:profit,headroom:headroom,budgetNeeded:budgetNeeded,verdict:verdict};
+}
+ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+document.getElementById("copy").addEventListener("click",function(){
+  var r=calc();
+  var text="حساب ميزانية الإعلان\nأقصى ثمن لكل طلبية بلا خسارة: "+fmt(r.maxCpa)+"\nطلبيات ميزانية اليوم: "+one(r.orders)+"\nتوصل وتتخلص: "+one(r.delivered)+"\nالربح الصافي في اليوم: "+fmt(r.profit)+"\nالميزانية باش توصل لهدفك: "+fmt(r.budgetNeeded);
+  function done(){document.getElementById("copied").textContent="تنسخت النتيجة. الصقها وين تحب.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else{fallback();}
+  function fallback(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){document.getElementById("copied").textContent=text;}t.remove();}
+});
+calc();
+</script>
+</body>
+</html>
