@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عينة موقع فندق تجريبية | NexoraVario</title>
 <meta name="description" content="عينة تجريبية لموقع فندق من NexoraVario: غرف، حجز منظم لواتساب، عربية وفرنسية كل لغة وحدها. فندق وهمي للعرض فقط.">
-<meta name="nexora-build" content="pro-robots-noindex-dedupe-2026-12-30-2047">
+<meta name="nexora-build" content="pro-demo-form-a11y-2026-12-30-2247">
 <meta name="robots" content="noindex,follow">
 <link rel="dns-prefetch" href="https://wa.me"><link rel="canonical" href="https://nexoravario.github.io/pro-websites-hotel-demo.html">
 <meta property="og:title" content="عينة موقع فندق | NexoraVario"><meta property="og:description" content="شوف كيفاش يبان موقع فندقك وجرب الحجز قبل ما تخلص."><meta property="og:type" content="website"><meta property="og:url" content="https://nexoravario.github.io/pro-websites-hotel-demo.html"><meta property="og:site_name" content="NexoraVario"><meta property="og:locale" content="ar_AR"><meta name="twitter:card" content="summary"><link rel="icon" href="https://nexoravario.github.io/assets/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#060d1a"><meta name="twitter:title" content="عينة موقع فندق | NexoraVario"><meta name="twitter:description" content="شوف كيفاش يبان موقع فندقك وجرب الحجز قبل ما تخلص.">
@@ -28,14 +28,14 @@
 </div>
 <h2 id="book" data-ar="جرب الحجز بنفسك" data-fr="Essayez la réservation">جرب الحجز بنفسك</h2>
 <div class="card">
-<label data-ar="الاسم" data-fr="Nom">الاسم</label><input id="n" autocomplete="name">
-<label data-ar="الغرفة" data-fr="Chambre">الغرفة</label><select id="r"><option data-ar="غرفة فردية" data-fr="Chambre simple">غرفة فردية</option><option data-ar="غرفة مزدوجة" data-fr="Chambre double">غرفة مزدوجة</option><option data-ar="جناح عائلي" data-fr="Suite familiale">جناح عائلي</option></select>
-<label data-ar="تاريخ الدخول" data-fr="Date d'arrivée">تاريخ الدخول</label><input id="ci" type="date">
-<label data-ar="تاريخ الخروج" data-fr="Date de départ">تاريخ الخروج</label><input id="co" type="date">
-<label data-ar="عدد الأشخاص" data-fr="Nombre de personnes">عدد الأشخاص</label><input id="g" type="number" min="1" max="20" value="2">
-<label data-ar="ملاحظة" data-fr="Remarque">ملاحظة</label><textarea id="m" rows="2"></textarea>
+<label for="n" data-ar="الاسم" data-fr="Nom">الاسم</label><input id="n" autocomplete="name" aria-describedby="err">
+<label for="r" data-ar="الغرفة" data-fr="Chambre">الغرفة</label><select id="r"><option data-ar="غرفة فردية" data-fr="Chambre simple">غرفة فردية</option><option data-ar="غرفة مزدوجة" data-fr="Chambre double">غرفة مزدوجة</option><option data-ar="جناح عائلي" data-fr="Suite familiale">جناح عائلي</option></select>
+<label for="ci" data-ar="تاريخ الدخول" data-fr="Date d'arrivée">تاريخ الدخول</label><input id="ci" type="date" dir="ltr" aria-describedby="err">
+<label for="co" data-ar="تاريخ الخروج" data-fr="Date de départ">تاريخ الخروج</label><input id="co" type="date" dir="ltr" aria-describedby="err">
+<label for="g" data-ar="عدد الأشخاص" data-fr="Nombre de personnes">عدد الأشخاص</label><input id="g" type="number" inputmode="numeric" dir="ltr" min="1" max="20" value="2">
+<label for="m" data-ar="ملاحظة" data-fr="Remarque">ملاحظة</label><textarea id="m" rows="2"></textarea>
 <button class="btn" onclick="book()" data-ar="ابنِ رسالة الحجز" data-fr="Créer le message de réservation">ابنِ رسالة الحجز</button>
-<p id="err"></p><p id="out" style="white-space:pre-wrap"></p>
+<p id="err" aria-live="polite"></p><p id="out" style="white-space:pre-wrap"></p>
 <small data-ar="في موقع فندقك الحقيقي، هذا الزر يفتح واتساب الفندق مباشرة بالرسالة واجدة. هنا تجربة برك، ما يتبعث والو." data-fr="Sur le vrai site de votre hôtel, ce bouton ouvre directement le WhatsApp de l'hôtel avec le message prêt. Ici, c'est juste un essai, rien n'est envoyé.">في موقع فندقك الحقيقي، هذا الزر يفتح واتساب الفندق مباشرة بالرسالة واجدة. هنا تجربة برك، ما يتبعث والو.</small></div>
 <p style="text-align:center"><a class="btn" href="https://nexoravario.github.io/pro-websites.html" data-ar="شوف خدمة المواقع الاحترافية" data-fr="Voir le service sites professionnels">شوف خدمة المواقع الاحترافية</a></p>
 </div>

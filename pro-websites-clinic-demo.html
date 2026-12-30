@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عينة موقع عيادة تجريبية | NexoraVario</title>
 <meta name="description" content="عينة تجريبية لموقع عيادة من NexoraVario: تخصصات، أطباء، ساعات عمل، وطلب موعد منظم لواتساب، عربية وفرنسية كل لغة وحدها. عيادة وهمية للعرض فقط.">
-<meta name="nexora-build" content="pro-robots-noindex-dedupe-2026-12-30-2047">
+<meta name="nexora-build" content="pro-demo-form-a11y-2026-12-30-2247">
 <meta name="robots" content="noindex,follow">
 <link rel="dns-prefetch" href="https://wa.me"><link rel="canonical" href="https://nexoravario.github.io/pro-websites-clinic-demo.html">
 <meta property="og:title" content="عينة موقع عيادة | NexoraVario"><meta property="og:description" content="شوف كيفاش يبان موقع عيادتك وجرب طلب الموعد قبل ما تخلص."><meta property="og:type" content="website"><meta property="og:url" content="https://nexoravario.github.io/pro-websites-clinic-demo.html"><meta property="og:site_name" content="NexoraVario"><meta property="og:locale" content="ar_AR"><meta name="twitter:card" content="summary"><link rel="icon" href="https://nexoravario.github.io/assets/logo.svg" type="image/svg+xml"><meta name="theme-color" content="#060d1a"><meta name="twitter:title" content="عينة موقع عيادة | NexoraVario"><meta name="twitter:description" content="شوف كيفاش يبان موقع عيادتك وجرب طلب الموعد قبل ما تخلص.">
@@ -28,14 +28,14 @@
 </div>
 <h2 id="book" data-ar="جرب طلب الموعد بنفسك" data-fr="Essayez la demande de rendez-vous">جرب طلب الموعد بنفسك</h2>
 <div class="card">
-<label data-ar="الاسم" data-fr="Nom">الاسم</label><input id="n" autocomplete="name">
-<label data-ar="التخصص" data-fr="Spécialité">التخصص</label><select id="s"><option data-ar="تخصص يتحط هنا" data-fr="Votre spécialité ici">تخصص يتحط هنا</option><option data-ar="تخصص ثاني يتحط هنا" data-fr="Votre deuxième spécialité ici">تخصص ثاني يتحط هنا</option></select>
-<label data-ar="التاريخ المفضل" data-fr="Date souhaitée">التاريخ المفضل</label><input id="d" type="date">
-<label data-ar="الوقت المفضل" data-fr="Heure souhaitée">الوقت المفضل</label><select id="t"><option value="">—</option><option>09:00</option><option>10:00</option><option>11:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select>
-<label data-ar="نوع الطلب" data-fr="Type de demande">نوع الطلب</label><select id="m"><option data-ar="موعد أول" data-fr="Premier rendez-vous">موعد أول</option><option data-ar="متابعة" data-fr="Suivi">متابعة</option><option data-ar="استفسار عام" data-fr="Question générale">استفسار عام</option></select>
+<label for="n" data-ar="الاسم" data-fr="Nom">الاسم</label><input id="n" autocomplete="name" aria-describedby="err">
+<label for="s" data-ar="التخصص" data-fr="Spécialité">التخصص</label><select id="s"><option data-ar="تخصص يتحط هنا" data-fr="Votre spécialité ici">تخصص يتحط هنا</option><option data-ar="تخصص ثاني يتحط هنا" data-fr="Votre deuxième spécialité ici">تخصص ثاني يتحط هنا</option></select>
+<label for="d" data-ar="التاريخ المفضل" data-fr="Date souhaitée">التاريخ المفضل</label><input id="d" type="date" dir="ltr" aria-describedby="err">
+<label for="t" data-ar="الوقت المفضل" data-fr="Heure souhaitée">الوقت المفضل</label><select id="t" aria-describedby="err"><option value="">—</option><option>09:00</option><option>10:00</option><option>11:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select>
+<label for="m" data-ar="نوع الطلب" data-fr="Type de demande">نوع الطلب</label><select id="m"><option data-ar="موعد أول" data-fr="Premier rendez-vous">موعد أول</option><option data-ar="متابعة" data-fr="Suivi">متابعة</option><option data-ar="استفسار عام" data-fr="Question générale">استفسار عام</option></select>
 <small data-ar="بلا تفاصيل طبية في الموقع، هذيك تتقال للطبيب مباشرة. وفي حالة طارئة، اتصل بخدمات الطوارئ مباشرة، ما تستناش رد الموقع." data-fr="Aucun détail médical sur le site, cela se dit directement au médecin. En cas d'urgence, contactez directement les services d'urgence, n'attendez pas une réponse du site.">بلا تفاصيل طبية في الموقع، هذيك تتقال للطبيب مباشرة. وفي حالة طارئة، اتصل بخدمات الطوارئ مباشرة، ما تستناش رد الموقع.</small>
 <p><button class="btn" onclick="book()" data-ar="ابنِ رسالة طلب الموعد" data-fr="Créer le message de demande">ابنِ رسالة طلب الموعد</button></p>
-<p id="err"></p><p id="out" style="white-space:pre-wrap"></p>
+<p id="err" aria-live="polite"></p><p id="out" style="white-space:pre-wrap"></p>
 <small data-ar="هذا طلب موعد برك، التأكيد يجي من العيادة. في موقع عيادتك الحقيقي، هذا الزر يفتح واتساب العيادة مباشرة بالرسالة واجدة. هنا تجربة برك، ما يتبعث والو." data-fr="Ceci est seulement une demande, la confirmation vient de la clinique. Sur le vrai site de votre clinique, ce bouton ouvre directement le WhatsApp de la clinique avec le message prêt. Ici, c'est juste un essai, rien n'est envoyé.">هذا طلب موعد برك، التأكيد يجي من العيادة. في موقع عيادتك الحقيقي، هذا الزر يفتح واتساب العيادة مباشرة بالرسالة واجدة. هنا تجربة برك، ما يتبعث والو.</small></div>
 <p style="text-align:center"><a class="btn" href="https://nexoravario.github.io/pro-websites.html" data-ar="شوف خدمة المواقع الاحترافية" data-fr="Voir le service sites professionnels">شوف خدمة المواقع الاحترافية</a></p>
 </div>
