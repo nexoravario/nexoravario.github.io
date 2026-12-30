@@ -1,0 +1,23 @@
+/* Rafiq daily routine planner */
+.rt-panel{margin:18px 0}
+.rt-warn{border-radius:12px;background:#fff4e0;border-inline-start:6px solid #b26a00;padding:12px 14px;line-height:1.7}
+.rt-tip{border-radius:12px;background:#e8f1fb;border-inline-start:6px solid #2563a8;padding:12px 14px;line-height:1.7}
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 14px}
+.rt-f{display:grid;gap:6px;font-weight:600;margin:12px 0}
+.rt-f select{min-height:48px;padding:10px 12px;border:1px solid var(--border,#cbd5c9);border-radius:12px;font:inherit;background:var(--surface,#fff);color:inherit;width:100%;box-sizing:border-box}
+.rt-f select:focus-visible,.rt-item input:focus-visible,.rt-actions button:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.rt-bar{height:14px;border-radius:999px;background:#e3ead9;overflow:hidden;margin-top:10px}
+.rt-bar i{display:block;height:100%;background:#1e7a3c;border-radius:999px;transition:width .3s ease}
+.rt-count{margin:8px 0 14px}
+.rt-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rt-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border,#d8e2d8);border-radius:14px;padding:14px;background:var(--surface,#fff);cursor:pointer;min-height:48px;box-sizing:border-box}
+.rt-item input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#14532d}
+.rt-item b{display:block}
+.rt-item small{display:block;opacity:.82;margin-top:3px;line-height:1.5}
+.rt-done{border-color:#1e7a3c;background:#eef7ee}
+.rt-verdict{border-radius:12px;background:#f2f2ee;padding:12px 14px;line-height:1.7;margin:14px 0 0}
+.rt-ok{background:#e6f4e6;border-inline-start:6px solid #1e7a3c}
+.rt-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rt-msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+@media(max-width:640px){.rt-list,.rt-grid{grid-template-columns:1fr}.rt-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.rt-bar i{transition:none}}
