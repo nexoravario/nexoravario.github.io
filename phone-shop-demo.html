@@ -98,6 +98,9 @@ select{width:auto;min-width:190px}
 .chip-btn{min-height:48px;padding:9px 22px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
 .chip-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#171106}
 .count{color:var(--muted);font-size:14px;margin-bottom:16px}
+.filter-label{font-weight:900;color:var(--gold2);margin:-12px 0 12px}
+.chips.budget{margin-bottom:24px}
+.empty .btn{margin-top:18px}
 /* product cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:22px}
 .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line2);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
@@ -224,6 +227,13 @@ select{width:100%}
         </select>
       </div>
       <div class="chips" id="chips" role="group" aria-label="تصفية حسب الماركة"></div>
+      <p class="filter-label" id="budgetLabel">حسب الميزانية <span class="muted">(أسعار عينة)</span></p>
+      <div class="chips budget" id="budget" role="group" aria-labelledby="budgetLabel">
+        <button type="button" class="chip-btn" data-min="0" data-max="0" aria-pressed="true">كل الأسعار</button>
+        <button type="button" class="chip-btn" data-min="0" data-max="49999" aria-pressed="false">أقل من 50,000 دينار جزائري</button>
+        <button type="button" class="chip-btn" data-min="50000" data-max="100000" aria-pressed="false">من 50,000 حتى 100,000 دينار جزائري</button>
+        <button type="button" class="chip-btn" data-min="100001" data-max="0" aria-pressed="false">أكثر من 100,000 دينار جزائري</button>
+      </div>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
     </div>
@@ -314,6 +324,7 @@ const phones=[
 ];
 const grid=document.getElementById("grid"),q=document.getElementById("q"),sort=document.getElementById("sort"),chipsBox=document.getElementById("chips"),count=document.getElementById("count");
 let brand="";
+let budgetMin=0,budgetMax=0;
 const brands=["",...new Set(phones.map(p=>p.brand))];
 chipsBox.innerHTML=brands.map(b=>`<button type="button" class="chip-btn" data-brand="${b}" aria-pressed="${b===""}">${b||"كل الماركات"}</button>`).join("");
 chipsBox.addEventListener("click",e=>{
@@ -322,10 +333,23 @@ chipsBox.addEventListener("click",e=>{
   chipsBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
   draw();
 });
+const budgetBox=document.getElementById("budget");
+budgetBox.addEventListener("click",e=>{
+  const btn=e.target.closest(".chip-btn");if(!btn)return;
+  budgetMin=+btn.dataset.min;budgetMax=+btn.dataset.max;
+  budgetBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
+  draw();
+});
+function resetFilters(){
+  q.value="";brand="";budgetMin=0;budgetMax=0;sort.value="";
+  chipsBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.brand==="")));
+  budgetBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.min==="0"&&c.dataset.max==="0")));
+  draw();q.focus();
+}
 function fmt(n){return n.toLocaleString("en-US")}
 function draw(){
   const s=q.value.trim().toLowerCase();
-  let list=phones.filter(p=>(!brand||p.brand===brand)&&p.name.toLowerCase().includes(s));
+  let list=phones.filter(p=>(!brand||p.brand===brand)&&p.name.toLowerCase().includes(s)&&p.price>=budgetMin&&(!budgetMax||p.price<=budgetMax));
   if(sort.value==="low")list=[...list].sort((a,b)=>a.price-b.price);
   if(sort.value==="high")list=[...list].sort((a,b)=>b.price-a.price);
   count.textContent=list.length?`بانو ${list.length} تلفونات`:"";
@@ -336,7 +360,7 @@ function draw(){
     <p class="spec">${p.storage} تخزين · ${p.ram}</p>
     <div class="price-row"><span class="price">${fmt(p.price)} دينار جزائري</span><span class="sample-note">سعر عينة</span></div>
     <button type="button" class="btn btn-wa" onclick="orderWhatsApp('${p.name}')">اطلب في واتساب</button>
-  </article>`).join("")||`<div class="empty">ما لقينا حتى تلفون بهذا الاسم. جرّب اسم آخر ولا امسح البحث.</div>`;
+  </article>`).join("")||`<div class="empty">ما لقينا حتى تلفون بهذي الاختيارات. جرّب ميزانية أخرى ولا امسح الفلاتر.<br><button type="button" class="btn btn-gold" onclick="resetFilters()">امسح الفلاتر</button></div>`;
 }
 q.addEventListener("input",draw);
 sort.addEventListener("change",draw);
