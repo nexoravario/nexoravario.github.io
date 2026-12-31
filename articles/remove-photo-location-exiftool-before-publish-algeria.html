@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح أمني: احذف موقع الصورة قبل ما تنشر صور منتجك بأداة مجانية — NexoraVario</title><meta name="description" content="صورة المنتج قد تحمل إحداثيات مكان التصوير داخلها. افحصها واحذف بيانات الموقع فقط بأداة مجانية مفتوحة المصدر قبل النشر أو الإرسال للزبون."><link rel="canonical" href="https://nexoravario.github.io/articles/remove-photo-location-exiftool-before-publish-algeria.html">
+<meta property="og:title" content="شرح أمني: احذف موقع الصورة قبل ما تنشر صور منتجك بأداة مجانية"><meta property="og:description" content="صورة المنتج قد تحمل إحداثيات مكان التصوير داخلها. افحصها واحذف بيانات الموقع فقط بأداة مجانية مفتوحة المصدر قبل النشر أو الإرسال للزبون."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/remove-photo-location-exiftool-before-publish-algeria.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/exiftool-photo-location.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"شرح أمني: احذف موقع الصورة قبل ما تنشر صور منتجك بأداة مجانية","datePublished":"2026-12-31","author":{"@type":"Organization","name":"NexoraVario"},"mainEntityOfPage":"https://nexoravario.github.io/articles/remove-photo-location-exiftool-before-publish-algeria.html"}</script>
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · أمن</p><h1>شرح أمني: احذف موقع الصورة قبل ما تنشر صور منتجك بأداة مجانية</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-31">31 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/exiftool-photo-location.svg" alt="هاتف يصور منتجا وعلامة موقع محذوفة بجانب الصورة" width="1200" height="675">
+<nav class="toc" aria-label="محتويات المقال"><strong>في هذا المقال</strong><ul><li><a href="#why">علاش الصورة تخبي الموقع</a></li><li><a href="#check">افحص قبل ما تحذف</a></li><li><a href="#steps">الخطوات خطوة بخطوة</a></li><li><a href="#phone">بلا كمبيوتر من الهاتف</a></li><li><a href="#warn">تنبيهات مهمة</a></li><li><a href="#sources">المصادر</a></li></ul></nav>
+<h2 id="why">علاش الصورة تخبي الموقع</h2>
+<p>الهاتف يكتب داخل ملف الصورة معلومات ما تبانش في الصورة نفسها: نوع الهاتف وتاريخ التصوير وأحيانا إحداثيات المكان إذا كان تحديد الموقع خداما في تطبيق الكاميرا. المنصات الكبيرة غالبا تحذف هذه المعلومات عند الرفع، بصح إذا بعثت الملف الأصلي كما هو في رسالة أو رفعته في موقعك أو أرسلته لزبون، يقدر أي واحد يقرأ الإحداثيات ويعرف وين تصورت الصورة بالضبط، دارك أو مخزنك أو محلك.</p>
+<p>الحل ماشي تخاف من النشر، الحل عادة صغيرة: نسخة للنشر نظيفة من الموقع، والنسخة الأصلية تبقى عندك. الأداة المستعملة هنا مجانية ومفتوحة المصدر واسمها يبان في المصادر، وتخدم على الحاسوب بلا ما تبدل جودة الصورة لأنها تمس المعلومات المخبية فقط لا الصورة نفسها.</p>
+<h2 id="check">افحص قبل ما تحذف</h2>
+<p>أولا شوف واش الصورة فيها موقع أصلا. في الهاتف افتح الصورة في المعرض وادخل التفاصيل، إذا لقيت خريطة أو اسم مكان فالموقع مسجل. في الحاسوب الأمر التالي يوريك كل المعلومات المخبية في الملف:</p>
+<p><code dir="ltr">exiftool -a -G1 -s photo.jpg</code></p>
+<p>إذا لقيت أسطرا تبدأ بـ GPS فالإحداثيات موجودة. هذه الخطوة مهمة لأنك تتحقق بنفسك بدل ما تصدق أي تطبيق يقولك نظفنا الصورة.</p>
+<h2 id="steps">الخطوات خطوة بخطوة</h2>
+<ol>
+<li>انسخ الصورة نسخة ثانية للنشر، وخلي الأصلية في ملف وحدها. لا تخدم على النسخة الوحيدة اللي عندك.</li>
+<li>نزل الأداة من موقعها الرسمي في المصادر تحت، وثبتها حسب نظامك.</li>
+<li>احذف بيانات الموقع فقط بهذا الأمر، وهو يخلي باقي المعلومات كيما تاريخ التصوير:</li>
+</ol>
+<p><code dir="ltr">exiftool "-gps:all=" "-xmp:geotag=" photo.jpg</code></p>
+<ol start="4">
+<li>عاود الفحص بنفس أمر الفحص الأول وتأكد بلي أسطر GPS راحت كامل. بعض برامج التعديل تنسخ الموقع في بلاصة ثانية اسمها XMP، ولهذا الأمر فيه الجزء الثاني.</li>
+<li>انشر النسخة النظيفة فقط، واحذف الملف اللي ينتهي اسمه بـ _original من ملف النشر لأنه النسخة قبل الحذف وفيه الموقع مازال.</li>
+</ol>
+<p>وإذا حبيت تحذف كل المعلومات المخبية ماشي الموقع برك، الأمر <code dir="ltr">exiftool -all= photo.jpg</code> يديرها، بصح انتبه بلي يقدر يمس معلومات اتجاه الصورة ولونها في بعض الملفات، فالأحسن للتاجر حذف الموقع فقط كما في الأعلى.</p>
+<h2 id="phone">بلا كمبيوتر من الهاتف</h2>
+<ul>
+<li>اطفي حفظ الموقع في إعدادات الكاميرا من اليوم، هكذا الصور الجديدة ما تسجلش المكان أصلا.</li>
+<li>قبل ما تبعث صورة أصلية، مررها على تعديل صغير كيما قص خفيف أو لقطة شاشة إذا الجودة ما تهمش، لأن النسخة الجديدة غالبا ما تحملش الإحداثيات، بصح الجودة تنقص.</li>
+<li>صور المنتج صورها كما شرحنا في <a href="cod-product-photos-phone-algeria.html">تصوير المنتج بالهاتف</a>، ومن بعد ضغطها كما في <a href="squoosh-compress-product-images-webp-phone.html">ضغط صور المنتج قبل رفعها</a>، والنسخة المضغوطة عادة تفقد المعلومات المخبية، بصح تحقق دايما وما تعتمدش على العادة.</li>
+</ul>
+<h2 id="warn">تنبيهات مهمة</h2>
+<ul>
+<li>حذف الموقع من النسخة المنشورة ما يحذفوش من النسخة الأصلية عندك ولا من نسخ بعثتها قبل.</li>
+<li>واش يبان داخل الصورة نفسها، كيما لافتة محل أو رقم دار، ما يتحذفش بهذه الأداة، راجع الصورة بعينيك قبل النشر.</li>
+<li>نزل الأدوات من مواقعها الرسمية فقط، وحقق من الملفات قبل التثبيت كما في <a href="verify-file-sha256-before-install.html">التحقق من الملف قبل تثبيته</a>.</li>
+<li>حماية الحساب تكمل حماية الصورة: راجع <a href="protect-phone-accounts.html">حماية حسابات الهاتف</a> و<a href="whatsapp-two-step-verification-protect-business.html">التحقق بخطوتين في واتساب</a>.</li>
+</ul>
+<p>وإذا حبيت صفحة منتج بصور نظيفة وسريعة، صفحة الهبوط عندنا من 3000 دينار جزائري، والصفحة مع فيديو إعلاني من 3000 دينار جزائري أيضا، والحزمة المطورة من 6000 دينار جزائري.</p>
+<h2 id="sources">المصادر</h2>
+<ul><li><a href="https://exiftool.org/geotag.html" rel="noopener">توثيق الأداة الرسمي: حذف بيانات GPS وبيانات الموقع في XMP</a></li><li><a href="https://www.ghacks.net/2020/02/01/exiftool-is-an-open-source-and-cross-platform-metadata-editor/" rel="noopener">عرض الأداة المجانية مفتوحة المصدر وأوامر حذف المعلومات المخبية</a></li></ul>
+
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script><script src="../i18n.js?v=20261221-lang" defer></script></body></html>
