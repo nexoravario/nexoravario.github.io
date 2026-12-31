@@ -21,6 +21,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"حانوت التلفونات — عينة موقع احترافي","inLanguage":"ar-DZ","url":"https://nexoravario.github.io/phone-shop-demo.html","description":"عينة موقع لحانوت تلفونات: تلفونات وتصليح وإكسسوارات وطلب واتساب. الأسعار أسعار عينة","isPartOf":{"@type":"WebSite","name":"NexoraVario","url":"https://nexoravario.github.io/"}}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar-DZ","mainEntity":[{"@type":"Question","name":"الأسعار اللي في الموقع حقيقية؟","acceptedAnswer":{"@type":"Answer","text":"لا، هذي عينة والأسعار المعروضة أسعار عينة برك. قبل الإطلاق تتبدل بأسعار الحانوت الحقيقية والتلفونات المتوفرة صح عند صاحب الحانوت."}},{"@type":"Question","name":"كيفاش نطلب تلفون ولا إكسسوار؟","acceptedAnswer":{"@type":"Answer","text":"اضغط اطلب في واتساب في البطاقة، عمر الاسم والكمية وطريقة الاستلام، والموقع يجهزلك رسالة الطلب جاهزة. رقم واتساب الحانوت الحقيقي يتحط قبل الإطلاق والرسالة تروح ليه مباشرة."}},{"@type":"Question","name":"نقدر نقارن بين زوج تلفونات قبل ما نشري؟","acceptedAnswer":{"@type":"Answer","text":"ايه، اضغط زيد للمقارنة في زوج بطاقات والموقع يحطهم قدام بعضاهم بالسومة والتخزين والميزة، ويبينلك فرق السومة. وتقدر ثاني تحفظ تلفون في المفضلة بالقلب وترجع ليه وقت ما تحب."}},{"@type":"Question","name":"عندي تلفون مكسر، كيفاش نطلب التصليح؟","acceptedAnswer":{"@type":"Answer","text":"روح لقسم التصليح، اختر نوع العطل، اكتب موديل تلفونك ووقتاش يناسبك تجيبو، والموقع يجهز رسالة تصليح واضحة. سومة التصليح النهائية تتحدد بعد ما يشوف الحانوت الجهاز."}},{"@type":"Question","name":"تلفوني القديم شحال يسوى؟","acceptedAnswer":{"@type":"Answer","text":"المقدر في الموقع يعطيك قيمة تقريبية على حساب الماركة والحالة، بصح هو تقدير عينة ماشي عرض شراء نهائي. السومة النهائية تتحدد بعد فحص الجهاز في الحانوت."}},{"@type":"Question","name":"موقع كيما هذا لحانوتي شحال يكلف؟","acceptedAnswer":{"@type":"Answer","text":"السومة 29,000 دينار جزائري للموقع برك، والعينة تشوفها قبل ما تخلص وبلا كلمة سر. الاسم والشعار والعنوان وواتساب والأسعار الحقيقية يتحطو بمعلومات حانوتك قبل الإطلاق."}}]}
+</script>
 <style>
 :root{
 --ink:#05070d;--ink2:#0a0e1a;--surface:#0d1220;--surface2:#121a2e;
@@ -214,6 +217,17 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .est-form label{font-weight:800;font-size:15px}
 .est-out{background:rgba(5,7,13,.55);border:1px solid var(--line2);border-radius:20px;padding:22px;text-align:center}
 .est-out b{font-size:32px;color:var(--gold2);display:block}
+/* faq */
+.faq-list{display:grid;gap:14px;max-width:860px}
+.faq-item{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line2);border-radius:22px;overflow:hidden}
+.faq-item[open]{border-color:var(--line)}
+.faq-item summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:22px;line-height:1;transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{color:var(--muted);padding:0 24px 22px;max-width:720px}
+.faq-item p b{color:var(--gold2)}
+@media(max-width:560px){.faq-item summary{padding:18px;font-size:16px}.faq-item p{padding:0 18px 20px}}
 /* info + offer */
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
 .info{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:28px}
@@ -270,7 +284,7 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <span><b>حانوت التلفونات</b><small>اسم الحانوت يتحط هنا</small></span>
     </a>
     <nav class="links" aria-label="أقسام الموقع">
-      <a href="#phones">التلفونات</a><a href="#repair">التصليح</a><a href="#accessories-shop">الإكسسوارات</a><a href="#shop">الحانوت</a>
+      <a href="#phones">التلفونات</a><a href="#repair">التصليح</a><a href="#accessories-shop">الإكسسوارات</a><a href="#faq">الأسئلة</a><a href="#shop">الحانوت</a>
     </nav>
     <span class="pill">عينة تجريبية</span>
   </div>
@@ -408,6 +422,41 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
           <select id="estState"><option value="1">ممتازة بلا خدوش</option><option value="0.75">مليحة مع استعمال عادي</option><option value="0.45">الشاشة ولا البطارية تعبانة</option></select>
           <div class="est-out" aria-live="polite"><span class="muted">القيمة التقريبية</span><b id="estOut">اختر الماركة أولا</b><span class="muted">تقدير عينة، ماشي عرض شراء نهائي</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">قبل ما تسقسي</span><h2>أسئلة تتسقسى بزاف</h2></div>
+        <p>أجوبة واضحة على الطلب والتصليح والأسعار، باش الزبون يلقى الجواب بلا ما يستنى.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>الأسعار اللي في الموقع حقيقية؟</summary>
+          <p>لا، هذي عينة والأسعار المعروضة <b>أسعار عينة</b> برك. قبل الإطلاق تتبدل بأسعار الحانوت الحقيقية والتلفونات المتوفرة صح عند صاحب الحانوت.</p>
+        </details>
+        <details class="faq-item">
+          <summary>كيفاش نطلب تلفون ولا إكسسوار؟</summary>
+          <p>اضغط اطلب في واتساب في البطاقة، عمر الاسم والكمية وطريقة الاستلام، والموقع يجهزلك رسالة الطلب جاهزة. رقم واتساب الحانوت الحقيقي يتحط قبل الإطلاق والرسالة تروح ليه مباشرة.</p>
+        </details>
+        <details class="faq-item">
+          <summary>نقدر نقارن بين زوج تلفونات قبل ما نشري؟</summary>
+          <p>ايه، اضغط زيد للمقارنة في زوج بطاقات والموقع يحطهم قدام بعضاهم بالسومة والتخزين والميزة، ويبينلك فرق السومة. وتقدر ثاني تحفظ تلفون في المفضلة بالقلب وترجع ليه وقت ما تحب.</p>
+        </details>
+        <details class="faq-item">
+          <summary>عندي تلفون مكسر، كيفاش نطلب التصليح؟</summary>
+          <p>روح لقسم التصليح، اختر نوع العطل، اكتب موديل تلفونك ووقتاش يناسبك تجيبو، والموقع يجهز رسالة تصليح واضحة. سومة التصليح النهائية تتحدد بعد ما يشوف الحانوت الجهاز.</p>
+        </details>
+        <details class="faq-item">
+          <summary>تلفوني القديم شحال يسوى؟</summary>
+          <p>المقدر في الموقع يعطيك قيمة تقريبية على حساب الماركة والحالة، بصح هو <b>تقدير عينة ماشي عرض شراء نهائي</b>. السومة النهائية تتحدد بعد فحص الجهاز في الحانوت.</p>
+        </details>
+        <details class="faq-item">
+          <summary>موقع كيما هذا لحانوتي شحال يكلف؟</summary>
+          <p>السومة <b>29,000 دينار جزائري</b> للموقع برك، والعينة تشوفها قبل ما تخلص وبلا كلمة سر. الاسم والشعار والعنوان وواتساب والأسعار الحقيقية يتحطو بمعلومات حانوتك قبل الإطلاق.</p>
+        </details>
       </div>
     </div>
   </section>
