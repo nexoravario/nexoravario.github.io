@@ -157,6 +157,16 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .compare-table thead th{border-top:0;color:var(--gold2);font-size:17px}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
+/* accessories shop */
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.acc-card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line2);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.acc-card:hover{transform:translateY(-5px);border-color:var(--line)}
+.acc-ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:rgba(216,178,92,.10);border:1px solid var(--line);margin-bottom:16px}
+.acc-ic svg{width:32px;height:32px;stroke:var(--gold2)}
+.acc-cat{color:var(--gold);font-size:13px;font-weight:900}
+.acc-card h3{font-size:20px;margin:2px 0 4px}
+.acc-card .spec{margin:0 0 14px}
+.acc-card .btn{width:100%;justify-content:center;margin-top:16px;min-height:52px}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:22px}
 .svc article{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:30px}
@@ -214,7 +224,7 @@ select{width:100%}
       <span><b>حانوت التلفونات</b><small>اسم الحانوت يتحط هنا</small></span>
     </a>
     <nav class="links" aria-label="أقسام الموقع">
-      <a href="#phones">التلفونات</a><a href="#repair">التصليح</a><a href="#accessories">الإكسسوارات</a><a href="#shop">الحانوت</a>
+      <a href="#phones">التلفونات</a><a href="#repair">التصليح</a><a href="#accessories-shop">الإكسسوارات</a><a href="#shop">الحانوت</a>
     </nav>
     <span class="pill">عينة تجريبية</span>
   </div>
@@ -285,7 +295,7 @@ select{width:100%}
         <div><span class="eyebrow">الخدمات</span><h2>التصليح والإكسسوارات</h2></div>
         <p>التشخيص واضح والسومة تتقال قبل ما تبدأ الخدمة.</p>
       </div>
-      <div class="svc" id="accessories">
+      <div class="svc">
         <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M7 8l4 3-3 3 6 4"/></svg></div><h3>تصليح الشاشة</h3><p>شاشات أصلية وبديلة حسب اختيارك، والفحص قبل التركيب.</p></article>
         <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="8" width="15" height="9" rx="2"/><line x1="21" y1="11" x2="21" y2="14"/><path d="M11 9.5L8.5 13H11l-1.5 3"/></svg></div><h3>البطارية والشحن</h3><p>فحص البطارية ومنفذ الشحن والشاحن، وتبديل القطع التالفة.</p></article>
         <article><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div><h3>الإكسسوارات</h3><p>كفرات، حماية شاشة، شواحن سريعة وسماعات بأسعار واضحة.</p></article>
@@ -320,6 +330,18 @@ select{width:100%}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="accessories-shop" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">الإكسسوارات</span><h2>كمل تلفونك بالإكسسوارات</h2></div>
+        <p>اختر النوع وشوف السومة، واضغط اطلب باش تجهز طلبك في واتساب. الأسعار هنا عينة برك وتتبدل بأسعار الحانوت الحقيقية.</p>
+      </div>
+      <div class="chips" id="accChips" role="group" aria-label="نوع الإكسسوار"></div>
+      <p class="count" id="accCount" aria-live="polite"></p>
+      <div class="acc-grid" id="accGrid"></div>
     </div>
   </section>
 
@@ -510,6 +532,38 @@ function estimate(){
 }
 estBrand.addEventListener("change",estimate);
 estState.addEventListener("change",estimate);
+const accessories=[
+{name:"كفر سيليكون شفاف",cat:"الحماية",spec:"يحمي الظهر والجوانب وما يصفرش بسرعة",price:800,icon:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="10" cy="6" r="1.4"/>'},
+{name:"حماية شاشة زجاج",cat:"الحماية",spec:"زجاج مقوى ضد الخدوش والضربات الخفيفة",price:500,icon:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7l3 3-2 3 4 4"/>'},
+{name:"شاحن سريع 25W",cat:"الشحن",spec:"شحن سريع للتلفونات اللي تدعمو، مع كابل",price:1800,icon:'<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M9 7V3M15 7V3M12.5 10L10 14h3l-1.5 3"/>'},
+{name:"كابل USB-C مضفر",cat:"الشحن",spec:"طول متر، يقاوم التقطع والانحناء",price:700,icon:'<path d="M4 18c6 0 6-12 12-12"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="5" rx="1.5"/>'},
+{name:"سماعات بلوتوث",cat:"الصوت",spec:"صوت واضح ومكالمات، وعلبة شحن صغيرة",price:3500,icon:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'},
+{name:"باور بانك 10000",cat:"الشحن",spec:"يشحن تلفونك مرتين تقريبا، منفذ USB-C",price:4500,icon:'<rect x="3" y="8" width="15" height="9" rx="2"/><line x1="21" y1="11" x2="21" y2="14"/><path d="M11 9.5L8.5 13H11l-1.5 3"/>'}
+];
+const accGrid=document.getElementById("accGrid"),accChips=document.getElementById("accChips"),accCount=document.getElementById("accCount");
+let accCat="";
+const accCats=["",...new Set(accessories.map(a=>a.cat))];
+accChips.innerHTML=accCats.map(c=>`<button type="button" class="chip-btn" data-cat="${c}" aria-pressed="${c===""}">${c||"الكل"}</button>`).join("");
+function drawAcc(){
+  const list=accessories.filter(a=>!accCat||a.cat===accCat);
+  accCount.textContent=list.length?`بانو ${list.length} إكسسوارات`:"";
+  accGrid.innerHTML=list.map(a=>`
+  <article class="acc-card">
+    <div class="acc-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">${a.icon}</svg></div>
+    <span class="acc-cat">${a.cat}</span>
+    <h3>${a.name}</h3>
+    <p class="spec">${a.spec}</p>
+    <div class="price-row"><span class="price">${fmt(a.price)} دينار جزائري</span><span class="sample-note">سعر عينة</span></div>
+    <button type="button" class="btn btn-wa" onclick="orderWhatsApp('${a.name}')">اطلب في واتساب</button>
+  </article>`).join("");
+}
+accChips.addEventListener("click",e=>{
+  const btn=e.target.closest(".chip-btn");if(!btn)return;
+  accCat=btn.dataset.cat;
+  accChips.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
+  drawAcc();
+});
+drawAcc();
 let repairFault="شاشة مكسرة";
 const repairChips=document.getElementById("repairChips"),repairModel=document.getElementById("repairModel"),repairWhen=document.getElementById("repairWhen"),repairNote=document.getElementById("repairNote"),repairOut=document.getElementById("repairOut"),repairMsg=document.getElementById("repairMsg"),repairHint=document.getElementById("repairHint");
 repairChips.addEventListener("click",e=>{
