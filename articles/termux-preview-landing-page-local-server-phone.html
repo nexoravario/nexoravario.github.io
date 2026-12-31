@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شرح Termux: عاين صفحة الهبوط في هاتفك قبل ما تنشرها بأمر واحد — NexoraVario</title><meta name="description" content="شغل خادما محليا صغيرا في Termux وافتح صفحة الهبوط في متصفح هاتفك كما يراها الزبون، مع حدود الأمان التي لا تتجاوزها."><link rel="canonical" href="https://nexoravario.github.io/articles/termux-preview-landing-page-local-server-phone.html">
+<meta property="og:title" content="شرح Termux: عاين صفحة الهبوط في هاتفك قبل ما تنشرها بأمر واحد"><meta property="og:description" content="شغل خادما محليا صغيرا في Termux وافتح صفحة الهبوط في متصفح هاتفك كما يراها الزبون، مع حدود الأمان التي لا تتجاوزها."><meta property="og:type" content="article"><meta property="og:url" content="https://nexoravario.github.io/articles/termux-preview-landing-page-local-server-phone.html"><meta property="og:image" content="https://nexoravario.github.io/assets/articles/termux-local-preview.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"شرح Termux: عاين صفحة الهبوط في هاتفك قبل ما تنشرها بأمر واحد","datePublished":"2026-12-31","author":{"@type":"Organization","name":"NexoraVario"},"mainEntityOfPage":"https://nexoravario.github.io/articles/termux-preview-landing-page-local-server-phone.html"}</script>
+<link rel="icon" href="../assets/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@400;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="NexoraVario"><span class="en">NexoraVario</span></a><button class="nav-toggle" id="navToggle" aria-label="القائمة">☰</button><ul class="nav-links" id="navLinks"><li><a href="../articles.html">الشروحات والمقالات والأخبار</a></li><li><a href="../index.html#services">الخدمات</a></li><li><a href="../links.html">روابطنا</a></li></ul></div></header>
+<main><article class="article-body"><p class="article-kicker">شروحات · Termux</p><h1>شرح Termux: عاين صفحة الهبوط في هاتفك قبل ما تنشرها بأمر واحد</h1><p class="article-meta">NexoraVario · <time datetime="2026-12-31">31 ديسمبر 2026</time></p>
+<img class="article-hero" src="../assets/articles/termux-local-preview.svg" alt="هاتف يعرض صفحة هبوط محلية ونافذة أوامر بجانبها" width="1200" height="675">
+<nav class="toc" aria-label="محتويات الشرح"><strong>في هذا الشرح</strong><ul><li><a href="#why">علاش تعاين محليا قبل النشر</a></li><li><a href="#need">واش تحتاج</a></li><li><a href="#steps">الخطوات خطوة بخطوة</a></li><li><a href="#check">واش تفحص في المعاينة</a></li><li><a href="#errors">أخطاء شائعة وحلولها</a></li><li><a href="#safety">حدود الأمان</a></li><li><a href="#sources">المصادر</a></li></ul></nav>
+<h2 id="why">علاش تعاين محليا قبل النشر</h2>
+<p>فتح ملف الصفحة مباشرة من مدير الملفات يخفي عليك مشاكل حقيقية: مسارات صور تنكسر، وخطوط لا تحمل، وأزرار تخرج عن الشاشة. الخادم المحلي يقدم الصفحة للمتصفح كما يقدمها موقع منشور، فتراها في هاتفك بالعرض الحقيقي الذي يراه الزبون، وتصلح قبل ما يصل الرابط إلى أي واحد.</p>
+<p>هذه الطريقة مجانية وتعمل بلا استضافة وبلا حساب، وتنفع كل من يبني صفحة هبوط أو صفحة منتج بهاتفه. وإذا كانت هذه أول مرة تستعمل فيها Termux فابدأ من <a href="termux-intro.html">مقدمة Termux من الهاتف</a> ثم ارجع هنا.</p>
+<h2 id="need">واش تحتاج</h2>
+<ul><li>تطبيق Termux مثبت من مصدره الرسمي.</li><li>لغة Python مثبتة داخله، وشرحنا تثبيتها وأول سكربت في <a href="python-termux-first-script-phone.html">أول سكربت Python في Termux</a>.</li><li>مجلد فيه ملف صفحتك، واسمه عادة index.html مع صوره وملفاته بجانبه.</li></ul>
+<h2 id="steps">الخطوات خطوة بخطوة</h2>
+<ol>
+<li>افتح Termux وادخل إلى مجلد الصفحة بأمر تغيير المجلد، مثلا إذا كان المجلد في ذاكرة الهاتف المشتركة بعد منح الصلاحية:</li>
+</ol>
+<pre dir="ltr"><code>cd ~/storage/shared/my-page</code></pre>
+<ol start="2">
+<li>شغل الخادم المحلي المدمج في Python واربطه بهاتفك فقط، لا بالشبكة كلها:</li>
+</ol>
+<pre dir="ltr"><code>python -m http.server 8000 --bind 127.0.0.1</code></pre>
+<ol start="3">
+<li>اترك نافذة Termux مفتوحة، وافتح متصفح هاتفك واكتب العنوان المحلي التالي:</li>
+</ol>
+<pre dir="ltr"><code>http://127.0.0.1:8000</code></pre>
+<ol start="4">
+<li>ستظهر صفحتك كما ستظهر للزبون. كل مرة تعدل ملفا، حدث الصفحة في المتصفح لترى النتيجة مباشرة.</li>
+<li>كي تكمل، ارجع إلى Termux وأوقف الخادم بمفتاحي التحكم وحرف C معا من لوحة المفاتيح الإضافية، ولا تتركه يعمل في الخلفية.</li>
+</ol>
+<p>الرقم 8000 هو المنفذ الافتراضي في توثيق Python الرسمي، وتستطيع تغييره إذا كان مشغولا. وخيار الربط بالعنوان المحلي يجعل الخادم يسمع هاتفك فقط، وهذا هو الفرق بين معاينة خاصة ونشر مفتوح على الشبكة.</p>
+<h2 id="check">واش تفحص في المعاينة</h2>
+<ul>
+<li>العنوان والسعر وزر الطلب ظاهرون في أول شاشة بلا تمرير طويل، وأقسام الصفحة مرتبة كما شرحنا في <a href="cod-landing-page-sections-algeria.html">أقسام صفحة الهبوط التي تبيع</a>.</li>
+<li>النص العربي لا يخرج عن حافة الشاشة، والصور لا تدفع الأزرار إلى الخارج.</li>
+<li>زر الطلب ورقم الهاتف يعملان باللمس، والحقول تكتب فيها بلا ما تقفز الصفحة.</li>
+<li>الصور تظهر كلها، فالصورة المكسورة في المعاينة ستبقى مكسورة عند الزبون.</li>
+<li>الصفحة تفتح بسرعة مقبولة، ونصائح السرعة جمعناها في <a href="cod-landing-page-speed-phone.html">تسريع صفحة الهبوط في الهاتف</a>.</li>
+</ul>
+<h2 id="errors">أخطاء شائعة وحلولها</h2>
+<ul>
+<li>ظهرت قائمة ملفات بدل الصفحة: اسم ملفك ليس index.html، فافتح اسمه الكامل في العنوان أو أعد تسميته.</li>
+<li>رسالة أن المنفذ مستعمل: خادم قديم ما زال يعمل، أوقفه أو غير الرقم إلى 8001 وافتح العنوان بالرقم الجديد.</li>
+<li>الصور لا تظهر: مسارها في الصفحة لا يطابق مكانها الحقيقي بجانب الملف، صحح المسار لا الصورة.</li>
+<li>التعديل لا يظهر: المتصفح يحتفظ بنسخة قديمة، حدث الصفحة تحديثا كاملا أو أضف علامة استفهام ورقما جديدا آخر العنوان.</li>
+</ul>
+<h2 id="safety">حدود الأمان</h2>
+<p>توثيق Python الرسمي يحذر صراحة: هذا الخادم الصغير ليس للنشر الحقيقي، فهو يطبق فحوص أمان أساسية فقط. لذلك استعمله للمعاينة في هاتفك فقط، واربطه دائما بالعنوان المحلي، ولا تفتحه على شبكة مقهى أو شبكة عامة، ولا تضع في مجلده ملفات خاصة أو مفاتيح أو كلمات سر، لأن كل ما في المجلد يصبح قابلا للطلب من المتصفح.</p>
+<p>وإذا أردت صفحة هبوط جاهزة للبيع بدل بنائها بنفسك، فصفحة الهبوط عندنا من 3000 دينار جزائري، والصفحة مع فيديو إعلاني من 3000 دينار جزائري أيضا، والحزمة المطورة من 6000 دينار جزائري.</p>
+<h2 id="sources">المصادر</h2>
+<ul><li><a href="https://docs.python.org/release/3.14.2/library/http.server.html#module-http.server" rel="noopener">توثيق Python الرسمي: الخادم المحلي والمنفذ والربط بالعنوان المحلي وتحذير النشر</a></li></ul>
+
+<a class="back-link" href="../articles.html">→ العودة إلى القسم</a></article></main>
+<footer class="site"><div class="wrap"><div class="foot-brand"><span class="en">NexoraVario</span></div><p>تقنية وخدمات رقمية من الجزائر</p><p>© <span id="year">2026</span> NexoraVario</p></div></footer><script src="../script.js"></script><script src="../i18n.js?v=20261221-lang" defer></script></body></html>
