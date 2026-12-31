@@ -1,0 +1,14 @@
+/* Rafiq tools directory */
+.dr-panel{margin:18px 0}
+.dr-tools{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end;margin-top:12px}
+.dr-f{display:grid;gap:6px;font-weight:600}
+.dr-f input,.dr-f select{min-height:48px;padding:10px 12px;border:1px solid var(--border,#cbd5c9);border-radius:12px;font:inherit;background:var(--surface,#fff);color:inherit;width:100%;box-sizing:border-box}
+.dr-f input:focus-visible,.dr-f select:focus-visible,.dr-card:focus-visible,.dr-tools button:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.dr-count{margin:12px 0}
+.dr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dr-card{display:grid;gap:6px;text-align:start;border:1px solid var(--border,#d8e2d8);border-radius:14px;padding:14px;background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer;min-height:64px;box-sizing:border-box}
+.dr-card:hover{border-color:#1e7a3c;background:#eef7ee}
+.dr-cat{font-size:.85em;font-weight:700;color:#14532d}
+.dr-empty{border-radius:12px;background:#f2f2ee;padding:12px 14px;line-height:1.7}
+.dr-highlight{outline:4px solid #1e7a3c;outline-offset:4px}
+@media(max-width:640px){.dr-tools{grid-template-columns:1fr}.dr-grid{grid-template-columns:1fr}.dr-tools button{width:100%}}
