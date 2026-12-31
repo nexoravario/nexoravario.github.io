@@ -1,12 +1,26 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar-DZ" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حانوت التلفونات — عينة موقع احترافي | NexoraVario</title>
-<meta name="description" content="عينة موقع فاخر لحانوت تلفونات: هواتف، تصليح، إكسسوارات وطلب واتساب">
+<title>حانوت التلفونات — تلفونات وتصليح وإكسسوارات | عينة NexoraVario</title>
+<meta name="description" content="عينة موقع احترافي لحانوت تلفونات في الجزائر: شوف التلفونات وقارن الأسعار، اطلب تصليح الشاشة والبطارية، واختار الإكسسوارات، والطلب يجهز في واتساب. الأسعار المعروضة أسعار عينة حتى تتحط أسعار الحانوت الحقيقية">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://nexoravario.github.io/phone-shop-demo.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Crect x='20' y='8' width='24' height='48' rx='6' fill='none' stroke='%23d8b25c' stroke-width='4'/%3E%3Cline x1='27' y1='49' x2='37' y2='49' stroke='%23d8b25c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_DZ">
+<meta property="og:site_name" content="حانوت التلفونات">
+<meta property="og:title" content="حانوت التلفونات — تلفونات وتصليح وإكسسوارات">
+<meta property="og:description" content="شوف التلفونات وقارن، اطلب التصليح والإكسسوارات، وجهز طلبك في واتساب. هذي عينة والأسعار أسعار عينة">
+<meta property="og:url" content="https://nexoravario.github.io/phone-shop-demo.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حانوت التلفونات — تلفونات وتصليح وإكسسوارات">
+<meta name="twitter:description" content="شوف التلفونات وقارن، اطلب التصليح والإكسسوارات، وجهز طلبك في واتساب. هذي عينة والأسعار أسعار عينة">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"حانوت التلفونات — عينة موقع احترافي","inLanguage":"ar-DZ","url":"https://nexoravario.github.io/phone-shop-demo.html","description":"عينة موقع لحانوت تلفونات: تلفونات وتصليح وإكسسوارات وطلب واتساب. الأسعار أسعار عينة","isPartOf":{"@type":"WebSite","name":"NexoraVario","url":"https://nexoravario.github.io/"}}
+</script>
 <style>
 :root{
 --ink:#05070d;--ink2:#0a0e1a;--surface:#0d1220;--surface2:#121a2e;
@@ -270,6 +284,8 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div class="cta-row">
           <a class="btn btn-wa" href="#phones">شوف التلفونات والأسعار</a>
           <a class="btn btn-ghost" href="#repair">خدمة التصليح</a>
+          <button type="button" class="btn btn-ghost" id="shareSite">شارك الموقع</button>
+          <span class="muted" id="shareHint" aria-live="polite"></span>
         </div>
         <div class="trust">
           <div><b>فحص قبل البيع</b><span>كل جهاز يتراجع قبل ما يخرج</span></div>
@@ -732,6 +748,21 @@ document.getElementById("repairCopy").addEventListener("click",async e=>{
   },{rootMargin:"-38% 0px -55% 0px"});
   links.forEach(a=>{const sec=document.getElementById(a.dataset.nav);if(sec)io.observe(sec)});
 })();
+/* share the shop link (native share sheet, clipboard fallback) */
+document.getElementById("shareSite").addEventListener("click",async e=>{
+  const btn=e.currentTarget,hint=document.getElementById("shareHint");
+  const data={title:"حانوت التلفونات",text:"شوف التلفونات والتصليح والإكسسوارات وجهز طلبك في واتساب",url:"https://nexoravario.github.io/phone-shop-demo.html"};
+  hint.textContent="";
+  try{
+    if(navigator.share){await navigator.share(data);return}
+    await navigator.clipboard.writeText(data.url);
+    btn.textContent="تنسخ الرابط";
+    setTimeout(()=>{btn.textContent="شارك الموقع"},2200);
+  }catch(err){
+    if(err&&err.name==="AbortError")return;
+    hint.textContent="المشاركة ما مشاتش هنا، انسخ رابط الموقع من المتصفح";
+  }
+});
 </script>
 </body>
 </html>
