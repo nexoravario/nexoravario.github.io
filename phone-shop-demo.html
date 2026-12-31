@@ -155,6 +155,12 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .compare-table th,.compare-table td{padding:13px 10px;border-top:1px solid var(--line2);text-align:right;vertical-align:top;overflow-wrap:anywhere}
 .compare-table th:first-child{width:27%;color:var(--muted)}
 .compare-table thead th{border-top:0;color:var(--gold2);font-size:17px}
+.order-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.order-form label{font-weight:800;font-size:15px;display:grid;gap:8px}
+.order-form .full{grid-column:1/-1}
+.order-item{background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:16px;font-weight:900}
+.order-item span{display:block;color:var(--gold2);font-size:20px}
+@media(max-width:700px){.order-form{grid-template-columns:1fr}}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
 /* accessories shop */
@@ -411,6 +417,33 @@ select{width:100%}
   <div id="compareBody"></div>
 </dialog>
 
+
+<dialog class="compare-dialog" id="orderDialog" aria-labelledby="orderTitle">
+  <div class="compare-head">
+    <div><span class="eyebrow">طلب واتساب</span><h2 id="orderTitle">جهز طلبك في ثواني</h2></div>
+    <button type="button" class="compare-close" id="orderClose" aria-label="اغلق الطلب">×</button>
+  </div>
+  <div class="order-item">راك تطلب<span id="orderItem"></span><small class="muted" id="orderPrice"></small></div>
+  <div class="order-form">
+    <label for="orderName">اسمك<input id="orderName" type="text" placeholder="اكتب اسمك" autocomplete="name"></label>
+    <label for="orderQty">الكمية<select id="orderQty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    <label for="orderWay">كيفاش تستلم<select id="orderWay"><option>نستلم من الحانوت</option><option>توصيل والدفع عند الاستلام</option></select></label>
+    <label for="orderWilaya">الولاية<input id="orderWilaya" type="text" placeholder="مثال البليدة" autocomplete="off"></label>
+    <label class="full" for="orderNote">ملاحظة إذا حبيت<textarea id="orderNote" placeholder="مثال اللون ولا وقتاش تحتاجو"></textarea></label>
+  </div>
+  <div class="repair-actions" style="margin-top:20px">
+    <button type="button" class="btn btn-wa" id="orderBuild">جهز رسالة الطلب</button>
+    <span class="muted" id="orderHint" aria-live="polite"></span>
+  </div>
+  <div class="repair-out" id="orderOut" hidden>
+    <pre id="orderMsg"></pre>
+    <div class="repair-actions">
+      <button type="button" class="btn btn-gold" id="orderCopy">انسخ الرسالة</button>
+      <span class="muted">رقم واتساب الحانوت الحقيقي يتحط قبل الإطلاق، والرسالة تروح ليه مباشرة</span>
+    </div>
+  </div>
+</dialog>
+
 <a class="fab" href="#phones" onclick="return orderWhatsApp('استفسار عام')">
   <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
   اطلب في واتساب
@@ -516,10 +549,41 @@ compareOpen.addEventListener("click",()=>{
 });
 document.getElementById("compareClose").addEventListener("click",()=>compareDialog.close());
 compareDialog.addEventListener("click",e=>{if(e.target===compareDialog)compareDialog.close()});
+let orderCurrent={name:"",price:0};
 function orderWhatsApp(item){
-  alert("هنا يتحط رقم واتساب الحانوت الحقيقي قبل الإطلاق.\nالطلب: "+item);
+  const found=[...phones,...accessories].find(x=>x.name===item);
+  orderCurrent={name:item,price:found?found.price:0};
+  document.getElementById("orderItem").textContent=item;
+  document.getElementById("orderPrice").textContent=found?fmt(found.price)+" دينار جزائري — سعر عينة":"السومة تتأكد في الحانوت";
+  document.getElementById("orderOut").hidden=true;
+  document.getElementById("orderHint").textContent="";
+  const d=document.getElementById("orderDialog");
+  if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
   return false;
 }
+document.getElementById("orderClose").addEventListener("click",()=>document.getElementById("orderDialog").close());
+document.getElementById("orderDialog").addEventListener("click",e=>{if(e.target.id==="orderDialog")e.target.close()});
+document.getElementById("orderBuild").addEventListener("click",()=>{
+  const name=document.getElementById("orderName").value.trim();
+  const wilaya=document.getElementById("orderWilaya").value.trim();
+  const way=document.getElementById("orderWay").value;
+  const hint=document.getElementById("orderHint");
+  if(!name){hint.textContent="اكتب اسمك أولا باش الطلب يكون واضح";document.getElementById("orderName").focus();return}
+  if(way.includes("توصيل")&&!wilaya){hint.textContent="اكتب الولاية باش يتحسب التوصيل";document.getElementById("orderWilaya").focus();return}
+  hint.textContent="";
+  const qty=+document.getElementById("orderQty").value;
+  const note=document.getElementById("orderNote").value.trim();
+  const total=orderCurrent.price?fmt(orderCurrent.price*qty)+" دينار جزائري (سعر عينة)":"تتأكد في الحانوت";
+  document.getElementById("orderMsg").textContent=["السلام عليكم","اسمي "+name,"حاب نطلب "+orderCurrent.name,"الكمية "+qty,"المجموع التقريبي "+total,"الاستلام "+way,wilaya?"الولاية "+wilaya:"",note?"ملاحظة "+note:""].filter(Boolean).join("\n");
+  const out=document.getElementById("orderOut");out.hidden=false;
+  out.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("orderCopy").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{await navigator.clipboard.writeText(document.getElementById("orderMsg").textContent);btn.textContent="تنسخت الرسالة"}
+  catch(err){document.getElementById("orderHint").textContent="النسخ ما مشاش هنا، حدد الرسالة وانسخها بيدك"}
+  setTimeout(()=>{btn.textContent="انسخ الرسالة"},2200);
+});
 const strip=document.getElementById("strip");
 const words=["Samsung","Apple","Xiaomi","Realme","تصليح الشاشة","إكسسوارات","نقل البيانات","الدفع عند الاستلام"];
 strip.innerHTML=[...words,...words].map(w=>`<span>${w} <b>◆</b></span>`).join("");
