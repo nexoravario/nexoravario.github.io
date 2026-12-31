@@ -220,6 +220,19 @@ select{width:100%}
 .offer{padding:42px 22px}
 .brand small{display:none}
 }
+
+/* mobile quick nav */
+section[id]{scroll-margin-top:86px}
+.quicknav{display:none}
+@media(max-width:760px){
+.quicknav{position:fixed;inset-inline:0;bottom:0;z-index:62;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(8,11,20,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.quicknav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:14px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:800;line-height:1.3}
+.quicknav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quicknav a.on{color:var(--gold);background:rgba(216,178,92,.1)}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.fab{bottom:calc(88px + env(safe-area-inset-bottom));inset-inline-start:16px;padding:13px 20px;min-height:52px}
+.compare-bar{bottom:calc(152px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -402,6 +415,14 @@ select{width:100%}
     <span>الاسم والشعار والأسعار الحقيقية يتبدلو بمعلومات الحانوت</span>
   </div>
 </footer>
+
+<nav class="quicknav" aria-label="تنقل سريع">
+  <a href="#phones" data-nav="phones"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>التلفونات</a>
+  <a href="#repair" data-nav="repair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5L3 17.4V21h3.6l6.1-6.1a4.2 4.2 0 0 0 5-5.6l-2.9 2.9-2.4-.7-.7-2.4 2.9-2.8z"/></svg>التصليح</a>
+  <a href="#accessories-shop" data-nav="accessories-shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.6"/><rect x="17" y="14" width="4" height="7" rx="1.6"/></svg>إكسسوارات</a>
+  <a href="#shop" data-nav="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 5.6 4h12.8L20 10.5a3.4 3.4 0 0 1-6.8 0 3.4 3.4 0 0 1-6.4 0A3.4 3.4 0 0 1 4 10.5z"/><path d="M5.5 14v6.5h13V14"/><path d="M9.5 20.5v-4h5v4"/></svg>الحانوت</a>
+</nav>
+
 
 <div class="compare-bar" id="compareBar" hidden>
   <p id="compareText" aria-live="polite"></p>
@@ -650,6 +671,21 @@ document.getElementById("repairCopy").addEventListener("click",async e=>{
   catch(err){repairHint.textContent="النسخ ما مشاش هنا، حدد الرسالة وانسخها بيدك"}
   setTimeout(()=>{btn.textContent="انسخ الرسالة"},2200);
 });
+
+/* mobile quick nav active section */
+(function(){
+  const links=[...document.querySelectorAll(".quicknav a[data-nav]")];
+  if(!links.length||!("IntersectionObserver" in window))return;
+  const byId={};links.forEach(a=>byId[a.dataset.nav]=a);
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.toggle("on",a===byId[e.target.id]));
+      }
+    });
+  },{rootMargin:"-38% 0px -55% 0px"});
+  links.forEach(a=>{const sec=document.getElementById(a.dataset.nav);if(sec)io.observe(sec)});
+})();
 </script>
 </body>
 </html>
