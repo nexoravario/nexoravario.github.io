@@ -161,6 +161,17 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .order-item{background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:16px;font-weight:900}
 .order-item span{display:block;color:var(--gold2);font-size:20px}
 @media(max-width:700px){.order-form{grid-template-columns:1fr}}
+.detail-btn{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line2);color:var(--ivory)}
+.detail-hero{height:230px;border-radius:22px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:20px}
+.detail-hero .mini{width:104px;height:208px}
+.detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.detail-specs div{background:rgba(5,7,13,.45);border:1px solid var(--line2);border-radius:16px;padding:14px}
+.detail-specs span{display:block;color:var(--muted);font-size:13px}
+.detail-specs b{font-size:17px}
+.detail-price{flex-direction:column;align-items:flex-start;gap:2px}
+.detail-price .price{white-space:nowrap}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.detail-actions{grid-template-columns:1fr}.detail-specs{grid-template-columns:1fr 1fr}}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
 /* accessories shop */
@@ -439,6 +450,14 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 </dialog>
 
 
+<dialog class="compare-dialog" id="detailDialog" aria-labelledby="detailTitle">
+  <div class="compare-head">
+    <div><span class="eyebrow">تفاصيل التلفون</span><h2 id="detailTitle" dir="ltr" style="text-align:right"></h2></div>
+    <button type="button" class="compare-close" id="detailClose" aria-label="اغلق التفاصيل">×</button>
+  </div>
+  <div id="detailBody"></div>
+</dialog>
+
 <dialog class="compare-dialog" id="orderDialog" aria-labelledby="orderTitle">
   <div class="compare-head">
     <div><span class="eyebrow">طلب واتساب</span><h2 id="orderTitle">جهز طلبك في ثواني</h2></div>
@@ -534,11 +553,38 @@ function draw(){
       <button type="button" class="btn btn-wa" onclick="orderWhatsApp('${p.name}')">اطلب في واتساب</button>
       <button type="button" class="btn compare-btn" aria-pressed="${compareNames.has(p.name)}" onclick="toggleCompare('${p.name}')">${compareNames.has(p.name)?"راه في المقارنة":"زيد للمقارنة"}</button>
     </div>
+    <button type="button" class="btn detail-btn" onclick="openDetail('${p.name}')">شوف التفاصيل</button>
   </article>`).join("")||`<div class="empty">ما لقينا حتى تلفون بهذي الاختيارات. إذا راك في المفضلة، زيد تلفون بالقلب ولا امسح الفلاتر.<br><button type="button" class="btn btn-gold" onclick="resetFilters()">امسح الفلاتر</button></div>`;
 }
 q.addEventListener("input",draw);
 sort.addEventListener("change",draw);
 draw();
+let detailCurrent="";
+function openDetail(name){
+  const p=phones.find(x=>x.name===name);if(!p)return;
+  detailCurrent=name;
+  document.getElementById("detailTitle").textContent=p.name;
+  document.getElementById("detailBody").innerHTML=`
+    <div class="detail-hero" style="background:${p.g}"><span class="tag">${p.tag}</span><div class="mini"><i style="background:${p.g}"></i></div></div>
+    <div class="price-row detail-price"><span class="price">${fmt(p.price)} دينار جزائري</span><span class="sample-note">سعر عينة، يتبدل بسومة الحانوت الحقيقية</span></div>
+    <div class="detail-specs">
+      <div><span>الماركة</span><b>${p.brand}</b></div>
+      <div><span>التخزين</span><b>${p.storage}</b></div>
+      <div><span>الميزة المكتوبة</span><b>${p.ram}</b></div>
+      <div><span>التصنيف</span><b>${p.tag}</b></div>
+    </div>
+    <p class="muted" style="margin-bottom:18px">التصاور والمواصفات الكاملة تاع كل جهاز تتحط من عند الحانوت قبل الإطلاق. إذا عجبك، اطلبو في واتساب ولا زيدو للمقارنة مع تلفون آخر.</p>
+    <div class="detail-actions">
+      <button type="button" class="btn btn-wa" id="detailOrder">اطلب في واتساب</button>
+      <button type="button" class="btn compare-btn" id="detailCompare">${compareNames.has(p.name)?"نحيه من المقارنة":"زيد للمقارنة"}</button>
+    </div>`;
+  document.getElementById("detailOrder").addEventListener("click",()=>{document.getElementById("detailDialog").close();orderWhatsApp(detailCurrent)});
+  document.getElementById("detailCompare").addEventListener("click",e=>{toggleCompare(detailCurrent);e.currentTarget.textContent=compareNames.has(detailCurrent)?"نحيه من المقارنة":"زيد للمقارنة"});
+  const d=document.getElementById("detailDialog");
+  if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
+}
+document.getElementById("detailClose").addEventListener("click",()=>document.getElementById("detailDialog").close());
+document.getElementById("detailDialog").addEventListener("click",e=>{if(e.target.id==="detailDialog")e.target.close()});
 const compareBar=document.getElementById("compareBar"),compareText=document.getElementById("compareText"),compareOpen=document.getElementById("compareOpen"),compareDialog=document.getElementById("compareDialog"),compareBody=document.getElementById("compareBody");
 function updateCompareBar(message=""){
   const names=[...compareNames];
