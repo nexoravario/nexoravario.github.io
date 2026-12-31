@@ -185,6 +185,8 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .detail-price{flex-direction:column;align-items:flex-start;gap:2px}
 .detail-price .price{white-space:nowrap}
 .detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail-share{grid-column:1/-1;background:transparent;border:1px solid var(--line2);color:var(--ivory)}
+.detail-share-hint{grid-column:1/-1;margin:0;text-align:center}
 @media(max-width:560px){.detail-actions{grid-template-columns:1fr}.detail-specs{grid-template-columns:1fr 1fr}}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
@@ -576,6 +578,7 @@ q.addEventListener("input",draw);
 sort.addEventListener("change",draw);
 draw();
 let detailCurrent="";
+function phoneSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function openDetail(name){
   const p=phones.find(x=>x.name===name);if(!p)return;
   detailCurrent=name;
@@ -593,13 +596,42 @@ function openDetail(name){
     <div class="detail-actions">
       <button type="button" class="btn btn-wa" id="detailOrder">اطلب في واتساب</button>
       <button type="button" class="btn compare-btn" id="detailCompare">${compareNames.has(p.name)?"نحيه من المقارنة":"زيد للمقارنة"}</button>
+      <button type="button" class="btn detail-share" id="detailShare">شارك هذا التلفون</button>
+      <p class="muted detail-share-hint" id="detailShareHint" aria-live="polite"></p>
     </div>`;
   document.getElementById("detailOrder").addEventListener("click",()=>{document.getElementById("detailDialog").close();orderWhatsApp(detailCurrent)});
   document.getElementById("detailCompare").addEventListener("click",e=>{toggleCompare(detailCurrent);e.currentTarget.textContent=compareNames.has(detailCurrent)?"نحيه من المقارنة":"زيد للمقارنة"});
+  document.getElementById("detailShare").addEventListener("click",async e=>{
+    const btn=e.currentTarget,hint=document.getElementById("detailShareHint");
+    const url=location.origin+location.pathname+"#phone="+phoneSlug(p.name);
+    const data={title:p.name,text:p.name+" — "+fmt(p.price)+" دينار جزائري (سعر عينة). شوف التفاصيل وجهز طلبك",url};
+    hint.textContent="";
+    try{
+      if(navigator.share){await navigator.share(data);return}
+      await navigator.clipboard.writeText(url);
+      btn.textContent="تنسخ رابط التلفون";
+      setTimeout(()=>{btn.textContent="شارك هذا التلفون"},2200);
+    }catch(err){
+      if(err&&err.name==="AbortError")return;
+      hint.textContent="المشاركة ما مشاتش هنا، انسخ رابط المتصفح بعد ما تفتح التفاصيل";
+    }
+  });
+  try{history.replaceState(null,"","#phone="+phoneSlug(p.name))}catch(e){}
   const d=document.getElementById("detailDialog");
   if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");
 }
 document.getElementById("detailClose").addEventListener("click",()=>document.getElementById("detailDialog").close());
+document.getElementById("detailDialog").addEventListener("close",()=>{if(location.hash.startsWith("#phone=")){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}});
+function openDetailFromHash(){
+  const m=location.hash.match(/^#phone=([a-z0-9-]+)$/);if(!m)return;
+  const p=phones.find(x=>phoneSlug(x.name)===m[1]);if(!p)return;
+  const d=document.getElementById("detailDialog");
+  if(d.open&&detailCurrent===p.name)return;
+  if(d.open)d.close();
+  openDetail(p.name);
+}
+window.addEventListener("hashchange",openDetailFromHash);
+openDetailFromHash();
 document.getElementById("detailDialog").addEventListener("click",e=>{if(e.target.id==="detailDialog")e.target.close()});
 const compareBar=document.getElementById("compareBar"),compareText=document.getElementById("compareText"),compareOpen=document.getElementById("compareOpen"),compareDialog=document.getElementById("compareDialog"),compareBody=document.getElementById("compareBody");
 function updateCompareBar(message=""){
