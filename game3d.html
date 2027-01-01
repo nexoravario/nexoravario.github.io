@@ -29,10 +29,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a1620;font-family:Ca
 #toast{top:64px;inset-inline:0;text-align:center;font-size:18px;font-weight:800;color:#b6ffd9;opacity:0;transition:opacity .3s}
 .bar{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#27d17c,#ffd76a);width:100%}
-button{pointer-events:auto;cursor:pointer;border:1px solid rgba(255,205,90,.7);background:rgba(6,40,28,.9);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700}
+button,select{font-family:inherit}button{pointer-events:auto;cursor:pointer;border:1px solid rgba(255,205,90,.7);background:rgba(6,40,28,.9);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700}
 button:active{transform:scale(.96)}
 #menu{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.65));padding:16px}
-.panel{max-width:560px;width:100%;background:rgba(4,24,18,.92);border:2px solid #d9a441;border-radius:22px;padding:22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.panel{max-width:560px;width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;background:rgba(4,24,18,.92);border:2px solid #d9a441;border-radius:22px;padding:22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}
 .panel h1{margin:0 0 6px;font-size:clamp(30px,7vw,46px);color:#ffd76a}
 .panel p{margin:6px 0 14px;line-height:1.7}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
