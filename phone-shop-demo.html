@@ -224,6 +224,14 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .install-chips .chip-btn{min-height:42px;padding:6px 16px;font-size:14px}
 .install-out{font-size:20px;font-weight:900;color:var(--gold2)}
 .install-out small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.bundle-list{display:grid;gap:10px;margin:14px 0}
+.bundle-item{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1px solid var(--line2);border-radius:16px;background:rgba(5,7,13,.45);cursor:pointer;font-weight:800}
+.bundle-item input{width:24px;height:24px;min-height:0;flex:0 0 auto;accent-color:var(--gold);cursor:pointer}
+.bundle-item span{flex:1;line-height:1.5;font-size:15px}
+.bundle-item b{color:var(--gold2);white-space:nowrap;font-size:14px}
+.bundle-item:has(input:checked){border-color:var(--gold);background:rgba(216,178,92,.10)}
+.bundle-out{font-size:20px;font-weight:900;color:var(--gold2)}
+.bundle-out small{display:block;color:var(--muted);font-size:13px;font-weight:700}
 @media(max-width:560px){.detail-actions{grid-template-columns:1fr}.detail-specs{grid-template-columns:1fr 1fr}}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
@@ -761,6 +769,14 @@ function openDetail(name){
       </div>
       <p class="install-out" id="installOut" aria-live="polite"></p>
     </div>
+    <div class="install-box" id="bundleBox">
+      <h3>كمل تلفونك من نهارو الأول</h3>
+      <p class="muted">زيد واش تحتاج مع التلفون والمجموع يتبدل قدامك. الأسعار أسعار عينة والحانوت يأكد التوفر قبل الإطلاق</p>
+      <div class="bundle-list" id="bundleList">
+        ${[["كفر سيليكون شفاف",800],["حماية شاشة زجاج",500],["شاحن سريع 25W",1800]].map(x=>`<label class="bundle-item"><input type="checkbox" data-bundle-name="${x[0]}" data-bundle-price="${x[1]}"><span>${x[0]}</span><b>${fmt(x[1])} دينار جزائري</b></label>`).join("")}
+      </div>
+      <p class="bundle-out" id="bundleOut" aria-live="polite"></p>
+    </div>
     <p class="muted" style="margin-bottom:18px">التصاور والمواصفات الكاملة تاع كل جهاز تتحط من عند الحانوت قبل الإطلاق. إذا عجبك، اطلبو في واتساب ولا زيدو للمقارنة مع تلفون آخر.</p>
     <div class="detail-actions">
       <button type="button" class="btn btn-wa" id="detailOrder">اطلب في واتساب</button>
@@ -768,7 +784,11 @@ function openDetail(name){
       <button type="button" class="btn detail-share" id="detailShare">شارك هذا التلفون</button>
       <p class="muted detail-share-hint" id="detailShareHint" aria-live="polite"></p>
     </div>`;
-  document.getElementById("detailOrder").addEventListener("click",()=>{document.getElementById("detailDialog").close();orderWhatsApp(detailCurrent)});
+  const bundleList=document.getElementById("bundleList"),bundleOut=document.getElementById("bundleOut");
+  function bundleExtras(){return [...bundleList.querySelectorAll("input:checked")].map(i=>({name:i.dataset.bundleName,price:+i.dataset.bundlePrice}))}
+  function drawBundle(){const ex=bundleExtras(),total=p.price+ex.reduce((a,x)=>a+x.price,0);bundleOut.innerHTML=`المجموع ${fmt(total)} دينار جزائري<small>يعني ${dzPrice(total)} — سعر عينة${ex.length?" مع "+ex.map(x=>x.name).join(" و"):"، التلفون وحدو"}</small>`}
+  bundleList.addEventListener("change",drawBundle);drawBundle();
+  document.getElementById("detailOrder").addEventListener("click",()=>{const ex=bundleExtras();document.getElementById("detailDialog").close();if(ex.length)orderWhatsApp(p.name+" + "+ex.map(x=>x.name).join(" + "),p.price+ex.reduce((a,x)=>a+x.price,0));else orderWhatsApp(detailCurrent)});
   const installOut=document.getElementById("installOut"),installChips=document.getElementById("installChips");
   function drawInstall(months){const monthly=Math.ceil(p.price/months);installOut.innerHTML=`${fmt(monthly)} دينار جزائري في الشهر<small>يعني ${dzPrice(monthly)} كل شهر على ${months} شهر، من سومة عينة ${fmt(p.price)} دينار جزائري</small>`}
   drawInstall(12);
@@ -838,11 +858,12 @@ compareOpen.addEventListener("click",()=>{
 document.getElementById("compareClose").addEventListener("click",()=>compareDialog.close());
 compareDialog.addEventListener("click",e=>{if(e.target===compareDialog)compareDialog.close()});
 let orderCurrent={name:"",price:0};
-function orderWhatsApp(item){
+function orderWhatsApp(item,customPrice){
   const found=[...phones,...accessories].find(x=>x.name===item);
-  orderCurrent={name:item,price:found?found.price:0};
+  const price=customPrice||(found?found.price:0);
+  orderCurrent={name:item,price};
   document.getElementById("orderItem").textContent=item;
-  document.getElementById("orderPrice").textContent=found?fmt(found.price)+" دينار جزائري — سعر عينة":"السومة تتأكد في الحانوت";
+  document.getElementById("orderPrice").textContent=price?fmt(price)+" دينار جزائري — سعر عينة":"السومة تتأكد في الحانوت";
   document.getElementById("orderOut").hidden=true;
   document.getElementById("orderHint").textContent="";
   const d=document.getElementById("orderDialog");
