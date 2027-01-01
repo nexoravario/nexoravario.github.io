@@ -8,6 +8,10 @@
 <meta property="og:title" content="رحلة الجزائر | Algeria Journey">
 <meta property="og:description" content="Original Algerian truck delivery game. Algiers, Blida, Oran, Constantine, Sahara.">
 <meta name="theme-color" content="#06281c">
+<link rel="manifest" href="game-manifest.json">
+<link rel="icon" href="game-icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#04150f;color:#fff;min-height:100vh;overflow-x:hidden;background:radial-gradient(1200px 600px at 50% -10%,#0d5c3a,#04150f 65%)}
@@ -40,7 +44,7 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 .cities{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .cities span{background:#0d5c3a;border:1px solid #ffffff2a;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
 footer{text-align:center;opacity:.75;padding:0 16px 26px;font-size:13px}
-@media(max-width:640px){.pill{font-size:11px;padding:4px 8px}.hud{padding:8px}.overlay{gap:8px;padding:44px 14px 12px;justify-content:flex-start}.overlay h2{font-size:25px}.overlay p{font-size:13px;line-height:1.55}.big{font-size:17px;padding:11px 30px}}
+@media(max-width:640px){.pill{font-size:11px;padding:4px 8px}.hud{padding:8px}.overlay{gap:6px;padding:40px 10px 8px;justify-content:flex-start}.overlay h2{font-size:22px}.overlay p{font-size:11.5px;line-height:1.45}.big{font-size:16px;padding:9px 28px}#menuKeys{display:none}.overlay button{padding:6px 12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -68,6 +72,7 @@ footer{text-align:center;opacity:.75;padding:0 16px 26px;font-size:13px}
 <h2 id="menuTitle">رحلة الجزائر</h2>
 <p id="menuText">سق شاحنة التوصيل من الجزائر العاصمة إلى الصحراء. اجمع الصناديق والوقود وتفادى السيارات والمخاريط ووصل السلعة سالمة.</p>
 <button class="big" id="startBtn">ابدأ الرحلة</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button id="kidsBtn">وضع الأطفال الآمن</button><button id="adultsBtn">وضع الكبار</button></div>
 <p id="menuKeys" style="font-size:13px;opacity:.85">الأسهم أو اللمس للقيادة</p>
 </div>
 <div class="overlay hidden" id="over">
@@ -81,6 +86,7 @@ footer{text-align:center;opacity:.75;padding:0 16px 26px;font-size:13px}
 <button id="pauseBtn">إيقاف مؤقت</button>
 <button id="soundBtn">الصوت يعمل</button>
 <button id="shareBtn2">شارك النتيجة</button>
+<button id="installBtn" class="hidden">ثبت اللعبة</button>
 </div>
 <div class="touch">
 <button id="leftBtn" aria-label="left">◀</button>
@@ -95,9 +101,9 @@ footer{text-align:center;opacity:.75;padding:0 16px 26px;font-size:13px}
 <script>
 "use strict";
 const T={
-ar:{dir:"rtl",title:'رحلة <span class="gold">الجزائر</span>',subtitle:"شاحنة التوصيل عبر الولايات",score:"النقاط",lives:"القلوب",best:"الأفضل",menuTitle:"رحلة الجزائر",menuText:"سق شاحنة التوصيل من الجزائر العاصمة إلى الصحراء. اجمع الصناديق والوقود وتفادى السيارات والمخاريط ووصل السلعة سالمة.",start:"ابدأ الرحلة",keys:"الأسهم أو اللمس للقيادة. مسافة للإيقاف المؤقت",over:"انتهت الرحلة",again:"العب من جديد",share:"شارك النتيجة",pause:"إيقاف مؤقت",resume:"أكمل",soundOn:"الصوت يعمل",soundOff:"الصوت صامت",how:"كيف تلعب: حرك الشاحنة يمينا ويسارا بالأسهم أو بسحب إصبعك أو بالأزرار. الصندوق يعطيك نقاطا والوقود يعطيك قلبا إضافيا أحيانا. كل مدينة تكملها تزيد السرعة. وصل إلى الصحراء واجمع أكبر نتيجة وشاركها مع أصحابك.",foot:"لعبة أصلية من NexoraVario",cities:["الجزائر العاصمة","البليدة","وهران","قسنطينة","عنابة","غرداية","تمنراست","الصحراء"],final:s=>"نتيجتك "+s+" نقطة. وصلت إلى ",shareText:s=>"لعبت رحلة الجزائر وجمعت "+s+" نقطة. تقدر تتفوق علي",copied:"تم نسخ النتيجة"},
-fr:{dir:"ltr",title:'Voyage <span class="gold">Algérie</span>',subtitle:"Le camion de livraison à travers les wilayas",score:"Score",lives:"Vies",best:"Record",menuTitle:"Voyage Algérie",menuText:"Conduis le camion de livraison d'Alger au Sahara. Ramasse les caisses et le carburant, évite les voitures et les cônes, livre la marchandise en sécurité.",start:"Commencer",keys:"Flèches ou tactile pour conduire. Espace pour pause",over:"Voyage terminé",again:"Rejouer",share:"Partager le score",pause:"Pause",resume:"Reprendre",soundOn:"Son activé",soundOff:"Son coupé",how:"Comment jouer : déplace le camion avec les flèches, ton doigt ou les boutons. Les caisses donnent des points, le carburant donne parfois une vie. Chaque ville augmente la vitesse. Atteins le Sahara et partage ton meilleur score.",foot:"Jeu original par NexoraVario",cities:["Alger","Blida","Oran","Constantine","Annaba","Ghardaïa","Tamanrasset","Sahara"],final:s=>"Ton score : "+s+" points. Tu as atteint ",shareText:s=>"J'ai joué à Voyage Algérie et marqué "+s+" points. Peux-tu faire mieux ?",copied:"Score copié"},
-en:{dir:"ltr",title:'Algeria <span class="gold">Journey</span>',subtitle:"The delivery truck across the wilayas",score:"Score",lives:"Lives",best:"Best",menuTitle:"Algeria Journey",menuText:"Drive the delivery truck from Algiers to the Sahara. Collect crates and fuel, dodge cars and cones, and deliver the goods safely.",start:"Start journey",keys:"Arrow keys or touch to drive. Space to pause",over:"Journey over",again:"Play again",share:"Share score",pause:"Pause",resume:"Resume",soundOn:"Sound on",soundOff:"Sound off",how:"How to play: steer with arrow keys, your finger, or the buttons. Crates give points, fuel sometimes gives a life. Every city raises the speed. Reach the Sahara and share your best score.",foot:"An original game by NexoraVario",cities:["Algiers","Blida","Oran","Constantine","Annaba","Ghardaia","Tamanrasset","Sahara"],final:s=>"Your score is "+s+" points. You reached ",shareText:s=>"I played Algeria Journey and scored "+s+" points. Can you beat me?",copied:"Score copied"}
+ar:{dir:"rtl",title:'رحلة <span class="gold">الجزائر</span>',subtitle:"شاحنة التوصيل عبر الولايات",score:"النقاط",lives:"القلوب",best:"الأفضل",menuTitle:"رحلة الجزائر",menuText:"سق شاحنة التوصيل من الجزائر العاصمة إلى الصحراء. اجمع الصناديق والوقود وتفادى السيارات والمخاريط ووصل السلعة سالمة.",start:"ابدأ الرحلة",keys:"الأسهم أو اللمس للقيادة. مسافة للإيقاف المؤقت",over:"انتهت الرحلة",again:"العب من جديد",share:"شارك النتيجة",pause:"إيقاف مؤقت",resume:"أكمل",soundOn:"الصوت يعمل",soundOff:"الصوت صامت",how:"كيف تلعب: حرك الشاحنة يمينا ويسارا بالأسهم أو بسحب إصبعك أو بالأزرار. الصندوق يعطيك نقاطا والوقود يعطيك قلبا إضافيا أحيانا. كل مدينة تكملها تزيد السرعة. وصل إلى الصحراء واجمع أكبر نتيجة وشاركها مع أصحابك.",foot:"لعبة أصلية من NexoraVario",cities:["الجزائر العاصمة","البليدة","وهران","قسنطينة","عنابة","غرداية","تمنراست","الصحراء"],final:s=>"نتيجتك "+s+" نقطة. وصلت إلى ",shareText:s=>"لعبت رحلة الجزائر وجمعت "+s+" نقطة. تقدر تتفوق علي",copied:"تم نسخ النتيجة",kids:"وضع الأطفال الآمن",adults:"وضع الكبار",install:"ثبت اللعبة",kidsNote:"وضع آمن بلا إعلانات ولا شراء ولا دردشة ولا روابط خارجية",rest:"ارتاح شوية وارجع"},
+fr:{dir:"ltr",title:'Voyage <span class="gold">Algérie</span>',subtitle:"Le camion de livraison à travers les wilayas",score:"Score",lives:"Vies",best:"Record",menuTitle:"Voyage Algérie",menuText:"Conduis le camion de livraison d'Alger au Sahara. Ramasse les caisses et le carburant, évite les voitures et les cônes, livre la marchandise en sécurité.",start:"Commencer",keys:"Flèches ou tactile pour conduire. Espace pour pause",over:"Voyage terminé",again:"Rejouer",share:"Partager le score",pause:"Pause",resume:"Reprendre",soundOn:"Son activé",soundOff:"Son coupé",how:"Comment jouer : déplace le camion avec les flèches, ton doigt ou les boutons. Les caisses donnent des points, le carburant donne parfois une vie. Chaque ville augmente la vitesse. Atteins le Sahara et partage ton meilleur score.",foot:"Jeu original par NexoraVario",cities:["Alger","Blida","Oran","Constantine","Annaba","Ghardaïa","Tamanrasset","Sahara"],final:s=>"Ton score : "+s+" points. Tu as atteint ",shareText:s=>"J'ai joué à Voyage Algérie et marqué "+s+" points. Peux-tu faire mieux ?",copied:"Score copié",kids:"Mode enfants sûr",adults:"Mode adultes",install:"Installer le jeu",kidsNote:"Mode sûr sans publicité, achat, discussion ni liens externes",rest:"Fais une petite pause"},
+en:{dir:"ltr",title:'Algeria <span class="gold">Journey</span>',subtitle:"The delivery truck across the wilayas",score:"Score",lives:"Lives",best:"Best",menuTitle:"Algeria Journey",menuText:"Drive the delivery truck from Algiers to the Sahara. Collect crates and fuel, dodge cars and cones, and deliver the goods safely.",start:"Start journey",keys:"Arrow keys or touch to drive. Space to pause",over:"Journey over",again:"Play again",share:"Share score",pause:"Pause",resume:"Resume",soundOn:"Sound on",soundOff:"Sound off",how:"How to play: steer with arrow keys, your finger, or the buttons. Crates give points, fuel sometimes gives a life. Every city raises the speed. Reach the Sahara and share your best score.",foot:"An original game by NexoraVario",cities:["Algiers","Blida","Oran","Constantine","Annaba","Ghardaia","Tamanrasset","Sahara"],final:s=>"Your score is "+s+" points. You reached ",shareText:s=>"I played Algeria Journey and scored "+s+" points. Can you beat me?",copied:"Score copied",kids:"Safe kids mode",adults:"Adults mode",install:"Install game",kidsNote:"Safe mode with no ads, purchases, chat or external links",rest:"Take a short rest"}
 };
 const PALETTES=[
 {sky:["#7ec8e3","#e8f6ff"],far:"#5b8a72",near:"#2e6b4f",ground:"#3f7d5a",sun:"#fff3b0"},
@@ -117,9 +123,22 @@ let state="menu",score=0,lives=3,city=0,dist=0,speed=4,frame=0,shake=0,sound=tru
 let truck={x:W/2,w:64,h:104,vx:0};
 let items=[],particles=[],keys={},touchX=null,invuln=0,won=false;
 let best=+(localStorage.getItem("aj_best")||0);
-let AC=null;
-function beep(f,d,type,g){if(!sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),gn=AC.createGain();o.type=type||"sine";o.frequency.value=f;gn.gain.setValueAtTime(g||.12,AC.currentTime);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.15));o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.15));}catch(e){}}
-function jingle(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.22,"triangle",.14),i*110));}
+let mode=localStorage.getItem("aj_mode")||"adults",combo=0,comboT=0,banner=0,firstHit=true,playMs=0,restShown=false,deferredInstall=null;
+let AC=null,master=null,engineOsc=null,engineGain=null,menuTimer=null,menuStep=0;
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;const comp=AC.createDynamicsCompressor();master.connect(comp).connect(AC.destination);}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f,d,type,g,delay,slide){if(!sound||!audio())return;const t=AC.currentTime+(delay||0),o=AC.createOscillator(),gn=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);gn.gain.setValueAtTime(g||.1,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn).connect(master);o.start(t);o.stop(t+d+.02);}
+function noiseHit(d,g,fc){if(!sound||!audio())return;const n=AC.sampleRate*d,buf=AC.createBuffer(1,n,AC.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);const src=AC.createBufferSource();src.buffer=buf;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=fc||1200;const gn=AC.createGain();gn.gain.value=g;src.connect(f).connect(gn).connect(master);src.start();}
+function beep(f,d,type,g){tone(f,d,type,g);}
+const HIJAZ=[293.66,311.13,369.99,392,440,466.16,523.25,587.33];
+function pluck(f,delay,g){tone(f,.35,"triangle",g||.12,delay);tone(f*2,.18,"sine",.04,delay);}
+function jingle(){const root=HIJAZ[Math.min(7,city)];[0,1,2,4].forEach((n,i)=>pluck(root*Math.pow(2,[0,1,4,7][i]/12),i*.13,.13));if(city===7)[7,9,12].forEach((n,i)=>pluck(root*Math.pow(2,n/12),.55+i*.16,.12));}
+function sndCollect(){combo=Math.min(7,combo+1);comboT=150;tone(180,.08,"sine",.1,0,90);noiseHit(.06,.05,900);pluck(880*Math.pow(2,combo/12),.03,.1);}
+function sndFuel(life){tone(300,.28,"sine",.1,0,520);if(life)[587,740,880].forEach((f,i)=>pluck(f,.15+i*.1,.1));}
+function sndCrash(heavy){combo=0;noiseHit(heavy?.35:.13,heavy?.22:.1,heavy?700:1800);if(heavy)tone(75,.3,"sine",.18,0,45);if(navigator.vibrate)navigator.vibrate(heavy?60:25);}
+function engineStart(){if(!sound||!audio()||engineOsc)return;engineOsc=AC.createOscillator();engineGain=AC.createGain();engineOsc.type="sawtooth";engineOsc.frequency.value=62;const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=420;engineGain.gain.value=.035;engineOsc.connect(f).connect(engineGain).connect(master);engineOsc.start();}
+function engineStop(){if(engineOsc){try{engineOsc.stop();}catch(e){}engineOsc=null;engineGain=null;}}
+function engineTick(){if(engineOsc&&AC){engineOsc.frequency.setTargetAtTime(paused?50:52+speed*7+truck.vx*1.2,AC.currentTime,.08);engineGain.gain.setTargetAtTime(sound?(paused?.015:.035):0,AC.currentTime,.1);}}
+function menuMusic(on){if(on&&sound&&state!=="play"&&!menuTimer){audio();const seq=[587,0,740,784,880,0,784,740,622,0,740,587];menuTimer=setInterval(()=>{if(state==="play"||!sound)return;const f=seq[menuStep%seq.length];if(f)pluck(f,0,.055);if(menuStep%4===0)tone(110,.25,"sine",.07,0,55);menuStep++;},268);}if(!on&&menuTimer){clearInterval(menuTimer);menuTimer=null;}}
 function applyLang(){
  const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;
  $("title").innerHTML=t.title;$("subtitle").textContent=t.subtitle;
@@ -129,23 +148,32 @@ function applyLang(){
  $("shareBtn").textContent=t.share;$("shareBtn2").textContent=t.share;
  $("pauseBtn").textContent=paused?t.resume:t.pause;
  $("soundBtn").textContent=sound?t.soundOn:t.soundOff;
- $("howText").textContent=t.how;$("foot").textContent=t.foot;
+ $("howText").textContent=t.how+(mode==="kids"?" "+t.kidsNote:"");$("foot").textContent=t.foot;
+ $("kidsBtn").textContent=t.kids;$("adultsBtn").textContent=t.adults;$("installBtn").textContent=t.install;
+ $("kidsBtn").classList.toggle("on",mode==="kids");$("adultsBtn").classList.toggle("on",mode==="adults");
+ $("shareBtn").classList.toggle("hidden",mode==="kids");$("shareBtn2").classList.toggle("hidden",mode==="kids");
  $("cities").innerHTML=t.cities.map(c=>"<span>"+c+"</span>").join("");
  document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
  localStorage.setItem("aj_lang",lang);hud();
 }
 function hud(){const t=T[lang];$("hudScore").textContent=t.score+" "+score;$("hudLives").textContent=t.lives+" "+"♥".repeat(Math.max(0,lives));$("hudCity").textContent=t.cities[city];$("hudBest").textContent=t.best+" "+best;$("prog").style.width=Math.min(100,dist/14)+"%";}
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();});
-function reset(){score=0;lives=3;city=0;dist=0;speed=4;items=[];particles=[];truck.x=W/2;paused=false;invuln=0;won=false;hud();}
-function start(){reset();state="play";$("menu").classList.add("hidden");$("over").classList.add("hidden");beep(660,.15,"triangle");}
-function gameOver(){state="over";if(score>best){best=score;localStorage.setItem("aj_best",best);}$("overText").textContent=T[lang].final(score)+T[lang].cities[city];$("over").classList.remove("hidden");hud();}
+function reset(){score=0;lives=mode==="kids"?5:3;city=0;dist=0;speed=mode==="kids"?3:4;combo=0;firstHit=true;playMs=0;restShown=false;items=[];particles=[];truck.x=W/2;paused=false;invuln=0;won=false;hud();}
+function start(){audio();menuMusic(false);reset();state="play";engineStart();$("menu").classList.add("hidden");$("over").classList.add("hidden");beep(660,.15,"triangle");}
+function gameOver(){state="over";engineStop();[440,370,294].forEach((f,i)=>tone(f,.35,"triangle",.1,i*.18));setTimeout(()=>menuMusic(true),900);if(score>best){best=score;localStorage.setItem("aj_best",best);}$("overText").textContent=T[lang].final(score)+T[lang].cities[city];$("over").classList.remove("hidden");hud();}
 $("startBtn").onclick=start;$("againBtn").onclick=start;
-$("pauseBtn").onclick=()=>{if(state!=="play")return;paused=!paused;applyLang();};
-$("soundBtn").onclick=()=>{sound=!sound;applyLang();if(sound)beep(880,.12);};
+$("pauseBtn").onclick=()=>{if(state!=="play")return;paused=!paused;engineTick();applyLang();};
+$("soundBtn").onclick=()=>{sound=!sound;if(!sound){engineStop();menuMusic(false);}else{audio();if(state==="play")engineStart();else menuMusic(true);}applyLang();if(sound)beep(880,.12);};
 async function share(){const text=T[lang].shareText(score);const url=location.href;
  if(navigator.share){try{await navigator.share({title:document.title,text,url});return;}catch(e){}}
  try{await navigator.clipboard.writeText(text+" "+url);alert(T[lang].copied);}catch(e){prompt(T[lang].share,text+" "+url);}}
 $("shareBtn").onclick=share;$("shareBtn2").onclick=share;
+$("kidsBtn").onclick=()=>{mode="kids";localStorage.setItem("aj_mode",mode);audio();tone(880,.12,"triangle",.1);applyLang();};
+$("adultsBtn").onclick=()=>{mode="adults";localStorage.setItem("aj_mode",mode);audio();tone(660,.12,"triangle",.1);applyLang();};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").classList.remove("hidden");});
+$("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").classList.add("hidden");};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("game-sw.js").catch(()=>{});
+addEventListener("pointerdown",()=>{audio();if(state!=="play")menuMusic(true);},{once:true});
 addEventListener("keydown",e=>{keys[e.key]=true;if(e.key===" "){e.preventDefault();if(state==="play")$("pauseBtn").click();else start();}if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))e.preventDefault();});
 addEventListener("keyup",e=>keys[e.key]=false);
 function pos(e){const r=cv.getBoundingClientRect();const c=e.touches?e.touches[0]:e;return (c.clientX-r.left)*W/r.width;}
@@ -169,9 +197,12 @@ function burst(x,y,color,n){for(let i=0;i<(n||14);i++)particles.push({x,y,vx:(Ma
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function drawScene(){
  const p=PALETTES[city];
- const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,p.sky[0]);g.addColorStop(1,p.sky[1]);
+ const tDay=.5+.5*Math.sin(dist*.004+city);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,tDay<.35?"#0b1d3a":p.sky[0]);g.addColorStop(1,tDay<.35?"#274b73":p.sky[1]);
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- ctx.fillStyle=p.sun;ctx.beginPath();ctx.arc(830,86,42,0,7);ctx.fill();
+ if(tDay<.45){ctx.fillStyle="#fff";for(let i=0;i<70;i++){ctx.globalAlpha=(.45-tDay)*1.4;ctx.fillRect((i*137)%W,(i*89)%240,2,2);}ctx.globalAlpha=1;}
+ const sunX=140+tDay*680,sunY=250-Math.sin(tDay*Math.PI)*170;
+ if(tDay>.3){const sg=ctx.createRadialGradient(sunX,sunY,8,sunX,sunY,95);sg.addColorStop(0,"#fff7cc");sg.addColorStop(.4,p.sun);sg.addColorStop(1,"#ffd95e00");ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sunX,sunY,95,0,7);ctx.fill();ctx.fillStyle=p.sun;ctx.beginPath();ctx.arc(sunX,sunY,40,0,7);ctx.fill();}
+ else{ctx.fillStyle="#f4f1de";ctx.beginPath();ctx.arc(830,86,28,0,7);ctx.fill();ctx.fillStyle="#0b1d3a";ctx.beginPath();ctx.arc(842,78,24,0,7);ctx.fill();}
  ctx.fillStyle="#ffffffcc";
  for(let i=0;i<5;i++){const cx=((i*230+frame*.25)%(W+220))-110,cy=52+(i%3)*34;
   ctx.beginPath();ctx.ellipse(cx,cy,52,17,0,0,7);ctx.ellipse(cx+34,cy+5,38,13,0,0,7);ctx.fill();}
@@ -261,9 +292,9 @@ function drawItem(it){
 function update(){
  frame++;
  if(state==="play"&&!paused){
-  dist+=speed*.09;score+=1;
+  dist+=speed*.09;score+=1;playMs+=16.7;if(comboT>0&&--comboT===0)combo=0;engineTick();if(frame%4===0)particles.push({x:truck.x+(Math.random()-.5)*46,y:H-58,vx:(Math.random()-.5)*1.4,vy:2+Math.random()*2,life:26,color:city>=5?"#e8c98a":"#ffffff",r:2+Math.random()*3});if(mode==="kids"&&playMs>900000&&!restShown){restShown=true;paused=true;alert(T[lang].rest);applyLang();}
   const nc=Math.min(7,Math.floor(dist/175));if(dist>=1400&&!won){won=true;score+=500;jingle();gameOver();return;}if(invuln>0)invuln--;
-  if(nc!==city){city=nc;speed=4+city*.85;jingle();burst(W/2,360,"#f5c542",36);}
+  if(nc!==city){city=nc;speed=(mode==="kids"?3:4)+city*(mode==="kids"?.55:.85);banner=150;jingle();burst(W/2,360,"#f5c542",36);}
   let ax=0;
   if(keys.ArrowLeft||keys.a||keys.A)ax-=1;
   if(keys.ArrowRight||keys.d||keys.D)ax+=1;
@@ -279,9 +310,9 @@ function update(){
    const dx=Math.abs(it.x-truck.x),dy=Math.abs(it.y-(H-118));
    if(!it.hit&&dx<52&&dy<72){
     it.hit=true;
-    if(it.type==="crate"){score+=50;beep(880,.12,"triangle",.14);burst(it.x,it.y,"#f5c542");}
-    else if(it.type==="fuel"){score+=30;if(lives<5&&Math.random()<.6)lives++;beep(1174,.16,"sine",.14);burst(it.x,it.y,"#ff6b81");}
-    else{if(invuln>0)return true;lives--;invuln=90;shake=14;beep(160,.3,"sawtooth",.16);burst(truck.x,H-118,"#e63946",24);
+    if(it.type==="crate"){score+=50+combo*10;sndCollect();burst(it.x,it.y,"#f5c542");particles.push({x:it.x,y:it.y-30,vx:0,vy:-1.6,life:44,color:"#f5c542",r:0,text:"+"+(50+combo*10)});}
+    else if(it.type==="fuel"){score+=30;const got=lives<(mode==="kids"?5:5)&&Math.random()<.6;if(got)lives++;sndFuel(got);burst(it.x,it.y,"#ff6b81");}
+    else{if(invuln>0)return true;if(mode==="kids"&&firstHit){firstHit=false;invuln=120;sndCrash(false);burst(truck.x,H-118,"#7dd87d",20);hud();return false;}lives--;invuln=90;shake=matchMedia("(prefers-reduced-motion: reduce)").matches?0:14;sndCrash(it.type==="car");burst(truck.x,H-118,"#e63946",24);
      if(lives<=0){gameOver();}}
     hud();return false;
    }
@@ -297,8 +328,11 @@ function draw(){
  if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake--;}
  drawScene();
  items.slice().sort((a,b)=>a.y-b.y).forEach(drawItem);
- drawTruck(truck.x,H-118,1.05,true);
- particles.forEach(p=>{ctx.globalAlpha=p.life/34;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+ ctx.save();ctx.translate(truck.x,H-118+Math.sin(frame*.35)*2);ctx.rotate(Math.max(-.09,Math.min(.09,truck.vx*.012)));ctx.translate(-truck.x,-(H-118));drawTruck(truck.x,H-118,1.05,true);ctx.restore();
+ // route progress dots
+ for(let i=0;i<8;i++){const x=W/2-175+i*50;ctx.beginPath();ctx.arc(x,26,i===city?11:8,0,7);ctx.fillStyle=i<city?"#1db954":i===city?"#f5c542":"#ffffff88";ctx.fill();ctx.strokeStyle="#0008";ctx.lineWidth=2;ctx.stroke();}
+ if(banner>0){banner--;ctx.globalAlpha=Math.min(1,banner/40);ctx.fillStyle="#06281cee";rr(W/2-220,120,440,74,18);ctx.fill();ctx.strokeStyle="#f5c542";ctx.lineWidth=3;rr(W/2-220,120,440,74,18);ctx.stroke();ctx.fillStyle="#fff";ctx.font="bold 34px system-ui,Tahoma";ctx.textAlign="center";ctx.fillText(T[lang].cities[city],W/2,168);ctx.globalAlpha=1;}
+ particles.forEach(p=>{ctx.globalAlpha=Math.min(1,p.life/30);ctx.fillStyle=p.color;if(p.text){ctx.font="bold 24px system-ui";ctx.textAlign="center";ctx.fillText(p.text,p.x,p.y);}else{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}});
  ctx.globalAlpha=1;ctx.restore();
  if(paused&&state==="play"){ctx.fillStyle="#00000066";ctx.fillRect(0,0,W,H);
   ctx.fillStyle="#fff";ctx.font="bold 44px system-ui";ctx.textAlign="center";ctx.fillText(T[lang].pause,W/2,H/2);}
