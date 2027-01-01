@@ -484,6 +484,34 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
     </div>
   </section>
 
+  <section id="request-phone" style="padding-top:0">
+    <div class="wrap">
+      <div class="repair-box" style="margin-top:0">
+        <span class="eyebrow">طلب خاص</span>
+        <h3>ما لقيتش التلفون اللي راك تحوس عليه؟</h3>
+        <p class="muted">اكتب الموديل والميزانية، والموقع يجهزلك رسالة واتساب واضحة. الحانوت يرد عليك بالتوفر والسومة الحقيقية، ماشي بسومة العينة.</p>
+        <div class="repair-form">
+          <label for="reqModel">التلفون اللي راك تحوس عليه<input id="reqModel" type="text" placeholder="مثال Samsung Galaxy S25 ولا iPhone 15" autocomplete="off"></label>
+          <label for="reqBudget">الميزانية التقريبية<select id="reqBudget"><option>ما حددتش الميزانية</option><option>حتى 50,000 دينار جزائري</option><option>من 50,000 حتى 100,000 دينار جزائري</option><option>من 100,000 حتى 150,000 دينار جزائري</option><option>فوق 150,000 دينار جزائري</option></select></label>
+          <label for="reqState">جديد ولا مستعمل<select id="reqState"><option>ما يهمنيش، المهم الحالة مليحة</option><option>جديد برك</option><option>مستعمل مضمون الفحص</option></select></label>
+          <label for="reqStorage">التخزين اللي يهمك<select id="reqStorage"><option>ما يهمنيش التخزين</option><option>128GB</option><option>256GB</option><option>512GB ولا أكثر</option></select></label>
+          <label class="full" for="reqNote">زيد واش يهمك إذا حبيت<textarea id="reqNote" placeholder="مثال اللون، الكاميرا، البطارية، ولا وقتاش تحتاجو"></textarea></label>
+        </div>
+        <div class="repair-actions" style="margin-top:20px">
+          <button type="button" class="btn btn-wa" id="reqBuild">جهز رسالة الطلب الخاص</button>
+          <span class="muted" id="reqHint" aria-live="polite"></span>
+        </div>
+        <div class="repair-out" id="reqOut" hidden>
+          <pre id="reqMsg"></pre>
+          <div class="repair-actions">
+            <a class="btn btn-wa" id="reqSend" href="https://wa.me/213551209693" target="_blank" rel="noopener">ابعت الطلب الخاص في واتساب</a>
+            <button type="button" class="btn btn-gold" id="reqCopy">انسخ الرسالة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-top:0">
     <div class="wrap">
       <div class="estimator">
@@ -529,6 +557,10 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <details class="faq-item">
           <summary>تلفوني القديم شحال يسوى؟</summary>
           <p>المقدر في الموقع يعطيك قيمة تقريبية على حساب الماركة والحالة، بصح هو <b>تقدير عينة ماشي عرض شراء نهائي</b>. السومة النهائية تتحدد بعد فحص الجهاز في الحانوت.</p>
+        </details>
+        <details class="faq-item">
+          <summary>التلفون اللي نحوس عليه ما كانش في القائمة، واش ندير؟</summary>
+          <p>روح لقسم الطلب الخاص، اكتب الموديل والميزانية والحالة اللي تناسبك، والموقع يجهزلك رسالة واتساب. الحانوت يأكدلك التوفر والسومة الحقيقية قبل أي اتفاق.</p>
         </details>
         <details class="faq-item">
           <summary>موقع كيما هذا لحانوتي شحال يكلف؟</summary>
@@ -997,6 +1029,27 @@ document.getElementById("repairCopy").addEventListener("click",async e=>{
     });
   },{rootMargin:"-38% 0px -55% 0px"});
   links.forEach(a=>{const sec=document.getElementById(a.dataset.nav);if(sec)io.observe(sec)});
+})();
+/* request a phone that is not in the sample list */
+(function(){
+  const model=document.getElementById("reqModel"),hint=document.getElementById("reqHint"),out=document.getElementById("reqOut"),msg=document.getElementById("reqMsg");
+  if(!model)return;
+  document.getElementById("reqBuild").addEventListener("click",()=>{
+    const wanted=model.value.trim();
+    if(!wanted){hint.textContent="اكتب الموديل اللي راك تحوس عليه أولا";model.focus();return}
+    hint.textContent="";
+    const note=document.getElementById("reqNote").value.trim();
+    msg.textContent=["السلام عليكم","راني نحوس على تلفون ما لقيتوش في القائمة","الموديل "+wanted,"الميزانية "+document.getElementById("reqBudget").value,"الحالة "+document.getElementById("reqState").value,"التخزين "+document.getElementById("reqStorage").value,note?"يهمّني ثاني "+note:"","قولولي إذا متوفر ولا تقدر توفروه، والسومة الحقيقية"].filter(Boolean).join("\n");
+    document.getElementById("reqSend").href="https://wa.me/213551209693?text="+encodeURIComponent(msg.textContent);
+    out.hidden=false;
+    out.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  document.getElementById("reqCopy").addEventListener("click",async e=>{
+    const btn=e.currentTarget;
+    try{await navigator.clipboard.writeText(msg.textContent);btn.textContent="تنسخت الرسالة"}
+    catch(err){hint.textContent="النسخ ما مشاش هنا، حدد الرسالة وانسخها بيدك"}
+    setTimeout(()=>{btn.textContent="انسخ الرسالة"},2200);
+  });
 })();
 /* share the shop link (native share sheet, clipboard fallback) */
 document.getElementById("shareSite").addEventListener("click",async e=>{
