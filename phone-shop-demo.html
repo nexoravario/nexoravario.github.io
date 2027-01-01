@@ -124,6 +124,17 @@ select{width:auto;min-width:190px}
 .fav-btn[aria-pressed="true"] svg{fill:currentColor}
 .fav-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .fav-row .muted{font-size:14px}
+.recent-box{margin:0 0 22px;padding:18px;border:1px solid var(--line);border-radius:22px;background:rgba(216,178,92,.06)}
+.recent-box[hidden]{display:none}
+.recent-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.recent-head b{font-size:18px}
+.recent-clear{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;cursor:pointer;padding:8px}
+.recent-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.recent-item{flex:0 0 238px;text-align:right;background:var(--surface);border:1px solid var(--line2);border-radius:18px;padding:14px;color:var(--ivory);font:inherit;cursor:pointer}
+.recent-item:hover{border-color:var(--line)}
+.recent-item b{display:block;font-size:16px;line-height:1.4}
+.recent-item span{display:block;color:var(--gold2);font-weight:900;margin-top:6px;white-space:nowrap;font-size:15px}
+.recent-item small{color:var(--muted)}
 /* repair request */
 .repair-box{margin-top:22px;background:linear-gradient(140deg,#141c33,var(--surface));border:1px solid var(--line);border-radius:34px;padding:40px}
 .repair-box h3{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px}
@@ -151,6 +162,7 @@ select{width:auto;min-width:190px}
 .spec{color:var(--muted);font-size:14px;margin:4px 0 14px}
 .price-row{display:flex;align-items:baseline;gap:10px;margin-top:auto}
 .price{color:var(--gold2);font-weight:900;font-size:24px}
+.price-spoken{display:block;color:var(--muted);font-size:14px;font-weight:700;margin-top:2px}
 .sample-note{color:var(--muted);font-size:12px}
 .card .btn{width:100%;justify-content:center;margin-top:16px;min-height:52px}
 .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -345,7 +357,18 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <button type="button" class="chip-btn" data-min="50000" data-max="100000" aria-pressed="false">من 50,000 حتى 100,000 دينار جزائري</button>
         <button type="button" class="chip-btn" data-min="100001" data-max="0" aria-pressed="false">أكثر من 100,000 دينار جزائري</button>
       </div>
+      <p class="filter-label" id="storageLabel">حسب التخزين</p>
+      <div class="chips budget" id="storage" role="group" aria-labelledby="storageLabel">
+        <button type="button" class="chip-btn" data-storage="" aria-pressed="true">كل التخزين</button>
+        <button type="button" class="chip-btn" data-storage="128GB" aria-pressed="false">128GB</button>
+        <button type="button" class="chip-btn" data-storage="256GB" aria-pressed="false">256GB</button>
+        <button type="button" class="chip-btn" data-storage="512GB" aria-pressed="false">512GB</button>
+      </div>
       <div class="fav-row"><button type="button" class="chip-btn" id="favToggle" aria-pressed="false">المفضلة برك</button><span class="muted">اضغط القلب في البطاقة باش تحفظ التلفون هنا في تلفونك</span></div>
+      <div class="recent-box" id="recentBox" hidden>
+        <div class="recent-head"><b>آخر تلفونات شفتهم</b><button type="button" class="recent-clear" id="recentClear">امسحهم</button></div>
+        <div class="recent-row" id="recentRow"></div>
+      </div>
       <p class="count" id="count" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
     </div>
@@ -570,6 +593,7 @@ const phones=[
 const grid=document.getElementById("grid"),q=document.getElementById("q"),sort=document.getElementById("sort"),chipsBox=document.getElementById("chips"),count=document.getElementById("count");
 let brand="";
 let budgetMin=0,budgetMax=0;
+let storage="";
 let favOnly=false;
 const favNames=new Set((()=>{try{return JSON.parse(localStorage.getItem("phone-shop-favs")||"[]")}catch(e){return[]}})().filter(n=>phones.some(p=>p.name===n)));
 const favToggle=document.getElementById("favToggle");
@@ -581,6 +605,20 @@ function toggleFav(name){
   syncFavToggle();draw();
 }
 syncFavToggle();
+let recentNames=(()=>{try{return JSON.parse(localStorage.getItem("phone-shop-recent")||"[]")}catch(e){return[]}})().filter((n,i,a)=>phones.some(p=>p.name===n)&&a.indexOf(n)===i).slice(0,4);
+function drawRecent(){
+  const box=document.getElementById("recentBox"),row=document.getElementById("recentRow");
+  const list=recentNames.map(n=>phones.find(p=>p.name===n)).filter(Boolean);
+  box.hidden=!list.length;
+  row.innerHTML=list.map(p=>`<button type="button" class="recent-item" onclick="openDetail('${p.name}')"><b dir="ltr" style="text-align:right">${p.name}</b><span>${fmt(p.price)} دينار جزائري</span><small>سعر عينة — اضغط باش ترجع للتفاصيل</small></button>`).join("");
+}
+function rememberRecent(name){
+  recentNames=[name,...recentNames.filter(n=>n!==name)].slice(0,4);
+  try{localStorage.setItem("phone-shop-recent",JSON.stringify(recentNames))}catch(e){}
+  drawRecent();
+}
+document.getElementById("recentClear").addEventListener("click",()=>{recentNames=[];try{localStorage.removeItem("phone-shop-recent")}catch(e){}drawRecent()});
+drawRecent();
 const compareNames=new Set();
 const brands=["",...new Set(phones.map(p=>p.brand))];
 chipsBox.innerHTML=brands.map(b=>`<button type="button" class="chip-btn" data-brand="${b}" aria-pressed="${b===""}">${b||"كل الماركات"}</button>`).join("");
@@ -588,6 +626,13 @@ chipsBox.addEventListener("click",e=>{
   const btn=e.target.closest(".chip-btn");if(!btn)return;
   brand=btn.dataset.brand;
   chipsBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
+  draw();
+});
+const storageBox=document.getElementById("storage");
+storageBox.addEventListener("click",e=>{
+  const btn=e.target.closest(".chip-btn");if(!btn)return;
+  storage=btn.dataset.storage;
+  storageBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
   draw();
 });
 const budgetBox=document.getElementById("budget");
@@ -598,15 +643,17 @@ budgetBox.addEventListener("click",e=>{
   draw();
 });
 function resetFilters(){
-  q.value="";brand="";budgetMin=0;budgetMax=0;sort.value="";favOnly=false;syncFavToggle();
+  q.value="";brand="";budgetMin=0;budgetMax=0;storage="";sort.value="";favOnly=false;syncFavToggle();
   chipsBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.brand==="")));
   budgetBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.min==="0"&&c.dataset.max==="0")));
+  storageBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.storage==="")));
   draw();q.focus();
 }
 function fmt(n){return n.toLocaleString("en-US")}
+function dzPrice(n){const m=Math.floor(n/10000),rest=n-m*10000;const parts=[];if(m)parts.push(m+" مليون");if(rest)parts.push(fmt(rest/10)+" ألف");return parts.join(" و")||"0 ألف"}
 function draw(){
   const s=q.value.trim().toLowerCase();
-  let list=phones.filter(p=>(!brand||p.brand===brand)&&(!favOnly||favNames.has(p.name))&&p.name.toLowerCase().includes(s)&&p.price>=budgetMin&&(!budgetMax||p.price<=budgetMax));
+  let list=phones.filter(p=>(!brand||p.brand===brand)&&(!favOnly||favNames.has(p.name))&&(!storage||p.storage===storage)&&p.name.toLowerCase().includes(s)&&p.price>=budgetMin&&(!budgetMax||p.price<=budgetMax));
   if(sort.value==="low")list=[...list].sort((a,b)=>a.price-b.price);
   if(sort.value==="high")list=[...list].sort((a,b)=>b.price-a.price);
   count.textContent=list.length?`بانو ${list.length} تلفونات`:"";
@@ -615,7 +662,7 @@ function draw(){
     <div class="shot" style="background:${p.g}"><span class="tag">${p.tag}</span><button type="button" class="fav-btn" aria-pressed="${favNames.has(p.name)}" aria-label="${favNames.has(p.name)?"نحي من المفضلة":"زيد للمفضلة"} ${p.name}" onclick="toggleFav('${p.name}')"><svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></button><div class="mini"><i style="background:${p.g}"></i></div></div>
     <h3 dir="ltr" style="text-align:right">${p.name}</h3>
     <p class="spec">${p.storage} تخزين · ${p.ram}</p>
-    <div class="price-row"><span class="price">${fmt(p.price)} دينار جزائري</span><span class="sample-note">سعر عينة</span></div>
+    <div class="price-row"><span class="price">${fmt(p.price)} دينار جزائري<span class="price-spoken">يعني ${dzPrice(p.price)}</span></span><span class="sample-note">سعر عينة</span></div>
     <div class="card-actions">
       <button type="button" class="btn btn-wa" onclick="orderWhatsApp('${p.name}')">اطلب في واتساب</button>
       <button type="button" class="btn compare-btn" aria-pressed="${compareNames.has(p.name)}" onclick="toggleCompare('${p.name}')">${compareNames.has(p.name)?"راه في المقارنة":"زيد للمقارنة"}</button>
@@ -630,11 +677,11 @@ let detailCurrent="";
 function phoneSlug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function openDetail(name){
   const p=phones.find(x=>x.name===name);if(!p)return;
-  detailCurrent=name;
+  detailCurrent=name;rememberRecent(name);
   document.getElementById("detailTitle").textContent=p.name;
   document.getElementById("detailBody").innerHTML=`
     <div class="detail-hero" style="background:${p.g}"><span class="tag">${p.tag}</span><div class="mini"><i style="background:${p.g}"></i></div></div>
-    <div class="price-row detail-price"><span class="price">${fmt(p.price)} دينار جزائري</span><span class="sample-note">سعر عينة، يتبدل بسومة الحانوت الحقيقية</span></div>
+    <div class="price-row detail-price"><span class="price">${fmt(p.price)} دينار جزائري<span class="price-spoken">يعني ${dzPrice(p.price)}</span></span><span class="sample-note">سعر عينة، يتبدل بسومة الحانوت الحقيقية</span></div>
     <div class="detail-specs">
       <div><span>الماركة</span><b>${p.brand}</b></div>
       <div><span>التخزين</span><b>${p.storage}</b></div>
