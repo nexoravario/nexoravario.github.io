@@ -68,6 +68,9 @@ a{color:#ffd76a}
  <div class="row" id="modes"><button data-mode="kids"></button><button data-mode="adults"></button></div>
  <div class="row"><select id="wilayaSel" style="pointer-events:auto;padding:10px;border-radius:12px;font-size:15px;max-width:230px"></select><button id="colorBtn">🎨</button><button id="garageBtn">🏢</button></div>
  <div id="careerInfo" style="font-size:14px;line-height:1.7"></div>
+ <div id="dailyInfo" style="font-size:14px;line-height:1.7;margin-top:6px;color:#ffd76a;font-weight:700"></div>
+ <div id="boardInfo" style="font-size:13px;line-height:1.7;margin-top:4px;opacity:.92"></div>
+ <div class="row"><button id="shareBtn"></button></div>
  <button id="start"></button>
  <p id="help" style="font-size:13px;opacity:.9"></p>
  <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p>
@@ -76,12 +79,12 @@ a{color:#ffd76a}
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);
 const T={
-ar:{dir:'rtl',title:'رحلة الجزائر 3D',sub:'سوق شاحنة التوصيل في شوارع جزائرية واقعية فيها كيران ودكاكين وأسواق وناس وإشارات مرور. استلم الطرد ووصلو للزبون.',kids:'وضع الأطفال',adults:'وضع الكبار',start:'ابدأ القيادة',help:'الأسهم أو WASD للقيادة، مسافة فرامل، C للكاميرا، H للمنبه. في الهاتف استعمل الأزرار أو اسحب.',old:'النسخة الخفيفة 2D',pickup:'استلم الطرد من المحل',deliver:'وصل الطرد للزبون',done:'أحسنت التوصيل كمل',got:'استلمت الطرد',score:'النقاط',money:'الربح',dist:'المسافة',cities:['الجزائر العاصمة','البليدة','وهران','قسنطينة','عنابة','غرداية','تمنراست والصحراء'],shops:['مخبزة','قهوة','سوق','صيدلية','محل ملابس','هواتف','مطعم','حلاق','مكتبة','خضار','حلويات','قطع غيار']},
-fr:{dir:'ltr',title:'Voyage Algérie 3D',sub:'Conduis un camion de livraison dans des rues algériennes réalistes avec bus, boutiques, marchés, piétons et feux. Récupère le colis et livre-le.',kids:'Mode enfants',adults:'Mode adultes',start:'Commencer',help:'Flèches ou WASD, Espace frein, C caméra, H klaxon. Sur mobile boutons ou glisser.',old:'Version légère 2D',pickup:'Récupère le colis à la boutique',deliver:'Livre le colis au client',done:'Livraison réussie',got:'Colis récupéré',score:'Score',money:'Gain',dist:'Distance',cities:['Alger','Blida','Oran','Constantine','Annaba','Ghardaïa','Tamanrasset et Sahara'],shops:['Boulangerie','Café','Marché','Pharmacie','Vêtements','Téléphones','Restaurant','Coiffeur','Librairie','Légumes','Pâtisserie','Pièces']},
-en:{dir:'ltr',title:'Algeria Journey 3D',sub:'Drive a delivery truck through realistic Algerian streets with buses, shops, markets, people and traffic lights. Pick up the parcel and deliver it.',kids:'Kids mode',adults:'Adults mode',start:'Start driving',help:'Arrows or WASD, Space brake, C camera, H horn. On mobile use buttons or swipe.',old:'Light 2D version',pickup:'Pick up the parcel from the shop',deliver:'Deliver the parcel to the customer',done:'Delivery complete',got:'Parcel picked up',score:'Score',money:'Earnings',dist:'Distance',cities:['Algiers','Blida','Oran','Constantine','Annaba','Ghardaia','Tamanrasset and Sahara'],shops:['Bakery','Cafe','Market','Pharmacy','Clothes','Phones','Restaurant','Barber','Bookshop','Vegetables','Sweets','Spare parts']}};
+ar:{dir:'rtl',title:'رحلة الجزائر 3D',sub:'سوق شاحنة التوصيل في شوارع جزائرية واقعية فيها كيران ودكاكين وأسواق وناس وإشارات مرور. استلم الطرد ووصلو للزبون.',kids:'وضع الأطفال',adults:'وضع الكبار',start:'ابدأ القيادة',help:'الأسهم أو WASD للقيادة، مسافة فرامل، C للكاميرا، H للمنبه. في الهاتف استعمل الأزرار أو اسحب.',old:'النسخة الخفيفة 2D',pickup:'استلم الطرد من المحل',deliver:'وصل الطرد للزبون',done:'أحسنت التوصيل كمل',got:'استلمت الطرد',score:'النقاط',money:'الربح',dist:'المسافة',daily:'تحدي اليوم',dailyDo:'كمل توصيلات اليوم',dailyDone:'كملت تحدي اليوم وربحت المكافأة',bonus:'مكافأة',board:'أفضل النتائج في هذا الجهاز',share:'شارك نتيجتي',copied:'تم نسخ النتيجة',shareText:(a,b,c)=>'لعبت رحلة الجزائر 3D وجمعت '+a+' نقطة وكملت '+b+' مهمة واكتشفت '+c+' ولاية من 58. تقدر تتفوق علي',cities:['الجزائر العاصمة','البليدة','وهران','قسنطينة','عنابة','غرداية','تمنراست والصحراء'],shops:['مخبزة','قهوة','سوق','صيدلية','محل ملابس','هواتف','مطعم','حلاق','مكتبة','خضار','حلويات','قطع غيار']},
+fr:{dir:'ltr',title:'Voyage Algérie 3D',sub:'Conduis un camion de livraison dans des rues algériennes réalistes avec bus, boutiques, marchés, piétons et feux. Récupère le colis et livre-le.',kids:'Mode enfants',adults:'Mode adultes',start:'Commencer',help:'Flèches ou WASD, Espace frein, C caméra, H klaxon. Sur mobile boutons ou glisser.',old:'Version légère 2D',pickup:'Récupère le colis à la boutique',deliver:'Livre le colis au client',done:'Livraison réussie',got:'Colis récupéré',score:'Score',money:'Gain',dist:'Distance',daily:'Défi du jour',dailyDo:'livraisons à terminer aujourd’hui',dailyDone:'Défi du jour terminé, bonus gagné',bonus:'Bonus',board:'Meilleurs scores sur cet appareil',share:'Partager mon score',copied:'Score copié',shareText:(a,b,c)=>'J’ai joué à Voyage Algérie 3D : '+a+' points, '+b+' missions, '+c+' wilayas sur 58. Peux-tu faire mieux ?',cities:['Alger','Blida','Oran','Constantine','Annaba','Ghardaïa','Tamanrasset et Sahara'],shops:['Boulangerie','Café','Marché','Pharmacie','Vêtements','Téléphones','Restaurant','Coiffeur','Librairie','Légumes','Pâtisserie','Pièces']},
+en:{dir:'ltr',title:'Algeria Journey 3D',sub:'Drive a delivery truck through realistic Algerian streets with buses, shops, markets, people and traffic lights. Pick up the parcel and deliver it.',kids:'Kids mode',adults:'Adults mode',start:'Start driving',help:'Arrows or WASD, Space brake, C camera, H horn. On mobile use buttons or swipe.',old:'Light 2D version',pickup:'Pick up the parcel from the shop',deliver:'Deliver the parcel to the customer',done:'Delivery complete',got:'Parcel picked up',score:'Score',money:'Earnings',dist:'Distance',daily:'Daily challenge',dailyDo:'deliveries to finish today',dailyDone:'Daily challenge complete, bonus earned',bonus:'Bonus',board:'Best scores on this device',share:'Share my score',copied:'Score copied',shareText:(a,b,c)=>'I played Algeria Journey 3D and scored '+a+' points, finished '+b+' jobs and discovered '+c+' of 58 wilayas. Can you beat me?',cities:['Algiers','Blida','Oran','Constantine','Annaba','Ghardaia','Tamanrasset and Sahara'],shops:['Bakery','Cafe','Market','Pharmacy','Clothes','Phones','Restaurant','Barber','Bookshop','Vegetables','Sweets','Spare parts']}};
 let lang=localStorage.getItem('aj3d-lang')||'ar', mode=localStorage.getItem('aj3d-mode')||'adults';
 const t=()=>T[lang];
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=t().dir;$('title').textContent=t().title;$('sub').textContent=t().sub;$('help').textContent=t().help;$('start').textContent=t().start;$('oldlink').textContent=t().old;document.querySelector('[data-mode=kids]').textContent='🧒 '+t().kids;document.querySelector('[data-mode=adults]').textContent='🧑 '+t().adults;document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.mode===mode));refreshShopSigns();}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=t().dir;$('title').textContent=t().title;$('sub').textContent=t().sub;$('help').textContent=t().help;$('start').textContent=t().start;$('oldlink').textContent=t().old;document.querySelector('[data-mode=kids]').textContent='🧒 '+t().kids;document.querySelector('[data-mode=adults]').textContent='🧑 '+t().adults;document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.mode===mode));refreshShopSigns();if(typeof dailyText==='function')dailyText();}
 $('langs').onclick=e=>{const b=e.target.closest('button');if(b){lang=b.dataset.lang;localStorage.setItem('aj3d-lang',lang);applyLang();}};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.mode;localStorage.setItem('aj3d-mode',mode);applyLang();}};
 
@@ -188,6 +191,16 @@ setLandmark();
 // ---- career / economy (ETS-style, original) ----
 let career=JSON.parse(localStorage.getItem('aj3d-career')||'null')||{money:0,level:1,jobs:0,ownTruck:false,garage:0,drivers:0,best:0,visited:[16],color:0x0d7a43,vehicle:'truck'};
 function saveCareer(){localStorage.setItem('aj3d-career',JSON.stringify(career));}
+const todayKey=new Date().toISOString().slice(0,10);
+const dailyGoal=2+(parseInt(todayKey.replaceAll('-',''),10)%3);
+let daily=JSON.parse(localStorage.getItem('aj3d-daily')||'null');
+if(!daily||daily.date!==todayKey)daily={date:todayKey,done:0,claimed:false};
+function saveDaily(){localStorage.setItem('aj3d-daily',JSON.stringify(daily));}
+let board=JSON.parse(localStorage.getItem('aj3d-board')||'[]');
+function recordBoard(sc){if(sc<=0)return;if(board.some(x=>x.date===todayKey&&x.score>=sc))return;board=board.filter(x=>x.date!==todayKey);board.push({score:sc,date:todayKey,jobs:career.jobs});board.sort((a,b)=>b.score-a.score);board=board.slice(0,5);localStorage.setItem('aj3d-board',JSON.stringify(board));}
+function dailyText(){const el=document.getElementById('dailyInfo');if(!el)return;el.textContent=daily.claimed?'🏆 '+t().dailyDone:'🎯 '+t().daily+': '+Math.min(daily.done,dailyGoal)+'/'+dailyGoal+' '+t().dailyDo+' · '+t().bonus+' 1000 دينار جزائري';
+ const b=document.getElementById('boardInfo');if(b)b.textContent=board.length?'🥇 '+t().board+': '+board.map(x=>x.score.toLocaleString()).join(' · '):'';
+ const sh=document.getElementById('shareBtn');if(sh){sh.textContent='📤 '+t().share;sh.style.display=mode==='kids'?'none':'';}}
 const player=makeTruck(career.color);scene.add(player);
 let busPlayer=null;
 const traffic=[],people=[],pickups=[],cones=[];
@@ -239,8 +252,11 @@ $('wilayaSel').onchange=()=>{job.to=+$('wilayaSel').value;cityIdx=[15,8,30,24,22
 const truckColors=[0x0d7a43,0xc23b2e,0x2a6ab0,0xf2c230,0xf0f0f0,0x2c3440];
 $('colorBtn').onclick=()=>{const i=(truckColors.indexOf(career.color)+1)%truckColors.length;career.color=truckColors[i];saveCareer();player.children[0].material.color.set(career.color);};
 function careerText(){const stage=career.drivers>0?'شركة بأسطول وسائقين':career.garage?'صاحب كراج':career.ownTruck?'صاحب شاحنة':'سائق أجير';
- $('careerInfo').innerHTML='🏢 '+stage+' · 💰 '+career.money.toLocaleString()+' دج · مهام '+career.jobs+' · مستوى '+career.level+'<br>🗺 ولايات مكتشفة '+career.visited.length+'/58 · كراج '+(career.garage?'نعم':'لا')+' · سائقين '+career.drivers;}
+ $('careerInfo').innerHTML='🏢 '+stage+' · 💰 '+career.money.toLocaleString()+' دينار جزائري · مهام '+career.jobs+' · مستوى '+career.level+'<br>🗺 ولايات مكتشفة '+career.visited.length+'/58 · كراج '+(career.garage?'نعم':'لا')+' · سائقين '+career.drivers;}
 $('garageBtn').onclick=careerText;careerText();
+$('shareBtn').onclick=async()=>{const text=t().shareText(score.toLocaleString(),career.jobs,career.visited.length);const url='https://nexoravario.github.io/game3d.html';
+ if(navigator.share){try{await navigator.share({title:t().title,text,url});return;}catch(e){}}
+ try{await navigator.clipboard.writeText(text+' '+url);toast('✅ '+t().copied);}catch(e){prompt(t().share,text+' '+url);}};
 applyLang();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('game-sw.js').catch(()=>{});
 // ---- main loop ----
@@ -260,12 +276,14 @@ function crash(dmg){if(invuln>0)return;invuln=mode==='kids'?2.2:1.4;speed*=.32;j
  if(mode!=='kids'){hearts--;if(hearts<=0){hearts=3;score=Math.max(0,score-300);toast('💥 -300');}}else toast('💥');}
 function completeStage(){if(job.stage==='pickup'){job.stage='deliver';toast('📦 '+t().got);beep(660,.18);beep(880,.22);marker.position.set(pick([-6.4,6.4]),0,player.position.z-R(320,460));mring.material.color.set(0xffd76a);beam.material.color.set(0xffd76a);}
  else{const pay=Math.round(job.pay*(job.cargo/100)*(job.time>0?1:.6));career.money+=pay;career.jobs++;career.level=1+Math.floor(career.jobs/5);if(career.jobs>=5)career.ownTruck=true;if(career.jobs>=15)career.garage=1;if(career.jobs>=25)career.drivers=Math.min(5,1+Math.floor((career.jobs-25)/10));
-  if(!career.visited.includes(job.to))career.visited.push(job.to);score+=pay;saveCareer();toast('✅ '+t().done+' +'+pay.toLocaleString()+' دج');beep(784,.2);beep(1046,.3);newJob();}}
+  if(!career.visited.includes(job.to))career.visited.push(job.to);score+=pay;
+  daily.done++;if(!daily.claimed&&daily.done>=dailyGoal){daily.claimed=true;career.money+=1000;score+=1000;setTimeout(()=>toast('🏆 '+t().dailyDone+' +1000 دينار جزائري'),600);}
+  saveDaily();career.best=Math.max(career.best||0,score);recordBoard(score);saveCareer();dailyText();toast('✅ '+t().done+' +'+pay.toLocaleString()+' دينار جزائري');beep(784,.2);beep(1046,.3);newJob();}}
 function updateHUD(){const d=Math.max(0,Math.round(player.position.z-marker.position.z));
  $('city').textContent='🏙 '+t().cities[cityIdx]+' · '+WILAYAS[job.to-1];
  const jobIcon=job.type==='bus'?'🚌':job.type==='taxi'?'🚕':'🚚';
- $('mission').textContent=jobIcon+' '+(job.stage==='pickup'?t().pickup:t().deliver)+' · '+d+'m · ⏱'+Math.max(0,Math.ceil(job.time))+'s · 📦'+Math.round(job.cargo)+'% · 💰'+job.pay.toLocaleString()+' دج';
- $('stats').innerHTML='❤'.repeat(Math.max(0,hearts))+'<br>'+t().score+': '+score.toLocaleString()+'<br>'+t().money+': '+career.money.toLocaleString()+' دج · Lv'+career.level+'<br>'+t().dist+': '+(dist/1000).toFixed(1)+' km · '+career.visited.length+'/58';
+ $('mission').textContent=jobIcon+' '+(job.stage==='pickup'?t().pickup:t().deliver)+' · '+d+'m · ⏱'+Math.max(0,Math.ceil(job.time))+'s · 📦'+Math.round(job.cargo)+'% · 💰'+job.pay.toLocaleString()+' دينار جزائري';
+ $('stats').innerHTML='❤'.repeat(Math.max(0,hearts))+'<br>'+t().score+': '+score.toLocaleString()+'<br>'+t().money+': '+career.money.toLocaleString()+' دينار جزائري · Lv'+career.level+'<br>'+t().dist+': '+(dist/1000).toFixed(1)+' km · '+career.visited.length+'/58';
  $('kmh').textContent=Math.round(speed*3.6);$('fuelbar').style.width=fuel+'%';$('fuelbar').style.background=fuel<22?'#e83a3a':'';
  const mm=$('minimap').getContext('2d');mm.clearRect(0,0,150,54);mm.fillStyle='rgba(255,255,255,.12)';mm.fillRect(8,24,134,7);
  t().cities.forEach((c,i)=>{const x=12+i*21;mm.fillStyle=i===cityIdx?'#ffd76a':'#9fd8b4';mm.beginPath();mm.arc(x,27,i===cityIdx?6:4,0,7);mm.fill();});
