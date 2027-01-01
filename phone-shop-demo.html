@@ -207,6 +207,12 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .detail-share{grid-column:1/-1;background:transparent;border:1px solid var(--line2);color:var(--ivory)}
 .detail-share-hint{grid-column:1/-1;margin:0;text-align:center}
+.install-box{background:rgba(5,7,13,.45);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
+.install-box h3{font-size:17px;margin-bottom:4px}
+.install-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.install-chips .chip-btn{min-height:42px;padding:6px 16px;font-size:14px}
+.install-out{font-size:20px;font-weight:900;color:var(--gold2)}
+.install-out small{display:block;color:var(--muted);font-size:13px;font-weight:700}
 @media(max-width:560px){.detail-actions{grid-template-columns:1fr}.detail-specs{grid-template-columns:1fr 1fr}}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
@@ -709,6 +715,14 @@ function openDetail(name){
       <div><span>الميزة المكتوبة</span><b>${p.ram}</b></div>
       <div><span>التصنيف</span><b>${p.tag}</b></div>
     </div>
+    <div class="install-box">
+      <h3>إذا حبيت بالتقسيط، شحال تخرجلك في الشهر؟</h3>
+      <p class="muted">تقسيم تقديري للسومة على الشهور برك، بلا ما نزيدو حتى فايدة. الحانوت يأكد قبل الإطلاق إذا التقسيط متوفر وشروطو، والسومة هنا سعر عينة</p>
+      <div class="install-chips" id="installChips" role="group" aria-label="مدة التقسيط التقديرية">
+        ${[6,12,18,24].map(m=>`<button type="button" class="chip-btn" data-months="${m}" aria-pressed="${m===12}">${m} شهر</button>`).join("")}
+      </div>
+      <p class="install-out" id="installOut" aria-live="polite"></p>
+    </div>
     <p class="muted" style="margin-bottom:18px">التصاور والمواصفات الكاملة تاع كل جهاز تتحط من عند الحانوت قبل الإطلاق. إذا عجبك، اطلبو في واتساب ولا زيدو للمقارنة مع تلفون آخر.</p>
     <div class="detail-actions">
       <button type="button" class="btn btn-wa" id="detailOrder">اطلب في واتساب</button>
@@ -717,6 +731,10 @@ function openDetail(name){
       <p class="muted detail-share-hint" id="detailShareHint" aria-live="polite"></p>
     </div>`;
   document.getElementById("detailOrder").addEventListener("click",()=>{document.getElementById("detailDialog").close();orderWhatsApp(detailCurrent)});
+  const installOut=document.getElementById("installOut"),installChips=document.getElementById("installChips");
+  function drawInstall(months){const monthly=Math.ceil(p.price/months);installOut.innerHTML=`${fmt(monthly)} دينار جزائري في الشهر<small>يعني ${dzPrice(monthly)} كل شهر على ${months} شهر، من سومة عينة ${fmt(p.price)} دينار جزائري</small>`}
+  drawInstall(12);
+  installChips.addEventListener("click",e=>{const btn=e.target.closest("[data-months]");if(!btn)return;installChips.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));drawInstall(+btn.dataset.months)});
   document.getElementById("detailCompare").addEventListener("click",e=>{toggleCompare(detailCurrent);e.currentTarget.textContent=compareNames.has(detailCurrent)?"نحيه من المقارنة":"زيد للمقارنة"});
   document.getElementById("detailShare").addEventListener("click",async e=>{
     const btn=e.currentTarget,hint=document.getElementById("detailShareHint");
