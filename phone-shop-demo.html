@@ -232,6 +232,10 @@ dialog.compare-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(
 .bundle-item:has(input:checked){border-color:var(--gold);background:rgba(216,178,92,.10)}
 .bundle-out{font-size:20px;font-weight:900;color:var(--gold2)}
 .bundle-out small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.color-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.color-row .chip-btn{min-height:44px;padding:6px 16px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.color-dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.55);flex:0 0 auto}
+.color-out{font-weight:900;color:var(--gold2);min-height:24px}
 @media(max-width:560px){.detail-actions{grid-template-columns:1fr}.detail-specs{grid-template-columns:1fr 1fr}}
 .compare-diff{margin-top:18px;background:rgba(216,178,92,.09);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
@@ -761,6 +765,14 @@ function openDetail(name){
       <div><span>الميزة المكتوبة</span><b>${p.ram}</b></div>
       <div><span>التصنيف</span><b>${p.tag}</b></div>
     </div>
+    <div class="install-box" id="colorBox">
+      <h3>اختر اللون اللي يعجبك</h3>
+      <p class="muted">هذو ألوان عينة برك باش تشوف كيفاش يخدم الاختيار، والحانوت يأكد الألوان المتوفرة صح قبل الإطلاق</p>
+      <div class="color-row" id="colorRow" role="group" aria-label="اختيار لون التلفون">
+        ${[["ما يهمنيش اللون","","linear-gradient(135deg,#888,#444)"],["أسود","أسود","linear-gradient(135deg,#3a3f4a,#0c0e13)"],["أبيض","أبيض","linear-gradient(135deg,#ffffff,#cfd4dc)"],["أزرق","أزرق","linear-gradient(135deg,#4a7fd6,#173a75)"],["ذهبي","ذهبي","linear-gradient(135deg,#f0d48a,#9a742a)"]].map((c,i)=>`<button type="button" class="chip-btn" data-color="${c[1]}" data-grad="${c[2]}" aria-pressed="${i===0}"><span class="color-dot" style="background:${c[2]}"></span>${c[0]}</button>`).join("")}
+      </div>
+      <p class="color-out" id="colorOut" aria-live="polite">ما اخترتش لون، الحانوت يقترح عليك المتوفر</p>
+    </div>
     <div class="install-box">
       <h3>إذا حبيت بالتقسيط، شحال تخرجلك في الشهر؟</h3>
       <p class="muted">تقسيم تقديري للسومة على الشهور برك، بلا ما نزيدو حتى فايدة. الحانوت يأكد قبل الإطلاق إذا التقسيط متوفر وشروطو، والسومة هنا سعر عينة</p>
@@ -788,7 +800,17 @@ function openDetail(name){
   function bundleExtras(){return [...bundleList.querySelectorAll("input:checked")].map(i=>({name:i.dataset.bundleName,price:+i.dataset.bundlePrice}))}
   function drawBundle(){const ex=bundleExtras(),total=p.price+ex.reduce((a,x)=>a+x.price,0);bundleOut.innerHTML=`المجموع ${fmt(total)} دينار جزائري<small>يعني ${dzPrice(total)} — سعر عينة${ex.length?" مع "+ex.map(x=>x.name).join(" و"):"، التلفون وحدو"}</small>`}
   bundleList.addEventListener("change",drawBundle);drawBundle();
-  document.getElementById("detailOrder").addEventListener("click",()=>{const ex=bundleExtras();document.getElementById("detailDialog").close();if(ex.length)orderWhatsApp(p.name+" + "+ex.map(x=>x.name).join(" + "),p.price+ex.reduce((a,x)=>a+x.price,0));else orderWhatsApp(detailCurrent)});
+  let chosenColor="";
+  const colorRow=document.getElementById("colorRow"),colorOut=document.getElementById("colorOut");
+  colorRow.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-color]");if(!btn)return;
+    colorRow.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
+    chosenColor=btn.dataset.color;
+    const mini=document.querySelector("#detailBody .detail-hero .mini i");
+    if(mini)mini.style.background=chosenColor?btn.dataset.grad:p.g;
+    colorOut.textContent=chosenColor?`اخترت اللون ${chosenColor}، يروح مع طلبك والحانوت يأكد التوفر`:"ما اخترتش لون، الحانوت يقترح عليك المتوفر";
+  });
+  document.getElementById("detailOrder").addEventListener("click",()=>{const ex=bundleExtras();document.getElementById("detailDialog").close();const label=p.name+(chosenColor?" — لون "+chosenColor:"")+(ex.length?" + "+ex.map(x=>x.name).join(" + "):"");if(ex.length||chosenColor)orderWhatsApp(label,p.price+ex.reduce((a,x)=>a+x.price,0));else orderWhatsApp(detailCurrent)});
   const installOut=document.getElementById("installOut"),installChips=document.getElementById("installChips");
   function drawInstall(months){const monthly=Math.ceil(p.price/months);installOut.innerHTML=`${fmt(monthly)} دينار جزائري في الشهر<small>يعني ${dzPrice(monthly)} كل شهر على ${months} شهر، من سومة عينة ${fmt(p.price)} دينار جزائري</small>`}
   drawInstall(12);
