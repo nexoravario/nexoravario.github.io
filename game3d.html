@@ -86,7 +86,7 @@ a{color:#ffd76a}
  <div id="passportInfo"></div>
  <button id="start"></button>
  <p id="help" style="font-size:13px;opacity:.9"></p>
- <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.3 · Graphics</p>
+ <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.4 · Cargo</p>
 </div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -98,7 +98,7 @@ en:{dir:'ltr',title:'Algeria Journey 3D',sub:'Drive a delivery truck through rea
 let lang=localStorage.getItem('aj3d-lang')||'ar', mode=localStorage.getItem('aj3d-mode')||'adults';
 const t=()=>T[lang];let segmentsRef=null,lastSignRedraw=-100000;
 function visitedList(){try{const c=JSON.parse(localStorage.getItem('aj3d-career')||'null');return c&&Array.isArray(c.visited)&&c.visited.length?c.visited:[16];}catch(e){return[16];}}
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=t().dir;$('title').textContent=t().title;$('sub').textContent=t().sub;$('help').textContent=t().help;$('start').textContent=t().start;$('oldlink').textContent=t().old;document.querySelector('[data-mode=kids]').textContent='🧒 '+t().kids;document.querySelector('[data-mode=adults]').textContent='🧑 '+t().adults;document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.mode===mode));$('qAuto').textContent=t().quality[0];$('qHigh').textContent=t().quality[1];$('qLow').textContent=t().quality[2];refreshShopSigns(true);$('shareBtn').textContent='📤 '+t().share;$('shareBtn').style.display=mode==='kids'?'none':'';$('installBtn').textContent='📲 '+t().install;$('passportBtn').textContent='🛂 '+t().passport+' '+visitedList().length+'/58';try{dailyText();}catch(e){}}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=t().dir;$('title').textContent=t().title;$('sub').textContent=t().sub;$('help').textContent=t().help;$('start').textContent=t().start;$('oldlink').textContent=t().old;document.querySelector('[data-mode=kids]').textContent='🧒 '+t().kids;document.querySelector('[data-mode=adults]').textContent='🧑 '+t().adults;document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('sel',b.dataset.lang===lang));document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('sel',b.dataset.mode===mode));$('qAuto').textContent=t().quality[0];$('qHigh').textContent=t().quality[1];$('qLow').textContent=t().quality[2];refreshShopSigns(true);try{updateCargoSign();}catch(e){}$('shareBtn').textContent='📤 '+t().share;$('shareBtn').style.display=mode==='kids'?'none':'';$('installBtn').textContent='📲 '+t().install;$('passportBtn').textContent='🛂 '+t().passport+' '+visitedList().length+'/58';try{dailyText();}catch(e){}}
 $('langs').onclick=e=>{const b=e.target.closest('button');if(b){lang=b.dataset.lang;localStorage.setItem('aj3d-lang',lang);applyLang();}};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.mode;localStorage.setItem('aj3d-mode',mode);applyLang();}};
 $('passportBtn').onclick=()=>{const pi=$('passportInfo');const open=pi.style.display!=='block';pi.style.display=open?'block':'none';if(open){passportText();pi.scrollIntoView({behavior:'smooth',block:'nearest'});}};
@@ -230,8 +230,16 @@ function makeTruck(color=0x0d7a43){const g=new THREE.Group();
   c.fillStyle='#ffd76a';c.beginPath();c.arc(224,34,11,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(34,140,8,0,7);c.fill();});
  screen.material=new THREE.MeshBasicMaterial({map:gpsTex});
  const rearMirror=box(.78,.2,.03,0xbfe0ee,0,2.02,-3.32,.08);rearMirror.material.metalness=.9;
- g.add(cab,glass,grille,bumper,cargo,chassis,tank,exhaust,dash,steer,screen,gauges,needle,rearMirror,pl1,pl2,cargoDoorL,cargoDoorR,...mirrors,...lights,...details,...conesHL);
- g.userData={wheels,steer,cargo,lights,conesHL,needle,doors:[cargoDoorL,cargoDoorR]};return g;}
+ const cargoCv=document.createElement('canvas');cargoCv.width=512;cargoCv.height=300;
+ const cargoSignTex=new THREE.CanvasTexture(cargoCv);cargoSignTex.colorSpace=THREE.SRGBColorSpace;cargoSignTex.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());
+ const cargoSign=new THREE.Mesh(new THREE.PlaneGeometry(1.95,1.14),new THREE.MeshStandardMaterial({map:cargoSignTex,roughness:.5,envMapIntensity:.4}));
+ cargoSign.position.set(0,1.95,2.93);
+ const crates=new THREE.Group();
+ [[-.62,3.02,-.4],[.05,3.02,-.55],[.68,3.02,-.35],[-.3,3.02,.45],[.42,3.02,.5],[0,3.62,0]].forEach((q,i)=>{const cr=box(.58,.58,.58,0xe8a13a,q[0],q[1],q[2],.75);cr.rotation.y=(i%3-1)*.14;crates.add(cr);
+  const strap=box(.6,.6,.1,0x3a2c1c,q[0],q[1],q[2],.8);strap.rotation.y=cr.rotation.y;crates.add(strap);});
+ crates.visible=false;
+ g.add(cab,glass,grille,bumper,cargo,chassis,tank,exhaust,dash,steer,screen,gauges,needle,rearMirror,pl1,pl2,cargoDoorL,cargoDoorR,cargoSign,crates,...mirrors,...lights,...details,...conesHL);
+ g.userData={wheels,steer,cargo,lights,conesHL,needle,doors:[cargoDoorL,cargoDoorR],cargoCv,cargoSignTex,cargoSign,crates};return g;}
 function makeCar(color){const g=new THREE.Group();const body=box(1.8,.55,4.1,paintMat(color),0,.62,0,.3);const top=box(1.62,.52,2.1,glassMat(),0,1.12,.12,.15);g.add(body,top,box(1.84,.22,.18,0x2c3238,0,.38,-2.05),box(.36,.16,.05,0xfff3b0,-.58,.68,-2.06),box(.36,.16,.05,0xfff3b0,.58,.68,-2.06),box(.34,.14,.05,0xd92b2b,-.58,.72,2.06),box(.34,.14,.05,0xd92b2b,.58,.72,2.06));const ws=[];[[-.82,-1.35],[.82,-1.35],[-.82,1.35],[.82,1.35]].forEach(p=>{const w=wheel(.34,.26);w.position.set(p[0],.34,p[1]);ws.push(w);g.add(w);});const pl=plate();pl.position.set(0,.48,2.16);g.add(pl);
  [-1,1].forEach(sd=>{g.add(box(.05,.06,.3,0x222222,sd*.91,.82,-.2),box(.05,.06,.3,0x222222,sd*.91,.82,.75));const mg=box(.16,.12,.05,0x1c2226,sd*.98,1.05,-.95);g.add(mg);});
  const archM=mat(0x1a1e22,.9);[[-.84,-1.35],[.84,-1.35],[-.84,1.35],[.84,1.35]].forEach(p=>{const a=new THREE.Mesh(new THREE.TorusGeometry(.42,.07,8,18,Math.PI),archM);a.position.set(p[0],.36,p[1]);a.rotation.y=Math.PI/2;g.add(a);});
@@ -368,8 +376,25 @@ function cargoType(){return CARGO_TYPES[job.cargoType]||CARGO_TYPES[0];}
 function cargoName(){return cargoType().icon+' '+t().cargos[job.cargoType||0];}
 let job={type:'delivery',stage:'pickup',pay:1200,cargo:100,cargoType:0,time:180,from:16,to:9};
 function newJob(){job.type=pick(jobTypes);job.stage='pickup';job.cargo=100;job.cargoType=RI(0,CARGO_TYPES.length-1);job.time=Math.max(90,RI(150,240)+cargoType().time);job.from=RI(1,58);do{job.to=RI(1,58);}while(job.to===job.from);job.pay=Math.round((RI(8,30)*100+(job.type==='delivery'?400:0))*cargoType().pay/100)*100;
- marker.position.set(pick([-6.4,6.4]),0,player.position.z-R(150,230));mring.material.color.set(0x27d17c);beam.material.color.set(0x27d17c);}
+ marker.position.set(pick([-6.4,6.4]),0,player.position.z-R(150,230));mring.material.color.set(0x27d17c);beam.material.color.set(0x27d17c);updateCargoSign();}
+const CARGO_COLORS=['#e8791e','#8a5a2b','#5a7a1e','#d9a441','#e8e2d4','#2a6ab0','#2c3440','#7a4a8a','#d96a9a','#b03a5a'];
+function updateCargoSign(){const u=player.userData;if(!u.cargoCv)return;const c=u.cargoCv.getContext('2d'),w=512,h=300,loaded=job.stage==='deliver';
+ const col=CARGO_COLORS[job.cargoType||0];
+ c.clearRect(0,0,w,h);c.fillStyle=loaded?'#fff8ea':'rgba(244,241,232,.92)';c.beginPath();c.roundRect(6,6,w-12,h-12,26);c.fill();
+ c.lineWidth=14;c.strokeStyle=loaded?col:'#9aa2aa';c.stroke();
+ c.fillStyle=loaded?col:'#9aa2aa';c.fillRect(6,6,w-12,58);
+ c.fillStyle='#ffffff';c.font='700 34px Cairo,Tahoma,Arial';c.textAlign='center';c.direction=lang==='ar'?'rtl':'ltr';
+ c.fillText(t().cargo,w/2,48);
+ c.font='110px Arial';c.fillText(cargoType().icon,w/2,178);
+ c.fillStyle='#17352a';c.font='700 40px Cairo,Tahoma,Arial';
+ let nm=t().cargos[job.cargoType||0];while(c.measureText(nm).width>w-50&&nm.length>4)nm=nm.slice(0,-1);
+ c.fillText(nm,w/2,240);
+ if(cargoType().fragile){c.fillStyle='#c23b2e';c.font='700 34px Cairo,Tahoma,Arial';c.fillText('⚠ '+t().fragile,w/2,282);}
+ u.cargoSignTex.needsUpdate=true;
+ u.crates.visible=loaded;
+ u.crates.children.forEach((cr,i)=>{if(i%2===0)cr.material.color.set(col);});}
 newJob();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>updateCargoSign()).catch(()=>{});
 // rain / dust particles
 const pGeo=new THREE.BufferGeometry();const pCount=900;const pPos=new Float32Array(pCount*3);
 for(let i=0;i<pCount;i++){pPos[i*3]=R(-40,40);pPos[i*3+1]=R(0,30);pPos[i*3+2]=R(-120,20);}
@@ -442,7 +467,7 @@ function recycle(){segments.forEach(s=>{if(s.position.z-player.position.z>SEG*1.
 function crash(dmg){if(invuln>0)return;shake=Math.min(1,shake+.7);pitchV+=.9;invuln=mode==='kids'?2.2:1.4;speed*=.32;job.cargo=Math.max(0,job.cargo-dmg*cargoType().dmg);beep(90,.35,'sawtooth',.22);if(navigator.vibrate)navigator.vibrate(90);
  if(mode!=='kids'){hearts--;if(hearts<=0){hearts=3;score=Math.max(0,score-300);toast('💥 -300');}}else toast('💥');}
 function completeStage(){deliverAnim=1;flyBox.visible=true;flyBox.position.copy(marker.position).y=1.2;
- if(job.stage==='pickup'){job.stage='deliver';toast('📦 '+t().got+' · '+cargoName()+(cargoType().fragile?' · ⚠ '+t().fragile:''));beep(660,.18);beep(880,.22);marker.position.set(pick([-6.4,6.4]),0,player.position.z-R(320,460));mring.material.color.set(0xffd76a);beam.material.color.set(0xffd76a);}
+ if(job.stage==='pickup'){job.stage='deliver';updateCargoSign();toast('📦 '+t().got+' · '+cargoName()+(cargoType().fragile?' · ⚠ '+t().fragile:''));beep(660,.18);beep(880,.22);marker.position.set(pick([-6.4,6.4]),0,player.position.z-R(320,460));mring.material.color.set(0xffd76a);beam.material.color.set(0xffd76a);}
  else{const pay=Math.round(job.pay*(job.cargo/100)*(job.time>0?1:.6));career.money+=pay;career.jobs++;career.level=1+Math.floor(career.jobs/5);if(career.jobs>=5)career.ownTruck=true;if(career.jobs>=15)career.garage=1;if(career.jobs>=25)career.drivers=Math.min(5,1+Math.floor((career.jobs-25)/10));
   const stampName=!career.visited.includes(job.to)?WILAYAS[job.to-1]:null;if(stampName)career.visited.push(job.to);score+=pay;
   daily.done++;if(!daily.claimed&&daily.done>=dailyGoal){daily.claimed=true;career.money+=1000;score+=1000;setTimeout(()=>toast('🏆 '+t().dailyDone+' +1000 دينار جزائري'),600);}
@@ -564,9 +589,9 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   if(deliverAnim>0){deliverAnim-=dt*.55;const k=1-Math.max(0,deliverAnim);
    flyBox.position.lerpVectors(new THREE.Vector3(marker.position.x,1.2,marker.position.z),new THREE.Vector3(player.position.x,1.7,player.position.z+2.9),k);
    flyBox.position.y+=Math.sin(k*Math.PI)*1.6;flyBox.rotation.y+=dt*5;
-   player.userData.doors[0].rotation.y=-Math.sin(Math.min(1,k*1.4)*Math.PI)*1.5;
+   player.userData.cargoSign.visible=false;player.userData.doors[0].rotation.y=-Math.sin(Math.min(1,k*1.4)*Math.PI)*1.5;
    player.userData.doors[1].rotation.y=Math.sin(Math.min(1,k*1.4)*Math.PI)*1.5;
-   if(deliverAnim<=0){flyBox.visible=false;player.userData.doors.forEach(d=>d.rotation.y=0);}}
+   if(deliverAnim<=0){flyBox.visible=false;player.userData.cargoSign.visible=true;player.userData.doors.forEach(d=>d.rotation.y=0);}}
   // wet road reflections in rain
   const wetK=weather==='rain'?1:0;
   roadMat.roughness+= ((wetK?.32:.92)-roadMat.roughness)*dt*.8;
