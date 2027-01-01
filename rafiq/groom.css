@@ -1,0 +1,25 @@
+/* Rafiq gentle grooming planner */
+.gr-panel{margin:18px 0}
+.gr-warn{border-radius:12px;background:#fff4e0;border-inline-start:6px solid #b26a00;padding:12px 14px;line-height:1.7}
+.gr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 14px}
+.gr-f{display:grid;gap:6px;font-weight:600;margin:12px 0}
+.gr-f select{min-height:48px;padding:10px 12px;border:1px solid var(--border,#cbd5c9);border-radius:12px;font:inherit;background:var(--surface,#fff);color:inherit;width:100%;box-sizing:border-box}
+.gr-f select:focus-visible,.gr-item input:focus-visible,.gr-actions button:focus-visible{outline:3px solid #14532d;outline-offset:2px}
+.gr-preview{border-radius:14px;background:#eef7ee;border:1px solid #bcd8bc;padding:14px;line-height:1.8;white-space:pre-wrap;word-break:break-word;margin-top:10px}
+.gr-bar{height:14px;border-radius:999px;background:#e3ead9;overflow:hidden;margin-top:14px}
+.gr-bar i{display:block;height:100%;background:#1e7a3c;border-radius:999px;transition:width .3s ease}
+.gr-count{margin:8px 0 14px}
+.gr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gr-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border,#d8e2d8);border-radius:14px;padding:14px;background:var(--surface,#fff);cursor:pointer;min-height:48px;box-sizing:border-box}
+.gr-item input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#14532d}
+.gr-item b{display:block}
+.gr-item small{display:block;opacity:.82;margin-top:3px;line-height:1.5}
+.gr-done{border-color:#1e7a3c;background:#eef7ee}
+.gr-verdict{border-radius:12px;background:#f2f2ee;padding:12px 14px;line-height:1.7;margin:14px 0 0}
+.gr-ok{background:#e6f4e6;border-inline-start:6px solid #1e7a3c}
+.gr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.gr-msg{min-height:1.4em;margin:8px 0 0;font-weight:600}
+@media(max-width:640px){.gr-list,.gr-grid{grid-template-columns:1fr}.gr-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.gr-bar i{transition:none}}
+
+.gr-tip{border-radius:12px;background:#e8f1fb;border-inline-start:6px solid #2563a8;padding:12px 14px;line-height:1.7}
