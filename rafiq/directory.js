@@ -1,7 +1,7 @@
 /* Rafiq tools directory: search and jump to every planner. Reads live titles only, no data collected. */
 (function(){
 'use strict';
-var IDS=['readyBox','handoverBox','profileBox','followupBox','lostBox','aidBox','weatherBox','transportBox','gobagBox','orphanBox','foodSafe','donateBox','stationCareBox','vetkitBox','sterilBox','vaccBox','seniorBox','volplanBox','fosterBox','shiftBox','sitterBox','calmBox','homesafeBox','routineBox','playBox','neighbourBox','noiseBox','moveBox','babyBox','wcBox','groomBox'];
+var IDS=['readyBox','handoverBox','profileBox','followupBox','lostBox','aidBox','weatherBox','transportBox','gobagBox','orphanBox','foodSafe','donateBox','stationCareBox','vetkitBox','sterilBox','vaccBox','seniorBox','volplanBox','fosterBox','shiftBox','sitterBox','calmBox','homesafeBox','routineBox','playBox','neighbourBox','noiseBox','moveBox','babyBox','wcBox','groomBox','walkBox'];
 var T={
 ar:{title:'كل أدوات رفيق في بلاصة وحدة',sub:'حوس على أي مخطط بالاسم ولا صفيه حسب القسم، واضغط عليه يديك ليه مباشرة. البحث يخدم في جهازك برك.',
 search:'حوس على أداة',ph:'مثال: تبني، بيطري، متطوع، أكل',cat:'القسم',all:'كل الأقسام',clear:'امسح البحث',
