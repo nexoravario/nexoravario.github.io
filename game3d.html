@@ -86,7 +86,7 @@ a{color:#ffd76a}
  <div id="passportInfo"></div>
  <button id="start"></button>
  <p id="help" style="font-size:13px;opacity:.9"></p>
- <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p>
+ <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.2</p>
 </div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -165,7 +165,7 @@ function buildingTex(base,shop){return canvasTex(384,640,(g,w,h)=>{g.fillStyle=b
  }
  g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,h-140,w,140);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(0,h-104,w,104);if(shop){const sc=pick(['#0d7a43','#b03a2e','#1a5a8a','#d9a441','#6a3a8a','#0e6a6a']);g.fillStyle=sc;g.fillRect(10,h-136,w-20,46);
   g.fillStyle='rgba(255,255,255,.22)';g.fillRect(10,h-136,w-20,8);
-  g.fillStyle='#fff';g.font='900 34px Cairo,Tahoma,Arial,sans-serif';g.textAlign='center';g.direction=(typeof lang!=='undefined'&&lang==='ar')?'rtl':'ltr';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=4;g.fillText(shop,w/2,h-102);g.shadowBlur=0;
+  g.fillStyle='#fff';g.font='700 36px Cairo,Tahoma,Arial,sans-serif';g.textAlign='center';g.direction=(typeof lang!=='undefined'&&lang==='ar')?'rtl':'ltr';g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=4;g.fillText(shop,w/2,h-102);g.shadowBlur=0;
   const gg=g.createLinearGradient(0,h-84,0,h-8);gg.addColorStop(0,'#cfeaf4');gg.addColorStop(.45,'#7fa8bc');gg.addColorStop(1,'#3e5a6a');g.fillStyle=gg;
   g.fillRect(22,h-84,150,74);g.fillRect(212,h-84,150,74);g.strokeStyle='#2c2c2c';g.lineWidth=4;g.strokeRect(22,h-84,150,74);g.strokeRect(212,h-84,150,74);
   g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(40,h-10);g.lineTo(105,h-84);g.lineTo(140,h-84);g.lineTo(75,h-10);g.fill();
@@ -292,7 +292,7 @@ function buildSegment(z){const g=new THREE.Group();g.position.z=z;
   const dome=new THREE.Mesh(new THREE.ConeGeometry(1.35,3.4,12),mat(0x0d7a43,.6));dome.position.y=18.6;dome.castShadow=true;min.add(dome);
   min.position.set(sd*30,0,R(-16,16));g.add(min);}
  scene.add(g);return g;}
-for(let i=0;i<NSEG;i++)segments.push(buildSegment(-i*SEG+SEG));segmentsRef=segments;if(document.fonts&&document.fonts.load){document.fonts.load('900 34px Cairo','مخبزة قهوة سوق صيدلية').then(()=>refreshShopSigns()).catch(()=>{});document.fonts.ready.then(()=>refreshShopSigns()).catch(()=>{});setTimeout(()=>refreshShopSigns(true),2500);}
+for(let i=0;i<NSEG;i++)segments.push(buildSegment(-i*SEG+SEG));segmentsRef=segments;if(document.fonts&&document.fonts.load){document.fonts.load('700 36px Cairo','مخبزة قهوة سوق صيدلية').then(()=>refreshShopSigns()).catch(()=>{});document.fonts.ready.then(()=>refreshShopSigns()).catch(()=>{});setTimeout(()=>refreshShopSigns(true),2500);}
 // traffic light gantry pool
 const lights3=[];
 function makeTrafficLight(){const g=new THREE.Group();[-8.2,8.2].forEach(x=>g.add(cyl(.09,.11,6.2,0x2c3238,x,3.1,0,8)));g.add(box(17,.28,.28,0x2c3238,0,6.1,0));const heads=[];
