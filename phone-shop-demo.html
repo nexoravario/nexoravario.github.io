@@ -140,6 +140,17 @@ select{width:auto;min-width:190px}
 .recent-item b{display:block;font-size:16px;line-height:1.4}
 .recent-item span{display:block;color:var(--gold2);font-weight:900;margin-top:6px;white-space:nowrap;font-size:15px}
 .recent-item small{color:var(--muted)}
+/* use picker */
+.picker-box{margin:0 0 26px;padding:22px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(140deg,rgba(216,178,92,.12),rgba(216,178,92,.03))}
+.picker-box h3{font-size:clamp(21px,3vw,27px);margin-bottom:6px}
+.picker-chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.picker-out{margin-top:16px;background:rgba(5,7,13,.5);border:1px solid var(--line2);border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.picker-out[hidden]{display:none}
+.picker-out b{font-size:21px}
+.picker-out p{color:var(--muted);margin-top:4px;max-width:560px}
+.picker-price{color:var(--gold2);font-weight:900;font-size:22px;white-space:nowrap}
+.picker-price small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+@media(max-width:560px){.picker-box{padding:20px 16px}.picker-out .btn{width:100%;justify-content:center}}
 /* repair request */
 .repair-box{margin-top:22px;background:linear-gradient(140deg,#141c33,var(--surface));border:1px solid var(--line);border-radius:34px;padding:40px}
 .repair-box h3{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px}
@@ -348,6 +359,18 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
       <div class="sec-head">
         <div><span class="eyebrow">التشكيلة</span><h2>التلفونات المتوفرة</h2></div>
         <p>هذي عينة تجريبية. كل الأسعار أسعار عينة برك، وتتبدل بالأسعار الحقيقية تاع الحانوت قبل الإطلاق.</p>
+      </div>
+      <div class="picker-box" id="pickerBox">
+        <span class="eyebrow">محتار؟</span>
+        <h3>ما عرفتش واش تختار؟ قولنا واش يهمك</h3>
+        <p class="muted">اختر استعمالك والموقع يقترحلك تلفون من التشكيلة مع السبب. الاقتراح على حساب تلفونات العينة، والسومة سعر عينة.</p>
+        <div class="picker-chips" id="pickerChips" role="group" aria-label="واش يهمك في التلفون">
+          <button type="button" class="chip-btn" data-use="camera" aria-pressed="false">التصوير</button>
+          <button type="button" class="chip-btn" data-use="power" aria-pressed="false">القوة والألعاب</button>
+          <button type="button" class="chip-btn" data-use="storage" aria-pressed="false">تخزين كبير</button>
+          <button type="button" class="chip-btn" data-use="budget" aria-pressed="false">سومة خفيفة</button>
+        </div>
+        <div class="picker-out" id="pickerOut" hidden aria-live="polite"></div>
       </div>
       <div class="tools">
         <div class="search">
@@ -646,6 +669,21 @@ function rememberRecent(name){
 }
 document.getElementById("recentClear").addEventListener("click",()=>{recentNames=[];try{localStorage.removeItem("phone-shop-recent")}catch(e){}drawRecent()});
 drawRecent();
+const pickerPicks={
+  camera:{name:"iPhone 13",why:"كاميرا مزدوجة وهو من المطلوبين بزاف في هذي التشكيلة، إذا التصوير هو الأهم عندك"},
+  power:{name:"Samsung Galaxy S24",why:"الأقوى في هذي التشكيلة مع تخزين 256GB، إذا تحب الأداء العالي والألعاب"},
+  storage:{name:"Xiaomi 14T",why:"أكبر تخزين في هذي التشكيلة 512GB مع 12GB RAM، إذا عندك تصاور وملفات بزاف"},
+  budget:{name:"Realme Note 60",why:"أرخص تلفون في هذي العينة ومناسب للبداية، إذا السومة الخفيفة هي الأهم عندك"}
+};
+document.getElementById("pickerChips").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-use]");if(!btn)return;
+  const pick=pickerPicks[btn.dataset.use];if(!pick)return;
+  const p=phones.find(x=>x.name===pick.name);if(!p)return;
+  document.querySelectorAll("#pickerChips .chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c===btn)));
+  const out=document.getElementById("pickerOut");
+  out.innerHTML=`<div><b dir="ltr" style="display:block;text-align:right">${p.name}</b><p>${pick.why}. التخزين ${p.storage} و${p.ram}.</p></div><span class="picker-price">${fmt(p.price)} دينار جزائري<small>يعني ${dzPrice(p.price)} — سعر عينة</small></span><button type="button" class="btn btn-gold" onclick="openDetail('${p.name}')">شوف التفاصيل</button>`;
+  out.hidden=false;
+});
 const compareNames=new Set();
 const brands=["",...new Set(phones.map(p=>p.brand))];
 chipsBox.innerHTML=brands.map(b=>`<button type="button" class="chip-btn" data-brand="${b}" aria-pressed="${b===""}">${b||"كل الماركات"}</button>`).join("");
