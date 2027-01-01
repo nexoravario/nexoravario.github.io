@@ -109,7 +109,12 @@ section{padding:76px 0}
 .search{position:relative}
 .search svg{position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted)}
 input,select,textarea{min-height:56px;width:100%;padding:14px 18px;border-radius:16px;border:1px solid var(--line2);background:var(--surface);color:var(--ivory);font-size:16px;font-family:inherit}
-.search input{padding-inline-start:50px}
+.search input{padding-inline-start:50px;padding-inline-end:52px}
+.search-clear{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);color:var(--ivory);font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+.search-clear[hidden]{display:none}
+.quick-search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:-6px 0 20px}
+.quick-search span{color:var(--muted);font-weight:800;font-size:14px}
+.quick-search .chip-btn{min-height:42px;padding:7px 18px;font-size:14px}
 select{width:auto;min-width:190px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
 .chip-btn{min-height:48px;padding:9px 22px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
@@ -342,12 +347,20 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
           <input id="q" type="search" placeholder="حوس على تلفون بالاسم" aria-label="ابحث عن تلفون">
+          <button type="button" class="search-clear" id="qClear" aria-label="امسح البحث" hidden>×</button>
         </div>
         <select id="sort" aria-label="ترتيب الأسعار">
           <option value="">الترتيب الافتراضي</option>
           <option value="low">السومة: من الأقل</option>
           <option value="high">السومة: من الأعلى</option>
         </select>
+      </div>
+      <div class="quick-search" id="quickSearch" role="group" aria-label="بحث سريع">
+        <span>بحث سريع</span>
+        <button type="button" class="chip-btn" data-q="Galaxy">Galaxy</button>
+        <button type="button" class="chip-btn" data-q="iPhone">iPhone</button>
+        <button type="button" class="chip-btn" data-q="Redmi">Redmi</button>
+        <button type="button" class="chip-btn" data-q="Note">Note</button>
       </div>
       <div class="chips" id="chips" role="group" aria-label="تصفية حسب الماركة"></div>
       <p class="filter-label" id="budgetLabel">حسب الميزانية <span class="muted">(أسعار عينة)</span></p>
@@ -605,6 +618,14 @@ function toggleFav(name){
   syncFavToggle();draw();
 }
 syncFavToggle();
+const qClear=document.getElementById("qClear");
+function syncSearchClear(){qClear.hidden=!q.value}
+qClear.addEventListener("click",()=>{q.value="";syncSearchClear();draw();q.focus()});
+document.getElementById("quickSearch").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-q]");if(!btn)return;
+  q.value=btn.dataset.q;syncSearchClear();draw();
+  document.getElementById("count").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
 let recentNames=(()=>{try{return JSON.parse(localStorage.getItem("phone-shop-recent")||"[]")}catch(e){return[]}})().filter((n,i,a)=>phones.some(p=>p.name===n)&&a.indexOf(n)===i).slice(0,4);
 function drawRecent(){
   const box=document.getElementById("recentBox"),row=document.getElementById("recentRow");
@@ -643,7 +664,7 @@ budgetBox.addEventListener("click",e=>{
   draw();
 });
 function resetFilters(){
-  q.value="";brand="";budgetMin=0;budgetMax=0;storage="";sort.value="";favOnly=false;syncFavToggle();
+  q.value="";syncSearchClear();brand="";budgetMin=0;budgetMax=0;storage="";sort.value="";favOnly=false;syncFavToggle();
   chipsBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.brand==="")));
   budgetBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.min==="0"&&c.dataset.max==="0")));
   storageBox.querySelectorAll(".chip-btn").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.storage==="")));
@@ -670,7 +691,7 @@ function draw(){
     <button type="button" class="btn detail-btn" onclick="openDetail('${p.name}')">شوف التفاصيل</button>
   </article>`).join("")||`<div class="empty">ما لقينا حتى تلفون بهذي الاختيارات. إذا راك في المفضلة، زيد تلفون بالقلب ولا امسح الفلاتر.<br><button type="button" class="btn btn-gold" onclick="resetFilters()">امسح الفلاتر</button></div>`;
 }
-q.addEventListener("input",draw);
+q.addEventListener("input",()=>{syncSearchClear();draw()});
 sort.addEventListener("change",draw);
 draw();
 let detailCurrent="";
