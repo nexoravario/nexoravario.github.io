@@ -88,7 +88,6 @@ a{color:#ffd76a}
  <p id="help" style="font-size:13px;opacity:.9"></p>
  <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p>
 </div></div>
-<script>window.addEventListener('error',function(e){var t=document.getElementById('toast');if(t){t.textContent='⚠ '+(e.message||'error');t.style.opacity=1;}});</script>
 <script type="module">
 import * as THREE from 'three';
 const $=id=>document.getElementById(id);
@@ -143,6 +142,7 @@ const clouds=[];(function(){const cv=document.createElement('canvas');cv.width=2
  for(let i=0;i<16;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,opacity:.8,depthWrite:false}));sp.scale.set(90+Math.random()*90,26+Math.random()*22,1);sp.position.set((Math.random()-.5)*560,86+Math.random()*70,-Math.random()*520);scene.add(sp);clouds.push(sp);}})();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 const R=(a,b)=>a+Math.random()*(b-a), RI=(a,b)=>Math.floor(R(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const carColors=[0xc23b2e,0x2a6ab0,0xf0f0f0,0x2c3440,0xe8a13a,0x7a8a99,0x2e9e57,0x8a3a6a];
 function canvasTex(w,h,fn,rx=1,ry=1){const cv=document.createElement('canvas');cv.width=w;cv.height=h;fn(cv.getContext('2d'),w,h);const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(rx,ry);tx.anisotropy=8;tx.colorSpace=THREE.SRGBColorSpace;return tx;}
 const asphaltTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#33373c';g.fillRect(0,0,w,h);
  for(let i=0;i<11000;i++){const v=Math.random();g.fillStyle=v<.45?'rgba(255,255,255,.07)':v<.9?'rgba(0,0,0,.17)':'rgba(190,170,140,.13)';g.fillRect(Math.random()*w,Math.random()*h,2,2);}
@@ -324,7 +324,6 @@ function dailyText(){const el=document.getElementById('dailyInfo');if(!el)return
 const player=makeTruck(career.color);scene.add(player);
 let busPlayer=null;
 const traffic=[],people=[],pickups=[],cones=[];
-const carColors=[0xc23b2e,0x2a6ab0,0xf0f0f0,0x2c3440,0xe8a13a,0x7a8a99,0x2e9e57,0x8a3a6a];
 function spawnTraffic(z){const r=Math.random();let v;if(r<.22)v=makeBus(pick([0xe8e4da,0xdfe8f0,0xf0e6d2]));else if(r<.34)v=makeTaxi();else v=makeCar(pick(carColors));
  v.position.set(pick([-4.8,0,4.8])+R(-.4,.4),0,z);v.userData.speed=R(7,13);scene.add(v);traffic.push(v);return v;}
 for(let i=0;i<13;i++)spawnTraffic(-70-i*R(28,46));
