@@ -86,7 +86,7 @@ a{color:#ffd76a}
  <div id="passportInfo"></div>
  <button id="start"></button>
  <p id="help" style="font-size:13px;opacity:.9"></p>
- <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.4 · Cargo</p>
+ <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.5 · Sound</p>
 </div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -412,8 +412,8 @@ document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k;const
 let swipeX=null;addEventListener('touchstart',e=>swipeX=e.touches[0].clientX,{passive:true});
 addEventListener('touchmove',e=>{if(swipeX!==null&&running){steer=THREE.MathUtils.clamp((e.touches[0].clientX-swipeX)/70,-1,1);}},{passive:true});
 addEventListener('touchend',()=>{swipeX=null;});
-let AC=null,engOsc=null,engGain=null,engOsc2=null,noiseGain=null,noiseFilter=null;
-function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();engOsc=AC.createOscillator();engOsc.type='sawtooth';const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=420;engGain=AC.createGain();engGain.gain.value=0;engOsc.connect(f).connect(engGain).connect(AC.destination);engOsc.start();
+let AC=null,engOsc=null,engGain=null,engOsc2=null,noiseGain=null,noiseFilter=null,engFilter=null,throttleS=0,lastGear=1,squealT=0;
+function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();engOsc=AC.createOscillator();engOsc.type='sawtooth';const f=AC.createBiquadFilter();engFilter=f;f.type='lowpass';f.frequency.value=420;f.Q.value=.8;engGain=AC.createGain();engGain.gain.value=0;engOsc.connect(f).connect(engGain).connect(AC.destination);engOsc.start();
  engOsc2=AC.createOscillator();engOsc2.type='triangle';const g2=AC.createGain();g2.gain.value=.5;engOsc2.connect(g2).connect(f);engOsc2.start();
  const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);let last=0;
  for(let i=0;i<nd.length;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;nd[i]=last*3.2;}
@@ -422,9 +422,9 @@ function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudio
 function beep(fr,dur=.15,type='sine',vol=.16){if(!AC||muted)return;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=fr;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+dur);}
 function horn(){audio();beep(370,.5,'square',.12);beep(466,.5,'square',.1);}
 function cycleCam(){camMode=(camMode+1)%3;toast(['📷','🛻','🗺'][camMode]);}
-function togglePause(){if(!running)return;paused=!paused;$('pauseBtn').textContent=paused?'▶':'⏸';}
+function togglePause(){if(!running)return;paused=!paused;$('pauseBtn').textContent=paused?'▶':'⏸';if(AC&&paused){if(engGain)engGain.gain.setTargetAtTime(0,AC.currentTime,.05);if(noiseGain)noiseGain.gain.setTargetAtTime(0,AC.currentTime,.05);}}
 $('camBtn').onclick=cycleCam;$('hornBtn').onclick=horn;$('pauseBtn').onclick=togglePause;
-$('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';};
+$('muteBtn').onclick=()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';if(AC&&muted){if(engGain)engGain.gain.setTargetAtTime(0,AC.currentTime,.03);if(noiseGain)noiseGain.gain.setTargetAtTime(0,AC.currentTime,.03);}};
 let toastTimer=null;function toast(msg){$('toast').textContent=msg;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,2200);}
 function banner(msg){$('banner').textContent=msg;$('banner').style.opacity=1;setTimeout(()=>$('banner').style.opacity=0,2600);}
 $('start').onclick=()=>{audio();if(AC&&AC.state==='suspended')AC.resume();$('menu').style.display='none';running=true;paused=false;hearts=mode==='kids'?5:3;banner(t().cities[cityIdx]);};
@@ -603,10 +603,16 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
    if(quality==='auto'&&fps<38&&renderer.getPixelRatio()>1.05)renderer.setPixelRatio(Math.max(1.05,renderer.getPixelRatio()-.25));
    else if(quality==='auto'&&fps>55&&renderer.getPixelRatio()<Math.min(devicePixelRatio,2))renderer.setPixelRatio(Math.min(devicePixelRatio,2));}
   recycle();updateHUD();
-  if(AC&&engGain){const rpm=52+speed*5.6+(up?14:0);engOsc.frequency.value=rpm;if(engOsc2)engOsc2.frequency.value=rpm*2.02;
-   engGain.gain.value=muted?0:.014+speed*.0017+(up?.008:0);
-   if(noiseGain){noiseGain.gain.value=muted?0:speed*speed*.000035+(weather==='rain'?.05:weather==='dust'?.03:.004);
-    noiseFilter.frequency.value=weather==='rain'?2600:420+speed*36;}}
+  if(AC&&engGain){throttleS+=(((up&&fuel>0)?1:0)-throttleS)*Math.min(1,dt*5);
+   const gearNow=Math.min(4,1+Math.floor(speed/7)),gearFrac=Math.min(1,(speed-(gearNow-1)*7)/7);
+   if(gearNow!==lastGear){if(speed>3&&!muted)beep(gearNow>lastGear?165:130,.07,'triangle',.045);lastGear=gearNow;}
+   const rpm=46+gearFrac*92+throttleS*16+(speed<.4?Math.sin(elapsed*9)*2.5:0),now=AC.currentTime;
+   engOsc.frequency.setTargetAtTime(rpm,now,.055);if(engOsc2)engOsc2.frequency.setTargetAtTime(rpm*2.02,now,.055);
+   if(engFilter)engFilter.frequency.setTargetAtTime(280+rpm*3.4+throttleS*260,now,.08);
+   engGain.gain.setTargetAtTime(muted?0:.011+throttleS*.02+gearFrac*.012+speed*.0006,now,.07);
+   squealT-=dt;if(keys.brake&&speed>9&&!muted&&squealT<=0){beep(2150,.09,'sine',.014);squealT=.19;}
+   if(noiseGain){noiseGain.gain.setTargetAtTime(muted?0:speed*speed*.000035+(weather==='rain'?.05:weather==='dust'?.03:.004),now,.1);
+    noiseFilter.frequency.setTargetAtTime(weather==='rain'?2600:420+speed*36,now,.1);}}
  }
  // camera
  const px=player.position.x,pz=player.position.z;
