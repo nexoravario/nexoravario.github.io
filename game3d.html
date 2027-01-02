@@ -86,7 +86,7 @@ a{color:#ffd76a}
  <div id="passportInfo"></div>
  <button id="start"></button>
  <p id="help" style="font-size:13px;opacity:.9"></p>
- <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.5 · Sound</p>
+ <p style="font-size:13px"><a href="game.html" id="oldlink"></a></p><p style="font-size:11px;opacity:.55;margin:2px">v3.6 · Signs</p>
 </div></div>
 <script type="module">
 import * as THREE from 'three';
@@ -145,6 +145,8 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 const R=(a,b)=>a+Math.random()*(b-a), RI=(a,b)=>Math.floor(R(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
 const carColors=[0xc23b2e,0x2a6ab0,0xf0f0f0,0x2c3440,0xe8a13a,0x7a8a99,0x2e9e57,0x8a3a6a];
 function canvasTex(w,h,fn,rx=1,ry=1){const cv=document.createElement('canvas');cv.width=w;cv.height=h;fn(cv.getContext('2d'),w,h);const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(rx,ry);tx.anisotropy=Math.min(16,renderer.capabilities.getMaxAnisotropy());tx.colorSpace=THREE.SRGBColorSpace;return tx;}
+const arabicSigns=[];function regSign(tex,draw){arabicSigns.push({tex,draw});}
+function redrawArabicSigns(){arabicSigns.forEach(o=>{try{const cv=o.tex.image;o.draw(cv.getContext('2d'),cv.width,cv.height);o.tex.needsUpdate=true;}catch(e){}});}
 const asphaltTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#33373c';g.fillRect(0,0,w,h);
  for(let i=0;i<11000;i++){const v=Math.random();g.fillStyle=v<.45?'rgba(255,255,255,.07)':v<.9?'rgba(0,0,0,.17)':'rgba(190,170,140,.13)';g.fillRect(Math.random()*w,Math.random()*h,2,2);}
  g.fillStyle='rgba(0,0,0,.20)';g.fillRect(58,0,86,h);g.fillRect(368,0,86,h);
@@ -196,7 +198,7 @@ function makeTruck(color=0x0d7a43){const g=new THREE.Group();
  const glass=box(2.05,.78,.08,glassMat(),0,1.72,-3.46,.12);
  const grille=box(1.7,.5,.08,0x22282c,0,.82,-3.47,.4);
  const bumper=box(2.35,.32,.22,0x3a4147,0,.42,-3.5,.5);
- const cargoTex=canvasTex(512,256,(c,w,h)=>{c.fillStyle='#f4f1e8';c.fillRect(0,0,w,h);c.fillStyle='#0d7a43';c.fillRect(0,0,w,54);c.fillRect(0,h-40,w,40);c.fillStyle='#0d5a33';c.font='900 58px Cairo,Tahoma,Arial';c.textAlign='center';c.fillText('NexoraVario',w/2,140);c.font='bold 34px Cairo,Tahoma,Arial';c.fillText('رحلة الجزائر',w/2,192);});
+ const drawCargoSide=(c,w,h)=>{c.fillStyle='#f4f1e8';c.fillRect(0,0,w,h);c.fillStyle='#0d7a43';c.fillRect(0,0,w,54);c.fillRect(0,h-40,w,40);c.fillStyle='#0d5a33';c.font='700 58px Cairo,Tahoma,Arial';c.textAlign='center';c.direction='ltr';c.fillText('NexoraVario',w/2,140);c.font='700 34px Cairo,Tahoma,Arial';c.direction='rtl';c.fillText('رحلة الجزائر',w/2,192);};const cargoTex=canvasTex(512,256,drawCargoSide);regSign(cargoTex,drawCargoSide);
  const cargoMats=[mat(0xf4f1e8,.6),mat(0xf4f1e8,.6),mat(0xe8e2d4,.7),mat(0x888888,.8),new THREE.MeshStandardMaterial({map:cargoTex,roughness:.55}),mat(0xe8e2d4,.7)];
  const cargo=new THREE.Mesh(new THREE.BoxGeometry(2.45,2.35,4.6),cargoMats);cargo.position.set(0,1.62,.55);cargo.castShadow=cargo.receiveShadow=true;
  const chassis=box(2.1,.3,7.4,0x22262a,0,.48,-.5,.7);
@@ -244,7 +246,7 @@ function makeCar(color){const g=new THREE.Group();const body=box(1.8,.55,4.1,pai
  [-1,1].forEach(sd=>{g.add(box(.05,.06,.3,0x222222,sd*.91,.82,-.2),box(.05,.06,.3,0x222222,sd*.91,.82,.75));const mg=box(.16,.12,.05,0x1c2226,sd*.98,1.05,-.95);g.add(mg);});
  const archM=mat(0x1a1e22,.9);[[-.84,-1.35],[.84,-1.35],[-.84,1.35],[.84,1.35]].forEach(p=>{const a=new THREE.Mesh(new THREE.TorusGeometry(.42,.07,8,18,Math.PI),archM);a.position.set(p[0],.36,p[1]);a.rotation.y=Math.PI/2;g.add(a);});
  g.userData={wheels:ws,len:4.2,wid:1.9,brakes:g.children.filter(o=>o.position&&Math.abs(o.position.z-2.06)<.01)};return g;}
-function makeBus(color=0xe8e4da){const g=new THREE.Group();const body=box(2.45,2.7,9.5,paintMat(color),0,1.75,0,.45);const stripe=box(2.5,.55,9.52,0x0d7a43,0,1.05,0,.5);g.add(body,stripe);for(let i=0;i<6;i++){g.add(box(.05,.85,1.15,0x1a2c3a,-1.24,2.25,-3.6+i*1.45,.15));g.add(box(.05,.85,1.15,0x1a2c3a,1.24,2.25,-3.6+i*1.45,.15));}g.add(box(2.1,1.0,.07,0x16242e,0,2.2,-4.77,.15),box(.4,.2,.06,0xfff3b0,-.8,.85,-4.78),box(.4,.2,.06,0xfff3b0,.8,.85,-4.78),box(.36,.2,.06,0xd92b2b,-.85,.9,4.78),box(.36,.2,.06,0xd92b2b,.85,.9,4.78));const signTex=canvasTex(256,64,(c,w,h)=>{c.fillStyle='#111';c.fillRect(0,0,w,h);c.fillStyle='#ffb020';c.font='bold 34px Cairo,Tahoma,Arial';c.textAlign='center';c.fillText('الجزائر',w/2,44);});const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.42),new THREE.MeshBasicMaterial({map:signTex}));sign.position.set(0,2.95,-4.79);sign.rotation.y=Math.PI;g.add(sign);const ws=[];[[-1.05,-3.2],[1.05,-3.2],[-1.05,3.1],[1.05,3.1]].forEach(p=>{const w=wheel(.5,.36);w.position.set(p[0],.5,p[1]);ws.push(w);g.add(w);});const pl=plate('16- BUS');pl.position.set(0,.55,4.8);g.add(pl);
+function makeBus(color=0xe8e4da){const g=new THREE.Group();const body=box(2.45,2.7,9.5,paintMat(color),0,1.75,0,.45);const stripe=box(2.5,.55,9.52,0x0d7a43,0,1.05,0,.5);g.add(body,stripe);for(let i=0;i<6;i++){g.add(box(.05,.85,1.15,0x1a2c3a,-1.24,2.25,-3.6+i*1.45,.15));g.add(box(.05,.85,1.15,0x1a2c3a,1.24,2.25,-3.6+i*1.45,.15));}g.add(box(2.1,1.0,.07,0x16242e,0,2.2,-4.77,.15),box(.4,.2,.06,0xfff3b0,-.8,.85,-4.78),box(.4,.2,.06,0xfff3b0,.8,.85,-4.78),box(.36,.2,.06,0xd92b2b,-.85,.9,4.78),box(.36,.2,.06,0xd92b2b,.85,.9,4.78));const drawBusSign=(c,w,h)=>{c.fillStyle='#111';c.fillRect(0,0,w,h);c.fillStyle='#ffb020';c.font='700 34px Cairo,Tahoma,Arial';c.textAlign='center';c.direction='rtl';c.fillText('الجزائر',w/2,44);};const signTex=canvasTex(256,64,drawBusSign);regSign(signTex,drawBusSign);const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.42),new THREE.MeshBasicMaterial({map:signTex}));sign.position.set(0,2.95,-4.79);sign.rotation.y=Math.PI;g.add(sign);const ws=[];[[-1.05,-3.2],[1.05,-3.2],[-1.05,3.1],[1.05,3.1]].forEach(p=>{const w=wheel(.5,.36);w.position.set(p[0],.5,p[1]);ws.push(w);g.add(w);});const pl=plate('16- BUS');pl.position.set(0,.55,4.8);g.add(pl);
  g.add(box(.06,2.0,1.15,0x24384a,1.24,1.35,-3.9,.15),box(.06,.06,9.4,0x222222,-1.24,.62,0),box(.06,.06,9.4,0x222222,1.24,.62,0));
  for(let i=0;i<6;i++)g.add(box(2.0,.05,.06,0x9aa2aa,0,2.72,-3.6+i*1.45,.4));
  g.userData={wheels:ws,len:9.6,wid:2.55,bus:true,brakes:g.children.filter(o=>o.position&&Math.abs(o.position.z-4.78)<.01)};return g;}
@@ -297,7 +299,7 @@ function buildSegment(z){const g=new THREE.Group();g.position.z=z;
  // red/white curbs + reflective delineator posts (original road furniture)
  [-7.65,7.65].forEach(x=>{for(let i=0;i<8;i++){const curb=box(.34,.16,4.6,i%2?0xf2f0e8:0xc23b2e,x,.08,-SEG/2+2.6+i*5,.9);curb.castShadow=false;g.add(curb);}
   for(let i=0;i<3;i++){const post=box(.11,.82,.11,0xf2f2f2,x+Math.sign(x)*.55,.41,-SEG/2+7+i*14,.6);const refl=box(.13,.16,.03,0xff4030,x+Math.sign(x)*.55,.72,post.position.z-.07,.25);refl.material.emissive=new THREE.Color(0x661108);g.add(post,refl);}});
- if(Math.random()<.42){const sd=pick([-1,1]);const signTex=canvasTex(512,160,(c,w,h)=>{c.fillStyle='#0d6a3d';c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#fff';c.font='900 54px Cairo,Tahoma,Arial';c.textAlign='center';c.fillText(pick(WILAYAS),w/2,72);c.font='900 44px Arial';c.fillText('↑  '+(RI(12,180))+' km',w/2,132);});
+ if(Math.random()<.42){const sd=pick([-1,1]),dest=pick(WILAYAS),km=RI(12,180);const drawRoadSign=(c,w,h)=>{c.fillStyle='#0d6a3d';c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=8;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#fff';c.font='700 54px Cairo,Tahoma,Arial';c.textAlign='center';c.direction='rtl';c.fillText(dest,w/2,72);c.font='700 44px Arial';c.direction='ltr';c.fillText('↑  '+km+' km',w/2,132);};const signTex=canvasTex(512,160,drawRoadSign);regSign(signTex,drawRoadSign);
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.45),new THREE.MeshStandardMaterial({map:signTex,side:THREE.DoubleSide,roughness:.55,envMapIntensity:.5}));
   sign.position.set(sd*11.8,3.5,R(-15,15));sign.rotation.y=sd<0?.18:-.18;sign.castShadow=true;g.add(sign);
   [-1.7,1.7].forEach(dx=>g.add(cyl(.055,.07,3.4,0x8a929a,sd*11.8+dx,1.7,sign.position.z,8)));}
@@ -317,7 +319,7 @@ function buildSegment(z){const g=new THREE.Group();g.position.z=z;
   const dome=new THREE.Mesh(new THREE.ConeGeometry(1.35,3.4,12),mat(0x0d7a43,.6));dome.position.y=18.6;dome.castShadow=true;min.add(dome);
   min.position.set(sd*30,0,R(-16,16));g.add(min);}
  scene.add(g);return g;}
-for(let i=0;i<NSEG;i++)segments.push(buildSegment(-i*SEG+SEG));segmentsRef=segments;if(document.fonts&&document.fonts.load){document.fonts.load('700 36px Cairo','مخبزة قهوة سوق صيدلية').then(()=>refreshShopSigns()).catch(()=>{});document.fonts.ready.then(()=>refreshShopSigns()).catch(()=>{});setTimeout(()=>refreshShopSigns(true),2500);}
+for(let i=0;i<NSEG;i++)segments.push(buildSegment(-i*SEG+SEG));segmentsRef=segments;if(document.fonts&&document.fonts.load){document.fonts.load('700 36px Cairo','مخبزة قهوة سوق صيدلية الجزائر وقود رحلة وهران قسنطينة').then(()=>{refreshShopSigns();redrawArabicSigns();}).catch(()=>{});document.fonts.ready.then(()=>{refreshShopSigns();redrawArabicSigns();}).catch(()=>{});setTimeout(()=>{refreshShopSigns(true);redrawArabicSigns();},2500);}
 // distant Algerian hills + skyline silhouettes (depth layer, follows player)
 const horizon=new THREE.Group();scene.add(horizon);
 for(let i=0;i<26;i++){const side=i%2?1:-1;const hill=new THREE.Mesh(new THREE.ConeGeometry(R(38,78),R(18,42),7),mat(pick([0x6f7f68,0x7d8a6d,0x8a8a72]),1));hill.position.set(side*R(105,190),0,-i*46);hill.scale.z=.55;horizon.add(hill);}
@@ -331,7 +333,7 @@ function makeTrafficLight(){const g=new THREE.Group();[-8.2,8.2].forEach(x=>g.ad
  g.userData.heads=heads;scene.add(g);return g;}
 for(let i=0;i<4;i++){const l=makeTrafficLight();l.position.z=-140-i*190;lights3.push(l);}
 // fuel station pool
-function makeFuelStation(){const g=new THREE.Group();g.add(box(13,.35,9,0xf2f2f2,0,4.6,0));[-5,5].forEach(x=>[-3,3].forEach(z=>g.add(cyl(.16,.16,4.6,0xd92b2b,x,2.3,z,10))));for(let i=0;i<3;i++){g.add(box(.8,1.5,.6,0xe8e8e8,-3+i*3,.75,0));g.add(box(.6,.5,.05,0x16303e,-3+i*3,1.15,.33));}const st=canvasTex(256,96,(c,w,h)=>{c.fillStyle='#0d7a43';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='900 52px Cairo,Tahoma,Arial';c.textAlign='center';c.fillText('وقود',w/2,66);});const sign=new THREE.Mesh(new THREE.PlaneGeometry(5,1.9),new THREE.MeshBasicMaterial({map:st,side:THREE.DoubleSide}));sign.position.set(0,6,0);g.add(sign);g.position.set(15,0,-420);scene.add(g);return g;}
+function makeFuelStation(){const g=new THREE.Group();g.add(box(13,.35,9,0xf2f2f2,0,4.6,0));[-5,5].forEach(x=>[-3,3].forEach(z=>g.add(cyl(.16,.16,4.6,0xd92b2b,x,2.3,z,10))));for(let i=0;i<3;i++){g.add(box(.8,1.5,.6,0xe8e8e8,-3+i*3,.75,0));g.add(box(.6,.5,.05,0x16303e,-3+i*3,1.15,.33));}const drawFuelSign=(c,w,h)=>{c.fillStyle='#0d7a43';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='700 52px Cairo,Tahoma,Arial';c.textAlign='center';c.direction='rtl';c.fillText('وقود',w/2,66);};const st=canvasTex(256,96,drawFuelSign);regSign(st,drawFuelSign);const sign=new THREE.Mesh(new THREE.PlaneGeometry(5,1.9),new THREE.MeshBasicMaterial({map:st,side:THREE.DoubleSide}));sign.position.set(0,6,0);g.add(sign);g.position.set(15,0,-420);scene.add(g);return g;}
 const fuelStation=makeFuelStation();
 // landmark holder
 let landmarkObj=null;
