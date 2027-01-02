@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصنع فيديوهات NexoraVario</title>
+<style>
+:root{--bg:#0b1220;--card:#141e33;--card2:#1a2742;--gold:#d4af37;--txt:#f2f4f8;--mut:#9fb0c9;--ok:#2ecc71;--wait:#f1c40f;--block:#e74c3c;--line:#2a3a5c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:20px 16px 8px;text-align:center}h1{margin:0;color:var(--gold);font-size:26px}
+.sub{color:var(--mut);margin-top:6px;font-size:14px;line-height:1.7}
+.wrap{max-width:1100px;margin:auto;padding:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--gold)}.stat span{color:var(--mut);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select,input{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+button{cursor:pointer}button.on{background:var(--gold);color:#111;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h3{margin:0 0 8px;font-size:17px;line-height:1.6}
+.meta{color:var(--mut);font-size:13px;line-height:1.9}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.ready{background:#123d27;color:var(--ok)}.waiting{background:#3d3412;color:var(--wait)}.blocked{background:#3d1712;color:var(--block)}.published{background:#12303d;color:#5bc0de}.building{background:#2c1a3d;color:#bb8fce}
+.steps{display:flex;gap:4px;margin:10px 0;flex-wrap:wrap}
+.step{flex:1;text-align:center;font-size:11px;padding:5px 2px;border-radius:8px;background:#0e1626;color:var(--mut);border:1px solid var(--line)}
+.step.done{background:#123d27;color:var(--ok);border-color:#1e5c3a}
+.card select{width:100%;margin-top:8px}
+h2{color:var(--gold);margin:26px 0 10px;font-size:20px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;line-height:1.7}
+th{color:var(--gold)}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;line-height:2;font-size:14px}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.warn{color:var(--block);font-weight:700;min-height:20px}
+footer{color:var(--mut);text-align:center;padding:24px;font-size:13px;line-height:1.8}
+@media(max-width:480px){h1{font-size:21px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>مصنع فيديوهات NexoraVario</h1>
+<div class="sub">لوحة إنتاج واحدة للحسابات والقنوات المعروفة، كل فيديو عندو حسابو وقناتو ومرحلتو<br>بلا أدوات خارجية، بلا حسابات وهمية، بلا تجاوز حدود، وبلا كلمات سر</div>
+</header>
+<div class="wrap">
+<div class="stats" id="stats"></div>
+<div class="bar" id="filters"></div>
+<div class="grid" id="board"></div>
+
+<h2>زيد مهمة فيديو</h2>
+<div class="add">
+<input id="t-title" placeholder="عنوان الفيديو">
+<select id="t-channel"></select>
+<select id="t-account"></select>
+<select id="t-status">
+<option value="building">تتخدم</option>
+<option value="waiting">تستنى الصوت ولا القرار</option>
+<option value="ready">واجدة للنشر</option>
+<option value="blocked">محبوسة</option>
+</select>
+<input id="t-note" placeholder="ملاحظة قصيرة">
+<button id="t-add">زيدها في اللوحة</button>
+</div>
+<div class="warn" id="warn"></div>
+
+<h2>الحسابات وخدمة كل واحد</h2>
+<table>
+<tr><th>الحساب</th><th>الخدمة</th><th>القاعدة</th></tr>
+<tr><td>الرئيسي Nexoravario</td><td>القيادة، التوليد، النشر، القرار الأخير</td><td>هو المسؤول الأول على كل شيء</td></tr>
+<tr><td>Orion</td><td>ذاكرة الجزائر</td><td>نشر واحد في اليوم لكل وجهة، قسنطينة تستنى أمر Nexora</td></tr>
+<tr><td>Nexoravario 2</td><td>مشاركة كاملة مع الفريق</td><td>الخدمة ترجع للرئيسي قبل النشر</td></tr>
+<tr><td>Vega</td><td>خدمة الزبائن والفيديوهات وNexora Explains</td><td>لازم Nexora يسمي الخدمة والعملية والوجهة عندها مباشرة</td></tr>
+<tr><td>Nexoravario1</td><td>خدمة الزبائن والفيديوهات</td><td>زاد القلوب ترجع للرئيسي للمراجعة</td></tr>
+<tr><td>Nexoravario4</td><td>مشاركة ما تحددتش كامل</td><td>ما تخدمش حتى يحدد Nexora النطاق</td></tr>
+<tr><td>Noor</td><td>محفوظة بلا مسح</td><td>ما كاش خدمة جديدة بلا أمر</td></tr>
+<tr><td>نيكسور3 تع الأخ</td><td>متصل برك</td><td>ما يتنشر والو من جهتو</td></tr>
+</table>
+
+<h2>قواعد المصنع</h2>
+<div class="rules">
+كل فيديو يمر على: النص، الصوت، المشاهد، الفحص، النشر<br>
+زاد القلوب: صوت Nexora المبعوث برك لكل حلقة، بلا موسيقى بلا دف، وما تتنشرش في صفحة الخدمات<br>
+Nexora Explains: عشرة في اليوم كحد أقصى، واليوم وصلنا ثمانية<br>
+ستيكمان: نسخة عربية ونسخة إنجليزية لكل حلقة، وما يتنشرش في الرئيسي ولا صفحة الخدمات<br>
+قبل أي نشر: تأكد بلي ما تنشرش قبل في نفس الوجهة<br>
+فيسبوك: خدمة بأمر واضح برك، والحبس عند أول تحذير<br>
+التوليد من الحساب الرئيسي برك، وبلا صرف كريديت بلا أمر يسمي المصدر والسومة<br>
+اللوحة تحفظ التبديلات في هذا الجهاز برك، وما تخزن حتى كلمة سر ولا مفتاح
+</div>
+</div>
+<footer>NexoraVario، مصنع فيديوهات قانوني بحسابات معروفة وحدود محترمة</footer>
+<script>
+const CHANNELS=["زاد القلوب","Nexora Explains","ستيكمان","NexoraVario","ذاكرة الجزائر","صفحة الخدمات","انستغرام"];
+const ACCOUNTS=["الرئيسي Nexoravario","Orion","Nexoravario 2","Vega","Nexoravario1","Nexoravario4","Noor"];
+const STATUS={ready:"واجدة",waiting:"تستنى",blocked:"محبوسة",building:"تتخدم",published:"تنشرت"};
+const STEPS=["النص","الصوت","المشاهد","الفحص","النشر"];
+const SEED=[
+{t:"الحبشة، سفينة إلى ملك لا يظلم عنده أحد، النسخة المطورة",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"بصوت Nexora، تستنى أمر النشر"},
+{t:"نار صارت بردا وسلاما",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"بصوت Nexora، تستنى أمر النشر"},
+{t:"ثلاثمائة عند آبار بدر",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"بصوت Nexora، تستنى أمر النشر"},
+{t:"مؤمن آل فرعون",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"بصوت Nexora، تستنى أمر النشر"},
+{t:"درس الصلاة نور وحياة القلوب",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"waiting",step:1,n:"المعاينة واجدة، يستنى صوت Nexora"},
+{t:"أصحاب الكهف، مراقبة الله، الطهور، صاحب الجنتين",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"waiting",step:1,n:"معاينات صامتة تستنى الصوت"},
+{t:"بر الوالدين، من غدا إلى المسجد، يوسف عليه السلام",c:"زاد القلوب",a:"الرئيسي Nexoravario",s:"waiting",step:1,n:"معاينات صامتة تستنى الصوت"},
+{t:"حلقات زاد القلوب في يوتيوب من الحلقة الخامسة",c:"زاد القلوب",a:"Orion",s:"blocked",step:4,n:"إعادة المحاولة اليوم على التسعة، تأكد من التكرار قبل الرفع"},
+{t:"EP78 حتى EP84 واجدة في البنك",c:"Nexora Explains",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"اليوم ثمانية من عشرة، الجاية EP78"},
+{t:"EP85 POV: Your Socks Never Match",c:"Nexora Explains",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"في البنك بعد الفحص"},
+{t:"EP97 سر المفتاح والباب، عربية",c:"انستغرام",a:"الرئيسي Nexoravario",s:"blocked",step:4,n:"حد انستغرام اليومي، ويوتيوب ستيكمان يحتاج دخول صاحب القناة"},
+{t:"EP97 وEP98 وEP99 إنجليزية",c:"Nexora Explains",a:"الرئيسي Nexoravario",s:"ready",step:4,n:"وحدة بوحدة بلا تكرار"},
+{t:"EP98 وEP99 عربية",c:"ستيكمان",a:"الرئيسي Nexoravario",s:"waiting",step:4,n:"بعد EP97، انستغرام وستيكمان وتيك توك"},
+{t:"دروس الروت، الدرس الأول والثاني والثالث",c:"NexoraVario",a:"الرئيسي Nexoravario",s:"building",step:4,n:"النشر في القناة والموقع وصفحة الخدمات"},
+{t:"قسنطينة سيرتا",c:"ذاكرة الجزائر",a:"Orion",s:"waiting",step:4,n:"تستنى Nexora يقول انشر قسنطينة"},
+{t:"يناير 2977",c:"ذاكرة الجزائر",a:"Orion",s:"waiting",step:3,n:"واجدة لأيام عشرة وحداش جانفي بعد قسنطينة وبني حماد"}
+];
+let tasks;
+try{tasks=JSON.parse(localStorage.getItem("nv-factory"))||SEED}catch(e){tasks=SEED}
+let filter="الكل";
+function save(){try{localStorage.setItem("nv-factory",JSON.stringify(tasks))}catch(e){}}
+function render(){
+ const counts={ready:0,waiting:0,blocked:0,building:0,published:0};
+ tasks.forEach(x=>counts[x.s]++);
+ document.getElementById("stats").innerHTML=
+  [["واجدة للنشر",counts.ready],["تستنى",counts.waiting],["تتخدم",counts.building],["محبوسة",counts.blocked],["تنشرت",counts.published]]
+  .map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ const chans=["الكل",...CHANNELS];
+ document.getElementById("filters").innerHTML=chans.map(c=>`<button class="${c===filter?'on':''}" onclick="setFilter('${c}')">${c}</button>`).join("");
+ const list=tasks.map((x,i)=>({...x,i})).filter(x=>filter==="الكل"||x.c===filter);
+ document.getElementById("board").innerHTML=list.map(x=>`
+  <div class="card">
+   <h3>${x.t}</h3>
+   <span class="pill ${x.s}">${STATUS[x.s]}</span>
+   <div class="meta">القناة: ${x.c}<br>الحساب: ${x.a}<br>${x.n||""}</div>
+   <div class="steps">${STEPS.map((st,j)=>`<div class="step ${j<x.step||x.s==='published'?'done':''}">${st}</div>`).join("")}</div>
+   <select onchange="setStatus(${x.i},this.value)">
+    ${Object.keys(STATUS).map(k=>`<option value="${k}" ${k===x.s?'selected':''}>${STATUS[k]}</option>`).join("")}
+   </select>
+  </div>`).join("")||"<div class='meta'>ما كاش مهام في هذي القناة</div>";
+}
+function setFilter(c){filter=c;render()}
+function setStatus(i,v){tasks[i].s=v;if(v==="published")tasks[i].step=5;save();render()}
+document.getElementById("t-channel").innerHTML=CHANNELS.map(c=>`<option>${c}</option>`).join("");
+document.getElementById("t-account").innerHTML=ACCOUNTS.map(c=>`<option>${c}</option>`).join("");
+document.getElementById("t-add").onclick=function(){
+ const t=document.getElementById("t-title").value.trim();
+ const c=document.getElementById("t-channel").value;
+ const warn=document.getElementById("warn");
+ if(!t){warn.textContent="اكتب العنوان أولا";return}
+ if(tasks.some(x=>x.t.trim()===t&&x.c===c)){warn.textContent="هذي المهمة موجودة قبل في نفس القناة، ما نعاودوهاش";return}
+ warn.textContent="";
+ tasks.unshift({t,c,a:document.getElementById("t-account").value,s:document.getElementById("t-status").value,step:1,n:document.getElementById("t-note").value.trim()});
+ document.getElementById("t-title").value="";document.getElementById("t-note").value="";
+ save();render();
+};
+render();
+</script>
+</body>
+</html>
